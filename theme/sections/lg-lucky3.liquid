@@ -1,0 +1,942 @@
+{%- comment -%}
+  Pick Your Lucky 3 (/pages/lucky-3): a polo bundle builder. Size first, then
+  fill three hangers; the price climbs down the tiers; one /cart/add.js with
+  every pick (property _bundle) and the bag drawer opens.
+
+  EVERY price on the page comes from three settings (p2, p3, and the polo's own
+  price for one) and the end date from one (ends). Copy can carry tokens that
+  are swapped for them: [p1] [p2] [p3] [save2] [save3] [each3] [more3].
+
+  The discount itself is two automatic "Amount off products" discounts on the
+  Polos collection in Shopify admin ($15 off at 2, $42 off at 3, once per
+  order). This page only shows the math; if a tier changes, change it in both.
+  Stock and availability are read at render and re-read live from
+  /products/{handle}.js. Deep links: ?size=L, ?combo=sunday-best.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign pwb = section.blocks | where: 'type', 'page_words' | first
+  assign bwb = section.blocks | where: 'type', 'build_words' | first
+  assign pw = pwb.settings
+  assign bw = bwb.settings
+  assign col = s.collection | default: collections.polos
+  assign skip = s.exclude | split: ','
+  assign p2 = s.p2 | times: 100
+  assign p3 = s.p3 | times: 100
+  assign p1 = 6700
+  for p in col.products limit: 1
+    assign p1 = p.price
+  endfor
+  assign save2 = p1 | times: 2 | minus: p2
+  assign save3 = p1 | times: 3 | minus: p3
+  assign each3 = p3 | divided_by: 3
+  assign m1 = p1 | money_without_trailing_zeros
+  assign m2 = p2 | money_without_trailing_zeros
+  assign m3 = p3 | money_without_trailing_zeros
+  assign ms2 = save2 | money_without_trailing_zeros
+  assign ms3 = save3 | money_without_trailing_zeros
+  assign me3 = each3 | money_without_trailing_zeros
+
+  comment
+    brand-wide Judge.me rating for the trust strip (the polos alone are under the review minimum)
+  endcomment
+  assign rv_n = 0
+  assign rv_sum = 0.0
+  assign rv_seen = ','
+  for p in collections.all.products limit: 120
+    assign rc = p.metafields.reviews.rating_count.value | default: 0
+    assign rr = p.metafields.reviews.rating.value.rating | default: 0
+    comment
+      Judge.me product groups give every member the group's count (Carver Gold and Black both read the shared total): count a big pool once
+    endcomment
+    if rc > 20
+      assign rk = ',' | append: rc | append: ':' | append: rr | append: ','
+      if rv_seen contains rk
+        continue
+      endif
+      assign rv_seen = rv_seen | append: rc | append: ':' | append: rr | append: ','
+    endif
+    if rc > 0
+      assign rv_n = rv_n | plus: rc
+      assign rv_sum = rr | times: rc | plus: rv_sum
+    endif
+  endfor
+  assign rv_fmt = rv_n
+  if rv_n > 999
+    assign rv_k = rv_n | divided_by: 1000
+    assign rv_r = rv_n | modulo: 1000 | prepend: '00' | slice: -3, 3
+    assign rv_fmt = rv_k | append: ',' | append: rv_r
+  endif
+  if rv_n > 0
+    assign rv_avg = rv_sum | divided_by: rv_n | times: 10 | floor | divided_by: 10.0
+  endif
+  assign free = settings.lg_free_shipping | default: 195 | times: 100 | money_without_trailing_zeros
+-%}
+{{ 'lg-lucky3.css' | asset_url | stylesheet_tag }}
+<div class="lg-scope l3" id="l3" data-l3 data-ends="{{ s.ends | escape }}" data-tag="{{ s.bundle_tag | escape }}">
+
+  {%- comment -%} ------------------------------------------------ hero {%- endcomment -%}
+  <section class="l3-hero">
+    <div class="lg-wrap l3-hero-in">
+      <div class="l3-hero-copy">
+        <p class="lg-eyebrow">{{ s.eyebrow }}</p>
+        {% render 'lg-h', text: s.heading, tag: 'h1', cls: 'lg-d1' %}
+        <p class="lg-lede">{{ s.sub | replace: '[p3]', m3 | replace: '[p2]', m2 | replace: '[p1]', m1 | replace: '[each3]', me3 | replace: '[save3]', ms3 }}</p>
+        <p class="l3-clock" data-l3-clock hidden><span class="lg-label">{{ s.clock_label }}</span> <b data-l3-left></b></p>
+        <div class="lg-btn-row l3-hero-btns">
+          <a class="lg-btn" href="#build" data-l3-go>{{ s.hero_btn }}</a>
+        </div>
+        <ul class="l3-tiers" aria-label="Prices">
+          <li><b>1</b><span>{{ m1 }}</span></li>
+          <li><b>2</b><span>{{ m2 }}</span><small>save {{ ms2 }}</small></li>
+          <li class="is-hero"><b>3</b><span>{{ m3 }}</span><small>{{ me3 }} each</small></li>
+        </ul>
+      </div>
+      <div class="l3-locker" aria-hidden="true">
+        <span class="l3-rod"></span>
+        {%- assign shown = 0 -%}
+        {%- assign heroes = s.hero_polos | split: ',' -%}
+        {%- for h in heroes -%}
+          {%- assign hh = h | strip -%}{%- assign hp = all_products[hh] -%}
+          {%- if hp != blank and shown < 3 -%}{%- assign shown = shown | plus: 1 -%}
+          <figure class="l3-hang">
+            <svg class="l3-hanger" viewBox="0 0 120 50"><path d="M60 22 V14 a7 7 0 1 1 7 -7" fill="none"/><path d="M60 22 L6 44 H114 Z" fill="none"/></svg>
+            {{ hp.featured_image | image_url: width: 520 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '260,400,520', sizes: '(max-width: 749px) 30vw, 180px', alt: '' }}
+            <figcaption>{% case shown %}{% when 1 %}{{ s.hang1 }}{% when 2 %}{{ s.hang2 }}{% else %}{{ s.hang3 }}{% endcase %}</figcaption>
+          </figure>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="lg-wrap">
+      <div class="lg-trust l3-trust">
+        <span>{% render 'lg-icon', name: 'truck' %}{{ s.trust_ship | replace: '[free]', free }}</span>
+        <span>{% render 'lg-icon', name: 'rotate-ccw' %}{{ s.trust_ret }}</span>
+        {%- if rv_n > 0 -%}<span>{% render 'lg-icon', name: 'star' %}{{ s.trust_rev | replace: '[avg]', rv_avg | replace: '[n]', rv_fmt }}</span>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------------------------ after the end date {%- endcomment -%}
+  <section class="lg-sec l3-over" data-l3-over hidden>
+    <div class="lg-wrap l3-over-in">
+      <div class="lg-signoff-mags" aria-hidden="true">{% render 'lg-mags' %}</div>
+      <h2 class="lg-d1">{{ pw.over_title }}</h2>
+      <p class="lg-lede">{{ pw.over_line }}</p>
+      <form class="l3-news" data-news data-list="{{ pw.over_list | default: settings.lg_klaviyo_list | escape }}" data-source="Lucky 3 page (after the deal)" novalidate>
+        <label class="sr" for="l3-email">Email</label>
+        <input class="lg-input" id="l3-email" type="email" placeholder="you@somewhere.com" autocomplete="email" required>
+        <button class="lg-btn" type="submit">{{ pw.over_btn }}</button>
+      </form>
+      <p class="lg-body"><a class="lg-link" href="{{ pw.over_url | default: '/collections/polos' }}">{{ pw.over_link }} <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------------------------ the builder {%- endcomment -%}
+  <section class="lg-sec l3-build" id="build" data-l3-live>
+    <div class="lg-wrap">
+      <div class="l3-step" id="size">
+        <p class="lg-eyebrow"><span class="l3-n">1</span>{{ pw.size_eyebrow }}</p>
+        <h2 class="lg-d2">{{ pw.size_title }}</h2>
+        <p class="lg-body">{{ pw.size_line }} <a class="lg-link" href="#fit">{{ pw.size_link }}</a></p>
+        <div class="lg-chips l3-sizes" role="group" aria-label="Your size" data-l3-sizes>
+          {%- for z in (1..6) -%}{%- case z -%}{%- when 1 -%}{%- assign k = 'S' -%}{%- when 2 -%}{%- assign k = 'M' -%}{%- when 3 -%}{%- assign k = 'L' -%}{%- when 4 -%}{%- assign k = 'XL' -%}{%- when 5 -%}{%- assign k = 'XXL' -%}{%- else -%}{%- assign k = '3XL' -%}{%- endcase -%}
+          <button type="button" class="lg-chip l3-size" data-size="{{ k }}" aria-pressed="false">{% if k == 'XXL' %}2XL{% else %}{{ k }}{% endif %}</button>
+          {%- endfor -%}
+        </div>
+        <label class="l3-buddy"><input type="checkbox" data-l3-buddy> <span>{{ bw.buddy_label }}</span></label>
+      </div>
+
+      <div class="l3-grid-wrap">
+        <div class="l3-pick">
+          <div class="l3-step-hd">
+            <div>
+              <p class="lg-eyebrow"><span class="l3-n">2</span>{{ pw.fill_eyebrow }}</p>
+              <h2 class="lg-d2">{{ pw.fill_title }}</h2>
+              <p class="lg-body">{{ pw.fill_line }}</p>
+            </div>
+            <button type="button" class="lg-btn-line l3-spin" data-l3-spin disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-3-6-4-6-1s4 2 6 1zm0 0c3-2 4-6 1-6s-2 4-1 6zm0 0c2 3 6 4 6 1s-4-2-6-1zm0 0c-3 2-4 6-1 6s2-4 1-6zm0 0l4 9"/></svg>
+              {{ bw.spin_label }}
+            </button>
+          </div>
+          <p class="l3-wait" data-l3-wait>{{ bw.wait_line }}</p>
+          <div class="l3-cards" data-l3-cards hidden></div>
+          <p class="l3-gone" data-l3-gone hidden></p>
+        </div>
+
+        {%- comment -%} the tray: a bar on phones, a side column on desktop {%- endcomment -%}
+        <aside class="l3-tray" data-l3-tray aria-label="Your locker">
+          <div class="l3-tray-in">
+            <p class="lg-label l3-tray-hd">{{ bw.tray_title }}</p>
+            <div class="l3-slots" data-l3-slots>
+              {%- for i in (1..3) -%}
+              <button type="button" class="l3-slot" data-slot="{{ forloop.index0 }}" aria-label="{% case i %}{% when 1 %}{{ s.hang1 }}{% when 2 %}{{ s.hang2 }}{% else %}{{ s.hang3 }}{% endcase %}: empty">
+                <span class="l3-slot-ph"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M60 22 V14 a7 7 0 1 1 7 -7" fill="none"/><path d="M60 22 L6 44 H114 Z" fill="none"/></svg></span>
+                <span class="l3-slot-l">{% case i %}{% when 1 %}{{ s.hang1 }}{% when 2 %}{{ s.hang2 }}{% else %}{{ s.hang3 }}{% endcase %}</span>
+                <span class="l3-slot-x" aria-hidden="true">&times;</span>
+              </button>
+              {%- endfor -%}
+            </div>
+            <div class="l3-meter">
+              <svg class="l3-clover" viewBox="0 0 40 40" aria-hidden="true" data-l3-clover>
+                <path class="lf" d="M20 19C14 15 9 11 13 7s9 2 7 12z"/><path class="lf" d="M21 20c4-6 8-11 12-7s-2 9-12 7z"/><path class="lf" d="M20 21c6 4 11 8 7 12s-9-2-7-12z"/><path class="lf" d="M19 20c-4 6-8 11-12 7s2-9 12-7z"/><path class="st" d="M20 20q3 9 9 15" fill="none"/>
+              </svg>
+              <div class="l3-meter-t" aria-live="polite"><b data-l3-say></b><span data-l3-nudge></span></div>
+            </div>
+            <button type="button" class="lg-btn lg-btn-block l3-go" data-l3-add disabled>{{ bw.cta0 }}</button>
+            <p class="l3-tray-fine" data-l3-fine>{{ bw.tray_fine | replace: '[free]', free }}</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------------------------ pre-built lockers {%- endcomment -%}
+  {%- assign combos = section.blocks | where: 'type', 'combo' -%}
+  {%- if combos.size > 0 -%}
+  <section class="lg-sec l3-combos" id="lockers" data-l3-live style="padding-top:0">
+    <div class="lg-wrap">
+      <p class="lg-eyebrow"><span class="l3-n">3</span>{{ pw.combo_eyebrow }}</p>
+      <h2 class="lg-d2">{{ pw.combo_title }}</h2>
+      <div class="l3-combo-row">
+        {%- for block in combos -%}{%- assign b = block.settings -%}
+        <article class="l3-combo" {{ block.shopify_attributes }} data-combo="{{ b.slug | default: b.title | handle }}" data-handles="{{ b.p1 }},{{ b.p2 }},{{ b.p3 }}">
+          <div class="l3-combo-ph">
+            {%- assign hs = b.p1 | append: ',' | append: b.p2 | append: ',' | append: b.p3 | split: ',' -%}
+            {%- for h in hs -%}{%- assign cp = all_products[h] -%}{%- if cp != blank -%}{{ cp.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '160,300', sizes: '(max-width: 749px) 28vw, 120px', alt: cp.title }}{%- endif -%}{%- endfor -%}
+          </div>
+          <h3 class="lg-d3">{{ b.title }}</h3>
+          <p class="lg-body">{{ b.line }}</p>
+          <button type="button" class="lg-btn-line lg-btn-sm" data-l3-combo="{{ b.slug | default: b.title | handle }}">{{ pw.combo_btn }}</button>
+        </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} ------------------------------------------------ why the polo {%- endcomment -%}
+  {%- assign whys = section.blocks | where: 'type', 'why' -%}
+  {%- if whys.size > 0 -%}
+  <section class="lg-sec l3-why">
+    <div class="lg-wrap">
+      <p class="lg-eyebrow">{{ pw.why_eyebrow }}</p>
+      {% render 'lg-h', text: pw.why_title, tag: 'h2', cls: 'lg-d2' %}
+      <div class="l3-why-row">
+        {%- for block in whys -%}{%- assign b = block.settings -%}
+        <div class="l3-why-i" {{ block.shopify_attributes }}>
+          <span class="l3-ic">{%- case b.icon -%}
+            {%- when 'stretch' -%}<svg viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M19 9l3 3-3 3M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M12 2v20"/></svg>
+            {%- when 'sun' -%}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+            {%- when 'drop' -%}<svg viewBox="0 0 24 24"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"/></svg>
+            {%- else -%}<svg viewBox="0 0 24 24"><path d="M20.4 3.5L16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.2a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.4-2.2z"/></svg>
+          {%- endcase -%}</span>
+          <h3 class="l3-why-t">{{ b.title }}</h3>
+          <p class="lg-body">{{ b.text }}</p>
+        </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} ------------------------------------------------ photo band {%- endcomment -%}
+  {%- if s.photo1 != blank -%}
+  <div class="lg-pband pband-3 l3-photos" aria-label="Lucky polos on the course">
+    {%- for i in (1..3) -%}{%- assign k = 'photo' | append: i -%}{%- assign img = s[k] -%}{%- if img != blank -%}
+    <figure class="pb">{{ img | image_url: width: 1000 | image_tag: loading: 'lazy', alt: img.alt, widths: '400,700,1000', sizes: '(max-width: 749px) 50vw, 33vw' }}</figure>
+    {%- endif -%}{%- endfor -%}
+  </div>
+  {%- endif -%}
+
+  {%- comment -%} ------------------------------------------------ reviews: verbatim from Judge.me, polos only {%- endcomment -%}
+  <section class="lg-sec l3-rev" data-l3-reviews hidden>
+    <div class="lg-wrap">
+      <p class="lg-eyebrow">{{ pw.rev_eyebrow }}</p>
+      <h2 class="lg-d2">{{ pw.rev_title }}</h2>
+      <div class="rqs l3-rqs" data-l3-rqs></div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------------------------ fit {%- endcomment -%}
+  <section class="lg-sec l3-fit" id="fit">
+    <div class="lg-wrap l3-fit-in">
+      <div>
+        <p class="lg-eyebrow">{{ pw.fit_eyebrow }}</p>
+        <h2 class="lg-d2">{{ pw.fit_title }}</h2>
+        <p class="lg-body">{{ pw.fit_line }}</p>
+      </div>
+      <div class="l3-tbl-wrap">
+        <table class="lg-table l3-tbl">
+          <thead><tr><th scope="col">Inches</th><th scope="col" data-c="S">S</th><th scope="col" data-c="M">M</th><th scope="col" data-c="L">L</th><th scope="col" data-c="XL">XL</th><th scope="col" data-c="XXL">2XL</th><th scope="col" data-c="3XL">3XL</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Chest<small>flat, pit to pit</small></th><td data-c="S">20.5</td><td data-c="M">21.7</td><td data-c="L">22.8</td><td data-c="XL">24.0</td><td data-c="XXL">25.2</td><td data-c="3XL">26.4</td></tr>
+            <tr><th scope="row">Length<small>shoulder to hem</small></th><td data-c="S">28.3</td><td data-c="M">29.1</td><td data-c="L">29.9</td><td data-c="XL">30.7</td><td data-c="XXL">31.5</td><td data-c="3XL">32.3</td></tr>
+            <tr><th scope="row">Shoulder<small>seam to seam</small></th><td data-c="S">17.7</td><td data-c="M">18.5</td><td data-c="L">19.3</td><td data-c="XL">20.1</td><td data-c="XXL">20.9</td><td data-c="3XL">21.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------------------------ FAQ {%- endcomment -%}
+  {%- assign qs = section.blocks | where: 'type', 'q' -%}
+  {%- if qs.size > 0 -%}
+  <section class="lg-sec l3-faq" data-l3-live style="padding-top:0">
+    <div class="lg-wrap faq-in">
+      <div>
+        <p class="lg-eyebrow">{{ pw.faq_eyebrow }}</p>
+        <h2 class="lg-d2">{{ pw.faq_title }}</h2>
+      </div>
+      <div class="lg-faq">
+        {%- for block in qs -%}
+        <details class="lg-fq" {{ block.shopify_attributes }}><summary>{{ block.settings.q }}</summary><div class="lg-fq-a">{{ block.settings.a | replace: '[p3]', m3 | replace: '[p2]', m2 | replace: '[p1]', m1 | replace: '[save3]', ms3 | replace: '[save2]', ms2 | replace: '[each3]', me3 | replace: '[free]', free }}</div></details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} ------------------------------------------------ last call {%- endcomment -%}
+  <section class="lg-signoff l3-last" data-l3-live>
+    <div class="lg-wrap">
+      <p class="lg-eyebrow">{{ pw.last_eyebrow }}</p>
+      {%- assign lt = pw.last_title | replace: '[p3]', m3 | replace: '[p2]', m2 | replace: '[each3]', me3 -%}
+      {% render 'lg-h', text: lt, tag: 'h2', cls: 'lg-d1' %}
+      <p class="l3-clock is-center" data-l3-clock hidden><span class="lg-label">{{ s.clock_label }}</span> <b data-l3-left></b></p>
+      <div class="lg-btn-row"><a class="lg-btn" href="#build" data-l3-go>{{ pw.last_btn }}</a></div>
+      <div class="lg-signoff-mags" aria-hidden="true">{% render 'lg-mags' %}</div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------------------------ the data {%- endcomment -%}
+  <script type="application/json" id="l3-data">
+  {
+    "tiers": { "1": {{ p1 }}, "2": {{ p2 }}, "3": {{ p3 }} },
+    "end": {{ s.ends | json }},
+    "tag": {{ s.bundle_tag | json }},
+    "lowAt": {{ s.low_at | default: 5 }},
+    "best": {{ s.bestsellers | json }},
+    "near": {{ s.near | json }},
+    "shop": {{ shop.permanent_domain | json }},
+    "currency": {{ cart.currency.iso_code | default: shop.currency | json }},
+    "say": {
+      "s0": {{ bw.say0 | json }}, "n0": {{ bw.nudge0 | json }},
+      "s1": {{ bw.say1 | json }}, "n1": {{ bw.nudge1 | json }},
+      "s2": {{ bw.say2 | json }}, "n2": {{ bw.nudge2 | json }},
+      "s3": {{ bw.say3 | json }}, "n3": {{ bw.nudge3 | json }},
+      "c0": {{ bw.cta0 | json }}, "c1": {{ bw.cta1 | json }}, "c2": {{ bw.cta2 | json }}, "c3": {{ bw.cta3 | json }},
+      "full": {{ bw.full_line | json }}, "pickSize": {{ bw.wait_line | json }},
+      "gone": {{ bw.gone_line | json }}, "low": {{ bw.low_line | json }},
+      "swap": {{ bw.swap_line | json }}, "short": {{ bw.short_line | json }},
+      "moved": {{ bw.moved_line | json }}, "added": {{ bw.added_line | json }}
+    },
+    "products": [
+      {%- assign first = true -%}
+      {%- for p in col.products limit: 40 -%}
+        {%- if skip contains p.handle -%}{%- continue -%}{%- endif -%}
+        {%- assign kind = 'Classic' -%}{%- if p.tags contains 'Blade Polo' or p.handle contains 'blade' -%}{%- assign kind = 'Blade' -%}{%- endif -%}
+        {%- assign nm = p.title | remove: ' Classic Polo' | remove: ' Blade Polo' | remove: ' Polo' -%}
+        {%- unless first %},{% endunless %}{%- assign first = false -%}
+      { "id": {{ p.id }}, "h": {{ p.handle | json }}, "t": {{ p.title | json }}, "nm": {{ nm | json }}, "k": {{ kind | json }}, "u": {{ p.url | json }},
+        "img": {{ p.featured_image | image_url: width: 600 | json }},
+        "v": [{%- for v in p.variants -%}{%- capture z -%}{% render 'lg-ap-size', v: v.option1 %}{%- endcapture -%}{ "id": {{ v.id }}, "z": {{ z | strip | json }}, "a": {{ v.available }}, "q": {% if v.inventory_management and v.inventory_policy != 'continue' %}{{ v.inventory_quantity | at_least: 0 }}{% else %}null{% endif %}, "p": {{ v.price }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}] }
+      {%- endfor -%}
+    ]
+  }
+  </script>
+</div>
+<script src="{{ 'lg-lucky3.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Lucky 3 polo builder",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "header",
+      "content": "The deal"
+    },
+    {
+      "type": "paragraph",
+      "content": "Every price on the page comes from these two numbers and the polo price. The discount itself lives in Shopify admin > Discounts: change both together."
+    },
+    {
+      "type": "number",
+      "id": "p2",
+      "label": "Price for 2 polos ($)",
+      "default": 119
+    },
+    {
+      "type": "number",
+      "id": "p3",
+      "label": "Price for 3 polos ($)",
+      "default": 159
+    },
+    {
+      "type": "text",
+      "id": "ends",
+      "label": "Ends (ISO date and time)",
+      "default": "2026-10-23T23:59:00-05:00"
+    },
+    {
+      "type": "text",
+      "id": "bundle_tag",
+      "label": "Hidden line property (_bundle)",
+      "default": "Lucky 3 – Oct26"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Polos collection"
+    },
+    {
+      "type": "text",
+      "id": "exclude",
+      "label": "Never show (handles, commas)",
+      "default": "free-polo-gift,polo-bundle"
+    },
+    {
+      "type": "number",
+      "id": "low_at",
+      "label": "Say 'only X left' at or under",
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "bestsellers",
+      "label": "Feeling Lucky favours (handles)",
+      "default": "gold-carnation-classic-polo,signature-black-classic-polo,blackout-blade-polo,shadow-classic-polo,nightshade-classic-polo"
+    },
+    {
+      "type": "textarea",
+      "id": "near",
+      "label": "Closest swaps (handle: handle, handle)",
+      "default": "signature-black-classic-polo: blackout-blade-polo, nightshade-classic-polo, shadow-classic-polo\ngold-carnation-classic-polo: gold-dust-classic-polo, frost-classic-polo, marble-classic-polo\nmarble-classic-polo: frost-classic-polo, contour-classic-polo, gold-carnation-classic-polo\nazalea-classic-polo: cruiser-classic-polo, gold-carnation-classic-polo, spot-blade-polo\nswirl-blade-polo: spot-blade-polo, gold-dust-classic-polo, frost-classic-polo\nspot-blade-polo: swirl-blade-polo, cruiser-classic-polo, azalea-classic-polo\nblackout-blade-polo: signature-black-classic-polo, nightshade-classic-polo, shadow-classic-polo\nshadow-classic-polo: contour-classic-polo, nightshade-classic-polo, signature-black-classic-polo\nnightshade-classic-polo: signature-black-classic-polo, shadow-classic-polo, blackout-blade-polo"
+    },
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Polos · through Thursday, Oct 23"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Headline (italic = gold word)",
+      "default": "Pick your <em>Lucky</em> 3."
+    },
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Line ([p3] = 3-polo price)",
+      "default": "3 polos. [p3]. One for every round this week."
+    },
+    {
+      "type": "text",
+      "id": "clock_label",
+      "label": "Countdown label",
+      "default": "Ends in"
+    },
+    {
+      "type": "text",
+      "id": "hero_btn",
+      "label": "Button",
+      "default": "Build my 3"
+    },
+    {
+      "type": "text",
+      "id": "hero_polos",
+      "label": "Polos on the hangers (handles)",
+      "default": "gold-carnation-classic-polo,signature-black-classic-polo,swirl-blade-polo"
+    },
+    {
+      "type": "text",
+      "id": "hang1",
+      "label": "Hanger 1",
+      "default": "Saturday Round"
+    },
+    {
+      "type": "text",
+      "id": "hang2",
+      "label": "Hanger 2",
+      "default": "Sunday Round"
+    },
+    {
+      "type": "text",
+      "id": "hang3",
+      "label": "Hanger 3",
+      "default": "Twilight 9"
+    },
+    {
+      "type": "text",
+      "id": "trust_ship",
+      "label": "Trust: shipping ([free])",
+      "default": "Free shipping over [free]"
+    },
+    {
+      "type": "text",
+      "id": "trust_ret",
+      "label": "Trust: returns",
+      "default": "Thirty days to send it back"
+    },
+    {
+      "type": "text",
+      "id": "trust_rev",
+      "label": "Trust: reviews ([avg] [n])",
+      "default": "[avg] stars from [n] Lucky reviews"
+    },
+    {
+      "type": "header",
+      "content": "Photo band"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo1",
+      "label": "Photo band 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo2",
+      "label": "Photo band 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo3",
+      "label": "Photo band 3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "page_words",
+      "name": "Words: headings",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "size_eyebrow",
+          "label": "Eyebrow",
+          "default": "Step 1"
+        },
+        {
+          "type": "text",
+          "id": "size_title",
+          "label": "Heading",
+          "default": "Pick your size first"
+        },
+        {
+          "type": "text",
+          "id": "size_line",
+          "label": "Line",
+          "default": "Then you only see what's on the rack in it. Athletic fit."
+        },
+        {
+          "type": "text",
+          "id": "size_link",
+          "label": "Size chart link",
+          "default": "Size chart"
+        },
+        {
+          "type": "text",
+          "id": "fill_eyebrow",
+          "label": "Eyebrow",
+          "default": "Step 2"
+        },
+        {
+          "type": "text",
+          "id": "fill_title",
+          "label": "Heading",
+          "default": "Fill your locker"
+        },
+        {
+          "type": "text",
+          "id": "fill_line",
+          "label": "Line",
+          "default": "Tap a polo to hang it. Tap a hanger to take it back."
+        },
+        {
+          "type": "text",
+          "id": "combo_eyebrow",
+          "label": "Eyebrow",
+          "default": "Or skip ahead"
+        },
+        {
+          "type": "text",
+          "id": "combo_title",
+          "label": "Heading",
+          "default": "Grab a locker we already packed"
+        },
+        {
+          "type": "text",
+          "id": "combo_btn",
+          "label": "Button",
+          "default": "Hang these 3"
+        },
+        {
+          "type": "text",
+          "id": "why_eyebrow",
+          "label": "Eyebrow",
+          "default": "Same shirt under every print"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "why_title",
+          "label": "Heading",
+          "default": "Built for 18, fine for the <em>19th.</em>"
+        },
+        {
+          "type": "text",
+          "id": "rev_eyebrow",
+          "label": "Eyebrow",
+          "default": "Reviews"
+        },
+        {
+          "type": "text",
+          "id": "rev_title",
+          "label": "Heading",
+          "default": "Worn, washed, reviewed"
+        },
+        {
+          "type": "text",
+          "id": "fit_eyebrow",
+          "label": "Eyebrow",
+          "default": "Fit"
+        },
+        {
+          "type": "text",
+          "id": "fit_title",
+          "label": "Heading",
+          "default": "Find your size"
+        },
+        {
+          "type": "text",
+          "id": "fit_line",
+          "label": "Line",
+          "default": "Athletic fit with four-way stretch. Lay one flat to measure. Between sizes? Size up."
+        },
+        {
+          "type": "text",
+          "id": "faq_eyebrow",
+          "label": "Eyebrow",
+          "default": "Questions"
+        },
+        {
+          "type": "text",
+          "id": "faq_title",
+          "label": "Heading",
+          "default": "Before you hang them"
+        },
+        {
+          "type": "text",
+          "id": "last_eyebrow",
+          "label": "Eyebrow",
+          "default": "It's better to be lucky"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "last_title",
+          "label": "Heading ([p3] = 3-polo price)",
+          "default": "Three rounds. Three fits. <em>[p3].</em>"
+        },
+        {
+          "type": "text",
+          "id": "last_btn",
+          "label": "Button",
+          "default": "Build my 3"
+        },
+        {
+          "type": "text",
+          "id": "over_title",
+          "label": "Heading",
+          "default": "This one's over."
+        },
+        {
+          "type": "text",
+          "id": "over_line",
+          "label": "Line",
+          "default": "Get on the list and you'll hear about Early Bird on Nov 1 before anyone else."
+        },
+        {
+          "type": "text",
+          "id": "over_list",
+          "label": "Klaviyo list ID (blank = default)"
+        },
+        {
+          "type": "text",
+          "id": "over_btn",
+          "label": "Button",
+          "default": "Get on the list"
+        },
+        {
+          "type": "text",
+          "id": "over_link",
+          "label": "Link",
+          "default": "Shop the polos"
+        },
+        {
+          "type": "url",
+          "id": "over_url",
+          "label": "Link URL"
+        }
+      ]
+    },
+    {
+      "type": "build_words",
+      "name": "Words: the locker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "buddy_label",
+          "label": "Mixed sizes toggle",
+          "default": "Buying for a buddy? Mix sizes."
+        },
+        {
+          "type": "text",
+          "id": "spin_label",
+          "label": "Random button",
+          "default": "Feeling Lucky?"
+        },
+        {
+          "type": "text",
+          "id": "wait_line",
+          "label": "Before a size is picked",
+          "default": "Pick a size up top and the rack fills in."
+        },
+        {
+          "type": "text",
+          "id": "gone_line",
+          "label": "Hidden colours ([n] [size])",
+          "default": "[n] more prints are sold out in [size]."
+        },
+        {
+          "type": "text",
+          "id": "low_line",
+          "label": "Low stock ([n] [size])",
+          "default": "Only [n] left in [size]"
+        },
+        {
+          "type": "text",
+          "id": "tray_title",
+          "label": "Tray label",
+          "default": "Your locker"
+        },
+        {
+          "type": "text",
+          "id": "say0",
+          "label": "Meter, 0 picks",
+          "default": "Three hangers, all empty."
+        },
+        {
+          "type": "text",
+          "id": "nudge0",
+          "label": "Nudge, 0 picks",
+          "default": "Three for [p3], that's [each3] each."
+        },
+        {
+          "type": "text",
+          "id": "say1",
+          "label": "Meter, 1 pick",
+          "default": "1 polo: [p1]"
+        },
+        {
+          "type": "text",
+          "id": "nudge1",
+          "label": "Nudge, 1 pick",
+          "default": "Hang one more and it's 2 for [p2]."
+        },
+        {
+          "type": "text",
+          "id": "say2",
+          "label": "Meter, 2 picks",
+          "default": "Pick 2 = [p2]. You're saving [save2]."
+        },
+        {
+          "type": "text",
+          "id": "nudge2",
+          "label": "Nudge, 2 picks",
+          "default": "Add 1 more for [more3] and they're [each3] each."
+        },
+        {
+          "type": "text",
+          "id": "say3",
+          "label": "Meter, 3 picks",
+          "default": "Locked in: [p3]. You saved [save3]."
+        },
+        {
+          "type": "text",
+          "id": "nudge3",
+          "label": "Nudge, 3 picks",
+          "default": "Three rounds sorted."
+        },
+        {
+          "type": "text",
+          "id": "cta0",
+          "label": "Button, 0 picks",
+          "default": "Hang a polo to start"
+        },
+        {
+          "type": "text",
+          "id": "cta1",
+          "label": "Button, 1 pick",
+          "default": "Add 1 polo to bag · [p1]"
+        },
+        {
+          "type": "text",
+          "id": "cta2",
+          "label": "Button, 2 picks",
+          "default": "Add my 2 to bag · [p2]"
+        },
+        {
+          "type": "text",
+          "id": "cta3",
+          "label": "Button, 3 picks",
+          "default": "Add my Lucky 3 to bag · [p3]"
+        },
+        {
+          "type": "text",
+          "id": "tray_fine",
+          "label": "Under the button",
+          "default": "Price drops at checkout. Free shipping over [free]."
+        },
+        {
+          "type": "text",
+          "id": "added_line",
+          "label": "Button after adding",
+          "default": "In your bag"
+        },
+        {
+          "type": "text",
+          "id": "full_line",
+          "label": "Locker full",
+          "default": "That's 3. Tap a hanger to swap one out."
+        },
+        {
+          "type": "text",
+          "id": "short_line",
+          "label": "Not enough stock",
+          "default": "That's every one we've got in [size]."
+        },
+        {
+          "type": "text",
+          "id": "swap_line",
+          "label": "Locker swap ([a] [b] [size])",
+          "default": "[a] is out in [size], so we hung [b]."
+        },
+        {
+          "type": "text",
+          "id": "moved_line",
+          "label": "Size change drop ([a] [size])",
+          "default": "[a] is out in [size], so it came off the hanger."
+        }
+      ]
+    },
+    {
+      "type": "combo",
+      "name": "Ready-made locker",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "slug",
+          "label": "Link name (?combo=)"
+        },
+        {
+          "type": "text",
+          "id": "line",
+          "label": "Line"
+        },
+        {
+          "type": "text",
+          "id": "p1",
+          "label": "Polo 1 (handle)"
+        },
+        {
+          "type": "text",
+          "id": "p2",
+          "label": "Polo 2 (handle)"
+        },
+        {
+          "type": "text",
+          "id": "p3",
+          "label": "Polo 3 (handle)"
+        },
+        {
+          "type": "paragraph",
+          "content": "Email links: /pages/lucky-3?combo=sunday-best&size=L fills this locker in that size."
+        }
+      ]
+    },
+    {
+      "type": "why",
+      "name": "Why item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "stretch",
+              "label": "Stretch"
+            },
+            {
+              "value": "drop",
+              "label": "Drop"
+            },
+            {
+              "value": "sun",
+              "label": "Sun"
+            },
+            {
+              "value": "shirt",
+              "label": "Shirt"
+            }
+          ],
+          "default": "stretch"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Line"
+        }
+      ]
+    },
+    {
+      "type": "q",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "q",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "a",
+          "label": "Answer ([p3] [p2] [free] work)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lucky 3 polo builder"
+    }
+  ]
+}
+{% endschema %}

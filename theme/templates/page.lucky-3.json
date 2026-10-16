@@ -1,0 +1,149 @@
+{
+  "sections": {
+    "main": {
+      "type": "lg-lucky3",
+      "blocks": {
+        "words_page": {
+          "type": "page_words",
+          "settings": {}
+        },
+        "words_build": {
+          "type": "build_words",
+          "settings": {}
+        },
+        "c1": {
+          "type": "combo",
+          "settings": {
+            "title": "The Sunday Best",
+            "slug": "sunday-best",
+            "line": "The three you wear when somebody brings a camera.",
+            "p1": "signature-black-classic-polo",
+            "p2": "gold-carnation-classic-polo",
+            "p3": "marble-classic-polo"
+          }
+        },
+        "c2": {
+          "type": "combo",
+          "settings": {
+            "title": "Loud on the Range",
+            "slug": "loud-on-the-range",
+            "line": "Nobody's watching your swing in these. They're looking at the shirt.",
+            "p1": "azalea-classic-polo",
+            "p2": "swirl-blade-polo",
+            "p3": "spot-blade-polo"
+          }
+        },
+        "c3": {
+          "type": "combo",
+          "settings": {
+            "title": "Blackout Club",
+            "slug": "blackout-club",
+            "line": "All dark. Goes with everything, including a rough day on the greens.",
+            "p1": "blackout-blade-polo",
+            "p2": "shadow-classic-polo",
+            "p3": "nightshade-classic-polo"
+          }
+        },
+        "w1": {
+          "type": "why",
+          "settings": {
+            "icon": "stretch",
+            "title": "Four-way stretch",
+            "text": "Goes everywhere your swing goes, follow-through pose included."
+          }
+        },
+        "w2": {
+          "type": "why",
+          "settings": {
+            "icon": "sun",
+            "title": "Wicks it, blocks it",
+            "text": "Moisture-wicking and UPF 50+. Dry on the back nine, and the sun stays off your shoulders."
+          }
+        },
+        "w3": {
+          "type": "why",
+          "settings": {
+            "icon": "shirt",
+            "title": "Athletic fit, no wrinkles",
+            "text": "88/12 poly-spandex, cut athletic. The one that lived in your bag all week still looks fine."
+          }
+        },
+        "q1": {
+          "type": "q",
+          "settings": {
+            "q": "Can I mix prints?",
+            "a": "<p>Yep. Any three, Classic or Blade, mixed however you want.</p>"
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "q": "Can I mix sizes?",
+            "a": "<p>Yes. Tick &ldquo;Buying for a buddy?&rdquo; under the sizes and each hanger keeps its own size.</p>"
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "q": "Can I use a code on top?",
+            "a": "<p>No, the bundle price is the deal. Codes don't stack on top of it.</p>"
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "q": "What if one doesn't fit?",
+            "a": "<p>You've got thirty days from delivery to send it back: unworn, unwashed, tags on. Return shipping's on you.</p>"
+          }
+        },
+        "q5": {
+          "type": "q",
+          "settings": {
+            "q": "When does it end?",
+            "a": "<p>Thursday, October 23 at 11:59pm Central. After that they're [p1] each again.</p>"
+          }
+        },
+        "q6": {
+          "type": "q",
+          "settings": {
+            "q": "How fast does it ship?",
+            "a": "<p>Orders leave Long Beach, California in 1 to 2 business days, and ground takes a few business days after that. Orders over [free] ship free.</p>"
+          }
+        },
+        "q7": {
+          "type": "q",
+          "settings": {
+            "q": "Can I grab more than three?",
+            "a": "<p>The bundle price covers one locker of three per order. Any extra polos in the same order are [p1] each.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "words_page",
+        "words_build",
+        "c1",
+        "c2",
+        "c3",
+        "w1",
+        "w2",
+        "w3",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "settings": {
+        "collection": "polos",
+        "photo1": "shopify://shop_images/lg-fit-sunset.webp",
+        "photo2": "shopify://shop_images/lg-green-read-fit.webp",
+        "photo3": "shopify://shop_images/lg-walk-off-green.webp"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
