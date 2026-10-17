@@ -22,6 +22,7 @@
 .l3-tiers b::after{content:' polo'}
 .l3-tiers li:not(:first-child) b::after{content:' polos'}
 .l3-tiers span{font-variation-settings:'wdth' 100;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums;color:var(--lg-ink)}
+.l3-tiers s{font-size:var(--lg-fs-sm);font-weight:500;color:var(--lg-ink-64);margin-left:2px}
 .l3-tiers small{font-size:var(--lg-fs-sm);color:var(--lg-ink-64)}
 .l3-tiers .is-hero{border:2px solid var(--lg-ink)}
 .l3-tiers .is-hero small{color:var(--lg-gold-text);font-weight:600}
@@ -33,6 +34,8 @@
 .l3-hanger{width:56%;height:auto;margin-top:-26px;stroke:var(--lg-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
 .l3-hang img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;margin-top:-8px}
 .l3-hang figcaption{margin-top:6px;font-size:var(--lg-fs-xs);text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--lg-ink-70);text-align:center}
+.l3-hero-ph{margin:0;border-radius:var(--lg-r-card);overflow:hidden;background:var(--lg-tile);aspect-ratio:3/2}
+.l3-hero-ph img{display:block;width:100%;height:100%;object-fit:cover}
 .l3-trust{margin-top:clamp(24px,3vw,40px)}
 
 /* ---------------------------------------------------------------- the builder */
@@ -185,6 +188,7 @@
 @media (max-width:749px){
   .l3-hero-in{grid-template-columns:1fr}
   .l3-locker{order:-1;padding-top:40px}
+  .l3-hero-ph{order:-1;margin:0 calc(-1 * var(--lg-pad));border-radius:0}
   .l3-hero .lg-d1{margin-top:6px}
   .l3-hero-btns .lg-btn{width:100%}
   .l3-tiers{max-width:none}
@@ -199,4 +203,13 @@
 }
 @media (prefers-reduced-motion:reduce){
   .l3 *{animation:none !important;transition:none !important}
+}
+
+/* the photo hero: full bleed on desktop, the copy on the empty wall to the right */
+@media (min-width:1100px){
+  .l3-hero.has-ph{padding-top:0}
+  .l3-hero.has-ph .l3-hero-in{display:block;position:relative;max-width:none;padding:0}
+  .l3-hero.has-ph .l3-hero-ph{border-radius:0;width:100%;aspect-ratio:3/2;max-height:calc(100vh - 120px);min-height:620px}
+  .l3-hero.has-ph .l3-hero-ph img{object-position:left 40%}
+  .l3-hero.has-ph .l3-hero-copy{position:absolute;top:50%;transform:translateY(-50%);right:max(var(--lg-pad),calc((100vw - var(--lg-wrap)) / 2 + var(--lg-pad)));width:min(30vw,440px)}
 }

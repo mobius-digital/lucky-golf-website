@@ -19,6 +19,8 @@
   assign bwb = section.blocks | where: 'type', 'build_words' | first
   assign pw = pwb.settings
   assign bw = bwb.settings
+  assign mwb = section.blocks | where: 'type', 'mags_words' | first
+  assign mw = mwb.settings
   assign col = s.collection | default: collections.polos
   assign skip = s.exclude | split: ','
   assign p2 = s.p2 | times: 100
@@ -76,7 +78,7 @@
 <div class="lg-scope l3" id="l3" data-l3 data-ends="{{ s.ends | escape }}" data-tag="{{ s.bundle_tag | escape }}">
 
   {%- comment -%} ------------------------------------------------ hero {%- endcomment -%}
-  <section class="l3-hero">
+  <section class="l3-hero{% if s.hero_image != blank or s.hero_asset != blank %} has-ph{% endif %}">
     <div class="lg-wrap l3-hero-in">
       <div class="l3-hero-copy">
         <p class="lg-eyebrow">{{ s.eyebrow }}</p>
@@ -88,10 +90,19 @@
         </div>
         <ul class="l3-tiers" aria-label="Prices">
           <li><b>1</b><span>{{ m1 }}</span></li>
-          <li><b>2</b><span>{{ m2 }}</span><small>save {{ ms2 }}</small></li>
-          <li class="is-hero"><b>3</b><span>{{ m3 }}</span><small>{{ me3 }} each</small></li>
+          <li><b>2</b><span>{{ m2 }} <s>{{ p1 | times: 2 | money_without_trailing_zeros }}</s></span><small>save {{ ms2 }}</small></li>
+          <li class="is-hero"><b>3</b><span>{{ m3 }} <s>{{ p1 | times: 3 | money_without_trailing_zeros }}</s></span><small>save {{ ms3 }} · {{ me3 }} each</small></li>
         </ul>
       </div>
+      {%- if s.hero_image != blank -%}
+      <figure class="l3-hero-ph">
+        {{ s.hero_image | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600,900,1200,1800', sizes: '(max-width: 989px) 100vw, (max-width: 1099px) 54vw, 100vw', alt: s.hero_image.alt }}
+      </figure>
+      {%- elsif s.hero_asset != blank -%}
+      <figure class="l3-hero-ph">
+        <img src="{{ s.hero_asset | asset_img_url: '1536x' }}" srcset="{{ s.hero_asset | asset_img_url: '768x' }} 768w, {{ s.hero_asset | asset_img_url: '1152x' }} 1152w, {{ s.hero_asset | asset_img_url: '1536x' }} 1536w" sizes="(max-width: 989px) 100vw, (max-width: 1099px) 54vw, 100vw" width="1536" height="1024" alt="{{ s.hero_alt | escape }}" fetchpriority="high">
+      </figure>
+      {%- else -%}
       <div class="l3-locker" aria-hidden="true">
         <span class="l3-rod"></span>
         {%- assign shown = 0 -%}
@@ -107,6 +118,7 @@
           {%- endif -%}
         {%- endfor -%}
       </div>
+      {%- endif -%}
     </div>
     <div class="lg-wrap">
       <div class="lg-trust l3-trust">
@@ -332,6 +344,15 @@
       "swap": {{ bw.swap_line | json }}, "short": {{ bw.short_line | json }},
       "moved": {{ bw.moved_line | json }}, "added": {{ bw.added_line | json }}
     },
+    "mags": {
+      "size": {{ mw.size | default: "Pick your size. I'll open the rack." | json }},
+      "m0": {{ mw.m0 | default: "Tap any polo to hang it." | json }},
+      "m1": {{ mw.m1 | default: "Two more and they're [each3] each." | json }},
+      "m2": {{ mw.m2 | default: "One more is only [more3]. Come on." | json }},
+      "m3": {{ mw.m3 | default: "All three hung. Tap me, they go in the bag." | json }},
+      "added": {{ mw.added | default: "Your Lucky 3 is in the bag." | json }},
+      "bagged": {{ mw.bagged | default: "Tap me and let's check out." | json }}
+    },
     "products": [
       {%- assign first = true -%}
       {%- for p in col.products limit: 40 -%}
@@ -420,6 +441,23 @@
       "content": "Hero"
     },
     {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero photo (3:2). Blank = the three hangers"
+    },
+    {
+      "type": "text",
+      "id": "hero_asset",
+      "label": "Or a theme asset file name",
+      "default": "lg-l3-hero.jpg"
+    },
+    {
+      "type": "text",
+      "id": "hero_alt",
+      "label": "Hero photo alt text",
+      "default": "Signature Black, Gold Carnation and Marble polos hanging in a clubhouse locker"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
@@ -435,7 +473,7 @@
       "type": "text",
       "id": "sub",
       "label": "Line ([p3] = 3-polo price)",
-      "default": "3 polos. [p3]. One for every round this week."
+      "default": "Three polos for [p3]. Saturday, Sunday, and the twilight nine you swore you weren't playing."
     },
     {
       "type": "text",
@@ -659,7 +697,7 @@
           "type": "text",
           "id": "over_line",
           "label": "Line",
-          "default": "Get on the list and you'll hear about Early Bird on Nov 1 before anyone else."
+          "default": "Get on the list and you'll hear about the next one before anyone else."
         },
         {
           "type": "text",
@@ -682,6 +720,59 @@
           "type": "url",
           "id": "over_url",
           "label": "Link URL"
+        }
+      ]
+    },
+    {
+      "type": "mags_words",
+      "name": "Words: Mags",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Mags in the corner: one next step, tap does it. Tokens: [p1] [p2] [p3] [each3] [more3] [save3]."
+        },
+        {
+          "type": "text",
+          "id": "size",
+          "label": "No size yet",
+          "default": "Pick your size. I'll open the rack."
+        },
+        {
+          "type": "text",
+          "id": "m0",
+          "label": "Size picked, nothing hung",
+          "default": "Tap any polo to hang it."
+        },
+        {
+          "type": "text",
+          "id": "m1",
+          "label": "1 hung",
+          "default": "Two more and they're [each3] each."
+        },
+        {
+          "type": "text",
+          "id": "m2",
+          "label": "2 hung",
+          "default": "One more is only [more3]. Come on."
+        },
+        {
+          "type": "text",
+          "id": "m3",
+          "label": "3 hung (tap adds to bag)",
+          "default": "All three hung. Tap me, they go in the bag."
+        },
+        {
+          "type": "text",
+          "id": "added",
+          "label": "Toast after the add",
+          "default": "Your Lucky 3 is in the bag."
+        },
+        {
+          "type": "text",
+          "id": "bagged",
+          "label": "After the add (tap = checkout)",
+          "default": "Tap me and let's check out."
         }
       ]
     },
@@ -754,7 +845,7 @@
           "type": "text",
           "id": "say2",
           "label": "Meter, 2 picks",
-          "default": "Pick 2 = [p2]. You're saving [save2]."
+          "default": "2 polos: [p2]. You're saving [save2]."
         },
         {
           "type": "text",
@@ -802,7 +893,7 @@
           "type": "text",
           "id": "tray_fine",
           "label": "Under the button",
-          "default": "Price drops at checkout. Free shipping over [free]."
+          "default": "The bundle price shows in your bag. Free shipping over [free]."
         },
         {
           "type": "text",

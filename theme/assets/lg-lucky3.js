@@ -141,7 +141,17 @@
     if (!addBtn.hasAttribute('data-done')) addBtn.textContent = fill(SAY['c' + n]);
     root.classList.toggle('has-picks', !!n);
   }
-  function paint(){ paintSizes(); paintCards(); paintTray(); save(); }
+  /* Mags: one next step, tap does it (size, then the rack, then the bag) */
+  var MAGS = D.mags || {};
+  function guide(){
+    if (!window.Lucky || !Lucky.guide || over()) return;
+    var n = picks().length, rack = function(){ var c = $('#build .l3-pick'); if (c) c.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); };
+    if (S.bagged && !n) Lucky.guide.say(fill(MAGS.bagged), '/checkout');
+    else if (!S.size) Lucky.guide.say(fill(MAGS.size), function(){ needSize(); });
+    else if (n < 3) Lucky.guide.say(fill(MAGS['m' + n]), rack);
+    else Lucky.guide.say(fill(MAGS.m3), add);
+  }
+  function paint(){ paintSizes(); paintCards(); paintTray(); save(); guide(); }
 
   /* ------------------------------------------------------------ actions */
   function setSize(z, quiet){
@@ -164,7 +174,7 @@
     if (i < 0) { toast(fill(SAY.full)); bump(); return; }
     var v = variant(h, S.size);
     if (!v || left(h, S.size) < 1) { toast(fill(SAY.short, { size: S.size })); return; }
-    S.slots[i] = { h: h, z: S.size, id: v.id };
+    S.slots[i] = { h: h, z: S.size, id: v.id }; S.bagged = false;
     if (!S.started){ S.started = true; track('bundle_builder_start', { size: S.size, first: h }); }
     paint(); bump(i);
   }
@@ -259,7 +269,8 @@
         ga: { currency: CUR, value: value, items: pk.map(function(s){ var v = variant(s.h, s.z); return { item_id: String(s.id), item_name: BY[s.h].t, item_variant: label(s.z), price: value / pk.length, quantity: 1 }; }) },
         count: pk.length, value: value
       }, 'AddToCart');
-      S.slots = [null, null, null]; S.started = false;
+      S.slots = [null, null, null]; S.started = false; S.bagged = true;
+      if (window.Lucky && Lucky.toast) Lucky.toast(fill(MAGS.added), { mags: true });
       addBtn.removeAttribute('data-busy'); addBtn.setAttribute('data-done', ''); addBtn.textContent = fill(SAY.added);
       paint();
       setTimeout(function(){ addBtn.removeAttribute('data-done'); paint(); }, 2000);
@@ -353,6 +364,7 @@
   }
 
   /* ------------------------------------------------------------ go */
+  if (window.Lucky && Lucky.guide) Lucky.guide.init({ host: root, avoid: [tray] });
   track('ViewContent', { fb: { content_name: 'Lucky 3', content_type: 'product_group', value: T[3] / 100, currency: CUR }, ga_name: 'view_promotion', ga: { promotion_name: 'Lucky 3', creative_name: 'lucky-3' } }, 'ViewContent');
   paint();
   /* email deep links: ?combo= fills a locker, ?size= jumps to the rack (after load, or the browser's own scroll restore wins) */

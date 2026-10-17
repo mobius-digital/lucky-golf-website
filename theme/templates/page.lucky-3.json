@@ -116,11 +116,16 @@
             "q": "Can I grab more than three?",
             "a": "<p>The bundle price covers one locker of three per order. Any extra polos in the same order are [p1] each.</p>"
           }
+        },
+        "words_mags": {
+          "type": "mags_words",
+          "settings": {}
         }
       },
       "block_order": [
         "words_page",
         "words_build",
+        "words_mags",
         "c1",
         "c2",
         "c3",
