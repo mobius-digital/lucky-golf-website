@@ -211,5 +211,6 @@
   .l3-hero.has-ph .l3-hero-in{display:block;position:relative;max-width:none;padding:0}
   .l3-hero.has-ph .l3-hero-ph{border-radius:0;width:100%;aspect-ratio:3/2;max-height:calc(100vh - 120px);min-height:620px}
   .l3-hero.has-ph .l3-hero-ph img{object-position:left 40%}
-  .l3-hero.has-ph .l3-hero-copy{position:absolute;top:50%;transform:translateY(-50%);right:max(var(--lg-pad),calc((100vw - var(--lg-wrap)) / 2 + var(--lg-pad)));width:min(30vw,440px)}
+  .l3-hero.has-ph .l3-hero-copy{position:absolute;top:50%;transform:translateY(-50%);left:69.5%;right:var(--lg-pad);max-width:440px}
+  .l3-hero.has-ph .lg-d1{font-size:clamp(48px,4.6vw,76px)}
 }
