@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eclipse Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F6F3;--panel:#fff;--ink:#101410;--muted:#5d655e;--rule:#E1DED6;--gold:#C29A2B;--ok:#0E6B3A;--warn:#8A5A00;--bad:#8C2F2F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1911;--panel:#10221A;--ink:#F4F3F0;--muted:#A9B5AC;--rule:#22382B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1911;--panel:#10221A;--ink:#F4F3F0;--muted:#A9B5AC;--rule:#22382B;color-scheme:dark}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1400px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-variation-settings:"wdth" 66;font-weight:800;text-transform:uppercase;line-height:.96;margin:0}
+.top{padding:40px 0 24px;border-bottom:1px solid var(--rule)} .top h1{font-size:clamp(30px,4vw,52px)} .top p{max-width:70ch;color:var(--muted);margin:12px 0 0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:24px 0}
+.sum div{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px} .sum b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.sum p{margin:0;color:var(--ink)} .sum ul{margin:0;padding-left:18px} .sum li{margin:4px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:13px} .toc a{color:var(--muted);text-decoration:none;text-transform:uppercase;letter-spacing:.1em;font-weight:700} .toc a:hover{color:var(--ink)}
+.row{padding:36px 0;border-bottom:1px solid var(--rule)} .row header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px} .row h2{font-size:clamp(24px,2.6vw,34px)}
+.st{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid} .st-match{color:var(--ok);border-color:var(--ok)} .st-close{color:var(--warn);border-color:var(--warn)} .st-gap{color:var(--bad);border-color:var(--bad)} .st-ours{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px} @media (max-width:980px){.cols{grid-template-columns:1fr}}
+.col h3{font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:10px;font-weight:700}
+.col img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);background:#000} .col p{margin:12px 0 0;font-size:14px} .muted{color:var(--muted)}
+.none{aspect-ratio:800/569;display:grid;place-items:center;text-align:center;padding:20px;border:1px dashed var(--rule);border-radius:10px;color:var(--muted);font-size:13px}
+.foot{padding:36px 0 60px;color:var(--muted);font-size:14px} .foot h2{font-size:22px;color:var(--ink);margin-bottom:12px} .foot ul{padding-left:18px}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Eclipse family page vs Takomo Lumo</h1><p>Section by section, in their order, measured on their page at 1280 wide and captured on ours at the same width. Nothing on the live site has changed. The pages themselves are on the board.</p></div>
+<div class="sum">
+  <div><b>Is it their style?</b><p>Structure: yes, block for block, same order, same heading sizes, same one-line descriptions. Ground: theirs is black end to end; ours is white with one dark band, which is our design system. The Twilight column shows ours on ink so you can pick.</p></div>
+  <div><b>What changed this pass</b><ul><li>The Introducing block is now their carousel exactly: one big slide, title and line centred on a dimmed photo, pill dots with progress, autoplay. One new top-down photo made with Astra, QA sheet included.</li><li>Cover photos were cropped to cards. Now two photo tiles, whole photo showing, here and on the Mallet page.</li><li>Model names on the photo strip, like theirs.</li><li>Daylight / Twilight switch on the board.</li></ul></div>
+  <div><b>Still open, your call</b><ul><li>Daylight or Twilight for the family pages.</li><li>Hero film and two CGI clips (toe hang, wings redo).</li><li>Black heads photographed when the finish lands.</li><li>Hero wording: "Precision-milled. Built for your stroke." Theirs runs three lines plus a sub line.</li></ul></div>
+</div>
+<nav class="toc"><a href="#hero">Hero</a><a href="#intro">Introducing</a><a href="#ai">The new photo, checked</a><a href="#models">Models</a><a href="#strip">Three photos</a><a href="#tech">Tech</a><a href="#compare">Compare</a><a href="#learn">Explainer</a><a href="#gear">Gear</a><a href="#faq">Q&amp;A</a><a href="#cta">Closing</a></nav>
+
+<section class="row" id="hero">
+  <header><h2>Hero</h2><span class="st st-match">Matches theirs</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><img src="img/tk-hero.jpg" alt="Takomo Hero" loading="lazy"><p>Full-bleed video, 772 px tall. Small LUMO wordmark top left, MODELS / TECH / FAQ, an M1 | B1 indicator top right. A 14 px caps label, a 3-line caps statement at 48 px, one 24 px sub line, one orange button.</p></div>
+    <div class="col"><h3>Eclipse, Daylight</h3><img src="img/ours-light-hero.jpg" alt="Eclipse Hero on Daylight" loading="lazy"><p>Same bar, same stack: ECLIPSE wordmark, Models / Tech / FAQ, Blade | Mallet (ours links to the two pages), caps label, two-line statement, one button. Photo instead of film until the film is shot. Theirs has a sub line under the statement; ours doesn&#x27;t, on purpose: fewer words.</p></div>
+    <div class="col"><h3>Eclipse, Twilight</h3><img src="img/ours-dark-hero.jpg" alt="Eclipse Hero on Twilight" loading="lazy"><p class="muted">The same section on ink, the way their whole page is. Switch on the board with Daylight / Twilight.</p></div>
+  </div>
+</section>
+<section class="row" id="intro">
+  <header><h2>Introducing</h2><span class="st st-match">Matches theirs</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><img src="img/tk-intro.jpg" alt="Takomo Introducing" loading="lazy"><p>Overline TAKOMO&#x27;S FIRST PUTTERS, heading INTRODUCING TAKOMO LUMO, then a 16:9 carousel (1052 x 592) of three photos, each with a caps caption and one line: Golf is not a geometry test / Trust your instincts again / Confidence starts at address.</p></div>
+    <div class="col"><h3>Eclipse, Daylight</h3><img src="img/ours-light-intro.jpg" alt="Eclipse Introducing on Daylight" loading="lazy"><p>Rebuilt to their spec: overline LUCKY&#x27;S PUTTERS, heading INTRODUCING THE ECLIPSE, one 16:9 slide at a time, the photo dimmed, a 71 px caps title and one 18 px line centred on it, a pill of dots with a progress fill and a pause button, autoplay every six seconds. Slide 2 is a new top-down shot of the Mallet beside the ball, made with Astra from our real product photos and checked below. Slides 1 and 3 are September shoot photos.</p></div>
+    <div class="col"><h3>Eclipse, Twilight</h3><img src="img/ours-dark-intro.jpg" alt="Eclipse Introducing on Twilight" loading="lazy"><p class="muted">The same section on ink, the way their whole page is. Switch on the board with Daylight / Twilight.</p></div>
+  </div>
+</section>
+<section class="row" id="ai">
+  <header><h2>The new photo, checked</h2><span class="st st-close">Close, with a reason</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><img src="img/ai-overhead.jpg" alt="Takomo The new photo, checked" loading="lazy"><p>Their slide 2: the B1 at address beside the ball on bent grass, shot straight down.</p></div>
+    <div class="col"><h3>Ours</h3><img src="img/ai-overhead.jpg" alt="Eclipse The new photo, checked on Daylight" loading="lazy"><p>Ours, same framing. QA at 100% beside the real Shopify photo: clover off the top (correct, it lives on the rear flank), wings long and parallel with a rounded U (close), satin gold and gold shaft (match). Still different: the shaft meets a squared tab at the heel where the real putter has a short slanted neck, and the sight line sits a touch forward. Your call whether that passes, or we reshoot it for real.</p></div>
+    <div class="col"><h3>QA sheet</h3><img src="img/ai-overhead-qa.jpg" alt="QA sheet" loading="lazy"><p class="muted">The AI head at 100% beside the real product photo, every difference written out.</p></div>
+  </div>
+</section>
+<section class="row" id="models">
+  <header><h2>Models</h2><span class="st st-match">Matches theirs</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><img src="img/tk-models.jpg" alt="Takomo Models" loading="lazy"><p>Overline MODELS, heading MALLET. BLADE. PICK YOUR SHAPE., one lead line, a Satin Steel | Black DLC toggle. Two cards (504 x 347 photo on a sky background), name in caps with the type in orange, two short paragraphs with Show more, one button each.</p></div>
+    <div class="col"><h3>Eclipse, Daylight</h3><img src="img/ours-light-models.jpg" alt="Eclipse Models on Daylight" loading="lazy"><p>Same, with Gold | Black (coming soon). The Black side shows two labelled photo slots until the black heads are shot. Their card photo is the club on a sky plate; ours is the cut-out on the warm grey tile. Same text length, same Show more, same one button.</p></div>
+    <div class="col"><h3>Eclipse, Twilight</h3><img src="img/ours-dark-models.jpg" alt="Eclipse Models on Twilight" loading="lazy"><p class="muted">The same section on ink, the way their whole page is. Switch on the board with Daylight / Twilight.</p></div>
+  </div>
+</section>
+<section class="row" id="strip">
+  <header><h2>Three photos</h2><span class="st st-close">Close, with a reason</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><div class="none">No capture. Their page blocks headless browsers and the pane timed out on this section; the facts on the left are measured from the page itself.</div><p>Three portrait photos (593 x 720, 420 x 560, 593 x 720), staggered, LUMO M1 and LUMO B1 as small caps captions on the outer two.</p></div>
+    <div class="col"><h3>Eclipse, Daylight</h3><img src="img/ours-light-strip.jpg" alt="Eclipse Three photos on Daylight" loading="lazy"><p>Three landscape photos at their own 3:2 shape with ECLIPSE MALLET and ECLIPSE BLADE captions on the outer two. Theirs are portrait because they shot portrait; ours are landscape because the September shoot is landscape. Cropping ours to portrait is what you told us not to do.</p></div>
+    <div class="col"><h3>Eclipse, Twilight</h3><img src="img/ours-dark-strip.jpg" alt="Eclipse Three photos on Twilight" loading="lazy"><p class="muted">The same section on ink, the way their whole page is. Switch on the board with Daylight / Twilight.</p></div>
+  </div>
+</section>
+<section class="row" id="tech">
+  <header><h2>Tech</h2><span class="st st-close">Close, with a reason</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><img src="img/tk-tech.jpg" alt="Takomo Tech" loading="lazy"><p>Overline TECH, heading PRECISION-MILLED. CAREFULLY BALANCED. Three cards: a 16:9 CGI clip (322 x 181), a caps title at 28 px, one paragraph at 16 px in grey.</p></div>
+    <div class="col"><h3>Eclipse, Daylight</h3><img src="img/ours-light-tech.jpg" alt="Eclipse Tech on Daylight" loading="lazy"><p>Same grid, same sizes. Heading PRECISION-MILLED. PROPERLY WEIGHTED. Two real clips (the Mallet face, the Blade top line) and one labelled slot for the toe-hang clip that still needs making. The drawn diagram is gone. The wings clip is out until it&#x27;s redone.</p></div>
+    <div class="col"><h3>Eclipse, Twilight</h3><img src="img/ours-dark-tech.jpg" alt="Eclipse Tech on Twilight" loading="lazy"><p class="muted">The same section on ink, the way their whole page is. Switch on the board with Daylight / Twilight.</p></div>
+  </div>
+</section>
+<section class="row" id="compare">
+  <header><h2>Compare</h2><span class="st st-match">Matches theirs</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><img src="img/tk-compare.jpg" alt="Takomo Compare" loading="lazy"><p>Heading COMPARING M1 AND B1, one lead paragraph, a six-row table (Look, Onset, Alignment line, Feel, Best for, Key benefit) with a small button under each column.</p></div>
+    <div class="col"><h3>Eclipse, Daylight</h3><img src="img/ours-light-compare.jpg" alt="Eclipse Compare on Daylight" loading="lazy"><p>Same heading shape, same six rows with Toe hang in place of Onset (we don&#x27;t have an onset number yet), same two buttons. Lighter rules, no boxed frame.</p></div>
+    <div class="col"><h3>Eclipse, Twilight</h3><img src="img/ours-dark-compare.jpg" alt="Eclipse Compare on Twilight" loading="lazy"><p class="muted">The same section on ink, the way their whole page is. Switch on the board with Daylight / Twilight.</p></div>
+  </div>
+</section>
+<section class="row" id="learn">
+  <header><h2>Explainer</h2><span class="st st-match">Matches theirs</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><div class="none">No capture. Their page blocks headless browsers and the pane timed out on this section; the facts on the left are measured from the page itself.</div><p>Photo left (561 x 749, portrait), three questions right at 32 px caps with 16 px grey answers: What does torque mean? / What is a low-torque putter? / How is Lumo different?</p></div>
+    <div class="col"><h3>Eclipse, Daylight</h3><img src="img/ours-light-learn.jpg" alt="Eclipse Explainer on Daylight" loading="lazy"><p>Photo left (3:2 again), three questions right: What is toe hang? / Which one fits my stroke? / Why no insert? Our answers are shorter than theirs.</p></div>
+    <div class="col"><h3>Eclipse, Twilight</h3><img src="img/ours-dark-learn.jpg" alt="Eclipse Explainer on Twilight" loading="lazy"><p class="muted">The same section on ink, the way their whole page is. Switch on the board with Daylight / Twilight.</p></div>
+  </div>
+</section>
+<section class="row" id="gear">
+  <header><h2>Gear</h2><span class="st st-match">Matches theirs</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><div class="none">No capture. Their page blocks headless browsers and the pane timed out on this section; the facts on the left are measured from the page itself.</div><p>Two photos (420 x 560 and 633 x 720) with small caps labels: SUPERSTROKE GRIP, PREMIUM HEAD COVER. No cards, no prices.</p></div>
+    <div class="col"><h3>Eclipse, Daylight</h3><img src="img/ours-light-gear.jpg" alt="Eclipse Gear on Daylight" loading="lazy"><p>Two photo tiles with labels: HEAD COVERS (Blade and Mallet, $29.95 each) and PUTTER GRIPS. Whole photo showing on the tile, nothing cropped. The cover cards are gone here and on the Mallet page.</p></div>
+    <div class="col"><h3>Eclipse, Twilight</h3><img src="img/ours-dark-gear.jpg" alt="Eclipse Gear on Twilight" loading="lazy"><p class="muted">The same section on ink, the way their whole page is. Switch on the board with Daylight / Twilight.</p></div>
+  </div>
+</section>
+<section class="row" id="faq">
+  <header><h2>Q&amp;A</h2><span class="st st-match">Matches theirs</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><div class="none">No capture. Their page blocks headless browsers and the pane timed out on this section; the facts on the left are measured from the page itself.</div><p>Overline FAQ, heading QUESTIONS AND ANSWERS, nine accordion questions at 16 px bold, answers in grey.</p></div>
+    <div class="col"><h3>Eclipse, Daylight</h3><img src="img/ours-light-faq.jpg" alt="Eclipse Q&amp;A on Daylight" loading="lazy"><p>Heading QUESTIONS AND ANSWERS, nine questions. Ours cover length, Blade or Mallet, milled or insert, weights, left hand, headcover, grip, returns, the black finish.</p></div>
+    <div class="col"><h3>Eclipse, Twilight</h3><img src="img/ours-dark-faq.jpg" alt="Eclipse Q&amp;A on Twilight" loading="lazy"><p class="muted">The same section on ink, the way their whole page is. Switch on the board with Daylight / Twilight.</p></div>
+  </div>
+</section>
+<section class="row" id="cta">
+  <header><h2>Closing</h2><span class="st st-match">Matches theirs</span></header>
+  <div class="cols">
+    <div class="col"><h3>Takomo</h3><div class="none">No capture. Their page blocks headless browsers and the pane timed out on this section; the facts on the left are measured from the page itself.</div><p>Full-bleed video, 800 px tall, heading READY TO TRUST YOUR INSTINCTS AGAIN?, two-line sub, one button GET YOUR LUMO.</p></div>
+    <div class="col"><h3>Eclipse, Daylight</h3><img src="img/ours-light-cta.jpg" alt="Eclipse Closing on Daylight" loading="lazy"><p>Full-bleed photo, heading ROLL IT IN., one button. No sign-off block, no Mags on this page.</p></div>
+    <div class="col"><h3>Eclipse, Twilight</h3><img src="img/ours-dark-cta.jpg" alt="Eclipse Closing on Twilight" loading="lazy"><p class="muted">The same section on ink, the way their whole page is. Switch on the board with Daylight / Twilight.</p></div>
+  </div>
+</section>
+<div class="foot"><h2>The Mallet page, same rules</h2><ul>
+<li>Buy box: three short paragraphs like their M1 page (the lede, what it is, who it's for), then Read the full breakdown.</li>
+<li>The full breakdown: four paragraphs and Type / Characteristics / Design / For who / In the box / Care guide, their headings.</li>
+<li>Tech: the face clip plus two labelled slots. Compare: the same six-row table, your column marked. Specs: Club / Shaft / Grip tabs. Reviews, reels, Others also viewed with the whole cover showing, sign-off.</li>
+</ul></div>
+</div></body></html>

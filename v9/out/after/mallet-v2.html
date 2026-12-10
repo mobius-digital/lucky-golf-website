@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eclipse Mallet · Lucky Golf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lucky.css">
+<link rel="stylesheet" href="site.css">
+<style>:root{--lg-contour-day:url(img/lucky-contour-day.webp);--lg-contour-tw:url(img/lucky-contour-tw.webp)}</style>
+<style>
+/* ---------- The putter product page, proposed order (2026-10-18), on the Carver's page CSS.
+     What's new against the live page: a two-sentence lede with "Read the full breakdown", the breakdown
+     section, the film right after it, the spec sheet with Clubs / Shafts / Grips tabs and the rows we were
+     missing, a sticky bar that is also the page nav, and a "Reviewed on camera" row. ---------- */
+
+/* ---------- Carver 02 · page layout only; every look comes from lucky.css ---------- */
+.pdp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-bottom:var(--lg-sec)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal figure{margin:0;position:relative;border-radius:var(--lg-r-card);overflow:hidden;background:var(--lg-tile);aspect-ratio:1;cursor:zoom-in}
+.gal figure.wide{grid-column:1/-1;aspect-ratio:3/2}
+.gal img{display:block;width:100%;height:100%;object-fit:cover}
+.gal figure.cut img{object-fit:contain;mix-blend-mode:multiply;padding:28px}
+.gal .lg-tag{position:absolute;left:14px;top:14px}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(6,17,11,.72);color:#F4F3F0;padding:6px 10px;border-radius:8px}
+.dots{display:none}
+.buy{position:sticky;top:96px}
+.buy h1{margin-top:4px}
+.rvl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;font-size:var(--lg-fs-base)}
+.rvl a{color:var(--lg-ink-70);text-decoration:none}
+.rvl a:hover{color:var(--lg-ink);text-decoration:underline}
+.price{margin-top:16px;display:flex;align-items:baseline;gap:8px}
+.price b{font-variation-settings:'wdth' 100;font-weight:600;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.price span{color:var(--lg-ink-64);font-size:var(--lg-fs-base)}
+.buy .lg-body{margin-top:10px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:24px 0 10px}
+.row .lg-label{color:var(--lg-ink)}
+.row .m.hint{color:var(--lg-gold-text);font-weight:600}
+.row .m{color:var(--lg-ink-64);text-transform:none;letter-spacing:0;font-variation-settings:'wdth' 100;font-weight:500;font-size:var(--lg-fs-sm)}
+.row a{font-size:var(--lg-fs-sm);color:var(--lg-gold-text);font-weight:600;text-decoration:none}
+.row a:hover{text-decoration:underline}
+.fins{display:flex;gap:10px}
+.fin{display:flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border:1px solid var(--lg-rule);border-radius:14px;text-decoration:none;color:var(--lg-ink);min-height:60px}
+.fin .lg-swatch{width:48px;height:48px;border:0;background:var(--lg-tile);border-radius:10px;pointer-events:none}
+.fin b{display:block;font-size:var(--lg-fs-base)}
+.fin span{display:block;color:var(--lg-ink-64);font-size:var(--lg-fs-sm)}
+.fin[aria-current]{border:2px solid var(--lg-ink);padding:5px 17px 5px 5px}
+.lofts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.lofts .lg-chip{padding:0 6px;font-size:13px;letter-spacing:.04em}
+.lofts .lg-chip small{margin-left:3px;font-size:11px;opacity:.75}
+.lofts .lg-chip[data-dead]{cursor:not-allowed}
+.stocknote{margin:10px 0 0;font-size:var(--lg-fs-sm);color:var(--lg-ink-70)}
+.stocknote a{color:var(--lg-gold-text);font-weight:600}
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.set button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;padding:12px 14px;min-height:64px;
+  border:1px solid var(--lg-rule);border-radius:var(--lg-r);background:var(--lg-page);color:var(--lg-ink);cursor:pointer;text-align:left}
+.set button b{font-variation-settings:'wdth' 66;font-weight:800;text-transform:uppercase;font-size:17px;line-height:1}
+.set button span{color:var(--lg-ink-64);font-size:var(--lg-fs-sm)}
+.set button[aria-pressed="true"]{border:2px solid var(--lg-ink);padding:11px 13px}
+.set .fl{position:absolute;top:0;left:12px;translate:0 -50%;padding:3px 9px;border-radius:999px;background:var(--lg-gold);color:#17140F;white-space:nowrap;
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 78;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:10px;line-height:1.3}
+.cta{margin-top:22px}
+.cta .lg-btn{width:100%;min-height:58px;font-size:14px}
+.trustl{display:grid;gap:6px;margin-top:14px;font-size:var(--lg-fs-sm)}
+.trustl-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.trustl a{color:var(--lg-ink-70)}
+.lg-stock.is-out{color:var(--lg-ink-70)}
+.lg-stock.is-out::before{background:var(--lg-ink-38)}
+/* your pick: a small launch-monitor readout right under the chips */
+.ro{margin-top:12px;border:1px solid var(--lg-rule);border-radius:14px;overflow:hidden}
+.ro-hd{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--lg-rule);color:var(--lg-ink-64)}
+.ro-hd .lg-live i{background:var(--lg-ok)}
+.ro-hd .lg-live.is-out i{background:var(--lg-ink-38)}
+.ro-g{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
+.ro-c{padding:12px 14px;border-right:1px solid var(--lg-rule-08)}
+.ro-c:last-child{border-right:0}
+.ro-c > b{display:block;font-variation-settings:'wdth' 62;font-weight:800;font-size:32px;line-height:.9;font-variant-numeric:tabular-nums}
+.ro-c > b small{font-size:.5em;margin-left:3px;color:var(--lg-ink-64)}
+.ro-c dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0 0;font-size:13px}
+.ro-c dt{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 78;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;color:var(--lg-ink-64);align-self:center}
+.ro-c dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.ro-c.is-out > b{color:var(--lg-ink-64)}
+/* one pick: the readout runs across, loft first, the four numbers beside it */
+.ro-g.is-one .ro-c{display:flex;align-items:center;gap:22px}
+.ro-g.is-one dl{flex:1;margin:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column;gap:4px 12px}
+.ro-g.is-one dd{text-align:left;font-size:16px}
+.buy .lg-faq{margin-top:24px}
+.buy .lg-fq summary{font-size:var(--lg-fs-base);padding:13px 0}
+
+/* film */
+.film .lg-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@media (max-width:900px){.film .lg-split{grid-template-columns:1fr}}
+.film .lg-slot{aspect-ratio:16/9;gap:6px}
+.play{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:var(--lg-page);border:1px solid var(--lg-rule);font-size:20px;color:var(--lg-ink)}
+
+/* grinds */
+.kvs{display:grid;grid-template-columns:1fr 1fr;gap:var(--lg-gut)}
+.kvs .lg-panel{padding:28px}
+.kvs .lg-d3{margin:14px 0 8px}
+.kvs p{margin:0 0 18px;color:var(--lg-ink-70)}
+@media (max-width:760px){.kvs{grid-template-columns:1fr}}
+
+/* the world */
+.mhero{position:relative;overflow:hidden;background:#0B1911;color:var(--lg-on-dark)}
+.mh img{display:block;width:100%;height:clamp(460px,54vw,780px);object-fit:cover}
+.mh::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,17,11,.82) 0%,rgba(6,17,11,.3) 40%,rgba(6,17,11,0) 64%)}
+.mh[hidden]{display:none}
+.mh .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(28px,4vw,56px)}
+.mh .cap .lg-d1{max-width:14ch}
+.mh .cap .lg-body{color:rgba(244,243,240,.86);max-width:52ch}
+.pt{position:absolute;z-index:3;translate:-50% -50%}
+.pt > i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background-image:var(--lg-foil);color:#17140F;font-style:normal;font-weight:800;font-size:13px;
+  box-shadow:0 0 0 6px rgba(237,210,124,.25);cursor:default}
+.pt > div{position:absolute;left:40px;top:50%;translate:0 -50%;width:220px;padding:10px 12px;border-radius:10px;background:rgba(6,17,11,.74);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:13px;line-height:1.35;color:rgba(244,243,240,.86)}
+.pt > div b{display:block;color:#F4F3F0;font-size:14px;margin-bottom:2px}
+.pt.l > div{left:auto;right:40px}
+@media (max-width:900px){.pt > div{display:none}}
+@media (max-width:749px){.pt{display:none}}
+.mh .tagf{position:absolute;right:16px;top:16px;z-index:3}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--lg-pad) 4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail[hidden]{display:none}
+.rail figure{margin:0;flex:none;height:clamp(240px,26vw,340px);scroll-snap-align:start;position:relative;border-radius:var(--lg-r-card);overflow:hidden;background:var(--lg-tile);cursor:zoom-in}
+.rail figure img{height:100%;width:100%;object-fit:cover;display:block}
+.rail .r32{aspect-ratio:3/2}.rail .r23{aspect-ratio:2/3}.rail .r11{aspect-ratio:1}.rail .r45{aspect-ratio:4/5}
+.rail .lg-slot{aspect-ratio:auto;height:clamp(240px,26vw,340px);border-radius:var(--lg-r-card);font-size:14px}
+.rail-foot{display:flex;align-items:center;gap:24px;margin-top:18px}
+.rail-foot .lg-body{margin:0}
+
+/* specs */
+.specs-tabs{margin:20px 0 22px}
+.lg-monitor{margin-bottom:clamp(28px,3vw,40px)}
+.pick{margin:0 0 clamp(28px,3vw,40px)}
+.pick .lg-label{display:block;margin-bottom:10px;color:var(--lg-ink-64)}
+.tbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.tbl{overflow-x:auto;border:1px solid var(--lg-rule);border-radius:var(--lg-r-card);background:var(--lg-page)}
+.tbl .lg-table{min-width:560px}
+.tbl .lg-table thead th:not(:first-child){font-variant-numeric:tabular-nums}
+.note{margin:12px 0 0;color:var(--lg-ink-64);font-size:var(--lg-fs-sm);max-width:70ch}
+[data-spectab][hidden],[data-spec][hidden]{display:none}
+
+/* reviews */
+.rv-top{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center}
+#prox svg{max-width:560px}
+.rv-top .lg-btn-line{margin-top:22px}
+@media (max-width:900px){.rv-top{grid-template-columns:1fr}}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lg-gut);margin-top:clamp(28px,3vw,44px)}
+.qs .lg-quote b{font-size:var(--lg-fs-body)}
+@media (max-width:900px){.qs{grid-template-columns:1fr}}
+.readall{display:flex;width:100%;align-items:center;gap:12px;justify-content:space-between;margin-top:var(--lg-gut);padding:18px 22px;border:1px solid var(--lg-rule);border-radius:var(--lg-r-card);background:var(--lg-page);cursor:pointer;text-align:left;color:var(--lg-ink)}
+.readall b{font-variation-settings:'wdth' 66;font-weight:800;text-transform:uppercase;font-size:18px}
+.readall span{color:var(--lg-ink-64);font-size:var(--lg-fs-sm);flex:1}
+.readall i{font-style:normal;color:var(--lg-gold-text);font-size:24px}
+.jm[hidden]{display:none}
+.jm-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:20px 0 6px}
+.jm-bar select{min-height:44px;border:1px solid var(--lg-rule);border-radius:var(--lg-r);padding:0 12px;background:var(--lg-page);color:var(--lg-ink);font:inherit;font-size:14px}
+.jm-count{color:var(--lg-ink-64);font-size:var(--lg-fs-sm)}
+.jm-item{padding:18px 0;border-bottom:1px solid var(--lg-rule-08)}
+.jm-item b{display:block;margin-top:6px}
+.jm-item p{margin:6px 0;white-space:pre-line;color:var(--lg-ink-70);max-width:70ch}
+.jm-item small{color:var(--lg-ink-64);font-size:13px}
+.jm-more{margin-top:18px}
+
+/* in the wild: the page's one dark band */
+.clips{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:8px}
+.clips::-webkit-scrollbar{display:none}
+.clip{flex:0 0 calc((100% - 36px)/4);min-width:200px;aspect-ratio:9/16;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
+  padding:18px;border:1px dashed var(--lg-rule-dark);border-radius:var(--lg-r-card);background:rgba(244,243,240,.05);color:var(--lg-on-dark-m);font-size:14px;cursor:pointer}
+.clip small{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 78;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--lg-gold-hi)}
+.clip b{color:var(--lg-on-dark);font-size:17px}
+.clip .play{background:transparent;border-color:var(--lg-rule-dark);color:var(--lg-on-dark);margin:0 0 auto}
+.wild-foot{margin-top:18px}
+
+/* more from the bag */
+.more .lg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.more .lg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* sign-off */
+.lg-signoff .who{margin:0 auto 26px}
+
+/* helper modal */
+.hp h4{margin:18px 0 8px;font-size:var(--lg-fs-base)}
+.hp .rec{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--lg-tile)}
+.hp .rec b{display:block;font-variation-settings:'wdth' 66;font-weight:800;text-transform:uppercase;font-size:20px;margin-bottom:4px}
+
+/* sticky add to bag, phones only */
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:var(--lg-z-rail);display:none;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:var(--lg-page);border-top:1px solid var(--lg-rule)}
+.stickybar b{display:block;font-size:14px;line-height:1.2}
+.stickybar span{color:var(--lg-ink-64);font-size:13px}
+.stickybar > div{flex:1;min-width:0}
+.stickybar .lg-btn{min-height:48px;padding:0 20px}
+.stickybar[data-on]{display:flex}
+.stickybar .sb-pick{display:none;gap:8px;flex:none}
+.sb-sel{min-height:44px;padding:0 34px 0 12px;border:1px solid var(--lg-rule);border-radius:var(--lg-r);background:var(--lg-page);color:var(--lg-ink);
+  font:inherit;font-size:14px;font-weight:600;appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.stickybar .sb-change{flex:none;font-size:14px;font-weight:600;color:var(--lg-ink);min-height:44px;display:flex;align-items:center;padding:0 4px}
+.stickybar.is-one .sb-change{display:none}
+@media (min-width:750px){.stickybar.is-one .sb-pick{display:flex}}
+@media (max-width:749px){.stickybar.is-one .sb-change{display:flex}}
+.stickybar .sb-ph{display:none;width:48px;height:48px;border-radius:10px;background:var(--lg-tile);overflow:hidden;flex:none}
+.stickybar .sb-ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:4px}
+@media (min-width:750px){
+  .stickybar{padding:10px max(var(--lg-pad),calc((100vw - var(--lg-wrap)) / 2 + var(--lg-pad)));box-shadow:0 -8px 24px rgba(23,20,15,.08)}
+  .stickybar .sb-ph{display:block}
+  .stickybar b{font-size:16px}
+  .stickybar .lg-btn{min-width:220px}
+}
+.lg-pband .pb{position:relative}
+.lg-pband .pb figcaption{position:absolute;left:12px;bottom:12px;background:rgba(6,17,11,.72);color:#F4F3F0;padding:6px 10px;border-radius:8px;
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 78;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+/* toasts and Mags stand above the bar, never on it */
+body:has(.stickybar[data-on]) .lg-toast{bottom:92px}
+
+@media (max-width:980px){
+  .pdp{grid-template-columns:1fr}
+  .buy{position:static}
+}
+@media (max-width:749px){
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 calc(var(--lg-pad) * -1);padding:0 var(--lg-pad);scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .gal figure{flex:0 0 86%;scroll-snap-align:center}
+  .gal figure.wide{flex-basis:92%}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:var(--lg-ink-38)}
+  .dots i.on{background:var(--lg-ink)}
+  .lofts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .clip{flex-basis:62%}
+  .mh img{height:560px}
+}
+/* "Who it's for": the one-line fit under the story copy (Takomo's "For who:") */
+.whofor{margin-top:22px;padding-top:16px;border-top:1px solid var(--lg-rule);max-width:52ch}
+body.lg .whofor .lg-label{color:var(--lg-gold-text)}
+.whofor p{margin:6px 0 0;color:var(--lg-ink);font-size:16px;line-height:1.55}
+
+.readmore{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:700;color:var(--lg-gold-text);text-decoration:none;font-size:var(--lg-fs-sm)}
+.readmore:hover{text-decoration:underline}
+/* the full breakdown */
+.bk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media (max-width:860px){.bk{grid-template-columns:1fr}}
+.bk .lg-body + .lg-body{margin-top:14px}
+.bk-facts{margin-top:clamp(20px,3vw,28px);border-top:1px solid var(--lg-rule)}
+.bk-facts div{display:grid;grid-template-columns:minmax(120px,.5fr) 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--lg-rule);font-size:var(--lg-fs-base)}
+.bk-facts span{font-size:var(--lg-fs-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lg-ink-64);align-self:center}
+.bk-facts a{color:var(--lg-gold-text);font-weight:600}
+.bk .lg-frame{margin:0;position:sticky;top:96px}
+/* tech cards (lucky-site.css §9) */
+.ctech{border-top:1px solid var(--lg-rule)}
+.ctech-hd{max-width:640px;margin-bottom:clamp(20px,3vw,36px)}
+.ctech-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ctc{display:flex;flex-direction:column;gap:14px}
+.ctc-media{position:relative;aspect-ratio:16/9;border-radius:var(--lg-r-card);overflow:hidden;background:#0B0D0C}
+.ctc-vid{display:block;width:100%;height:100%;object-fit:cover}
+.ctc-hang{display:block;width:100%;height:100%;background:radial-gradient(70% 90% at 50% 40%,#1d221f,#0B0D0C)}
+.ctc-head{transform-box:view-box;transform-origin:160px 90px;transform:rotate(0deg);transition:transform 1.8s cubic-bezier(.34,1.45,.5,1) .35s}
+.ctc-hang.is-on .ctc-head{transform:rotate(var(--hang))}
+.ctc-arc{opacity:0;transition:opacity .8s ease 1.4s}
+.ctc-hang.is-on .ctc-arc{opacity:.9}
+.ctc-lab{opacity:.55;font:700 10px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:#EDD27C}
+.ctech-stat{display:block;font-size:var(--lg-fs-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lg-gold-text);margin-bottom:4px}
+.ctc-bd h3{margin:2px 0 6px;font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 66;font-weight:800;text-transform:uppercase;font-size:22px;line-height:1.05}
+.ctc-bd p{margin:0;color:var(--lg-ink-70);font-size:var(--lg-fs-base);line-height:1.5}
+@media (max-width:860px){.ctech-cards{grid-template-columns:1fr;gap:28px}}
+/* which one's yours (lucky-site.css §9) */
+.cpick{border-top:1px solid var(--lg-rule)}
+.cpick-hd{max-width:640px;margin-bottom:clamp(20px,3vw,32px)}
+.cpick-tbl{border:1px solid var(--lg-rule);border-radius:var(--lg-r-card);overflow:hidden}
+.cpick-row{display:grid;grid-template-columns:minmax(110px,.8fr) 1fr 1fr;border-top:1px solid var(--lg-rule)}
+.cpick-row:first-child{border-top:0}
+.cpick-row > *{padding:14px 18px;font-size:var(--lg-fs-base);line-height:1.4}
+.cpick-k{font-size:var(--lg-fs-xs)!important;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lg-ink-64);align-self:center}
+.cpick-row .is-here{background:rgba(194,154,43,.07)}
+.cpick-col{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--lg-ink);text-decoration:none;padding:18px!important}
+.cpick-col.is-here{background:rgba(194,154,43,.07);box-shadow:inset 0 3px 0 var(--lg-gold)}
+.cpick-ph{display:block;width:100%;max-width:200px;aspect-ratio:4/3;background:var(--lg-tile);border-radius:var(--lg-r-card);overflow:hidden}
+.cpick-ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:10px}
+.cpick-col b{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 66;font-weight:800;text-transform:uppercase;font-size:20px;margin-top:6px}
+.cpick-pr{font-weight:600}
+.cpick-here{font-size:var(--lg-fs-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lg-gold-text)}
+.cpick-go > *{padding-top:16px;padding-bottom:18px}
+.cpick-more{margin-top:14px;font-size:var(--lg-fs-sm)}
+.cpick-more a{color:var(--lg-gold-text);font-weight:700;text-decoration:none}
+@media (max-width:760px){
+  .cpick-row{grid-template-columns:1fr 1fr}
+  .cpick-row > .cpick-k,.cpick-row > span:first-child:empty{grid-column:1 / -1;padding-bottom:0}
+  .cpick-top > span:first-child,.cpick-go > span:first-child{display:none}
+  .cpick-row > *{padding:10px 14px}
+  .cpick-col b{font-size:17px}
+  .cpick-go .lg-btn-line{width:100%;justify-content:center;padding-inline:8px}
+}
+/* spec tabs */
+.specs-tabs{margin-top:clamp(18px,2.5vw,26px)}
+.tbl[hidden]{display:none}
+/* reviewed on camera */
+.cam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lg-gut);margin-top:clamp(18px,2.5vw,26px)}
+@media (max-width:760px){.cam{grid-template-columns:1fr}}
+.cam .lg-slot{aspect-ratio:4/5;min-height:0}
+/* the sticky bar doubles as page nav */
+.sb-nav{display:flex;gap:18px;margin-left:12px}
+.sb-nav a{font-size:var(--lg-fs-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lg-ink-70);text-decoration:none;white-space:nowrap}
+.sb-nav a:hover{color:var(--lg-ink)}
+@media (max-width:980px){.sb-nav{display:none}}
+/* second pass: section heads without eyebrows, Takomo's simple table */
+.hd2{margin-bottom:clamp(18px,2.5vw,28px)}
+.hd2 h2{margin:0}
+.hd2 .ld{margin:12px 0 0;max-width:56ch;color:var(--lg-ink-70);font-size:var(--lg-fs-lead);line-height:1.5}
+.ep-tbl{width:100%;border-collapse:collapse;font-size:var(--lg-fs-sm)}
+.ep-tbl th,.ep-tbl td{text-align:left;padding:16px 14px;border-top:1px solid var(--lg-rule);vertical-align:top}
+.ep-tbl thead th{border-top:0;font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 66;font-weight:800;text-transform:uppercase;font-size:clamp(16px,1.4vw,19px);line-height:1;padding-bottom:18px}
+.ep-tbl thead th span{display:block;font-weight:500;font-variation-settings:'wdth' 100;text-transform:none;font-size:13px;color:var(--lg-ink-70);margin-top:6px}
+.ep-tbl thead th em{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--lg-gold-text);margin-top:6px}
+.ep-tbl tbody th{font-weight:700;color:var(--lg-ink);width:18%}
+.ep-tbl td{color:var(--lg-ink-70)}
+.ep-tbl .here{background:rgba(194,154,43,.06)}
+.ep-tbl tfoot td{padding-top:18px}
+@media (max-width:640px){.ep-tbl{font-size:13px}.ep-tbl th,.ep-tbl td{padding:12px 8px}.ep-tbl tbody th{width:22%}}
+.ctc-bd h3{font-size:clamp(20px,1.8vw,24px)}
+.lg-card-ph.is-fit img{object-fit:contain;padding:10%}
+</style>
+</head>
+<body class="lg">
+<div class="lg-tick"><div class="lg-tick-in">
+  <a href="faq.html#returns"><b>Sixty days</b> to prove us wrong</a><a href="faq.html#shipping">Ships in 1 to 2 business days</a><a href="faq.html#shipping">Free shipping at $198</a>
+</div></div>
+<header class="lg-hdr">
+  <div class="lg-hdr-in" style="position:relative">
+    <a class="lg-logo" href="home.html" aria-label="Lucky Golf home"><svg viewBox="164.15 237.42 513.48 118.24" fill="currentColor" fill-rule="nonzero" role="img" aria-label="Lucky Golf"><path d="M 294.949219 282.929688 C 294.460938 282.714844 294.03125 282.59375 293.699219 282.523438 C 297.121094 263.269531 292.363281 240.539062 279.234375 239.039062 C 265.09375 237.421875 266.507812 249.339844 260.847656 254.996094 C 255.191406 260.65625 243.273438 259.242188 244.890625 273.382812 C 246.257812 285.347656 265.269531 290.367188 283.203125 288.570312 L 278.699219 294.238281 C 262.21875 293.636719 246.140625 298.761719 244.890625 309.730469 C 243.273438 323.871094 255.191406 322.457031 260.847656 328.113281 C 263.574219 330.835938 264.660156 335.011719 266.632812 338.429688 C 269.761719 343.292969 283.121094 337.703125 285.691406 330.847656 C 288.265625 323.988281 282.480469 313.277344 283.765625 305.988281 C 276.691406 301.917969 276.902344 298.785156 278.835938 296.5625 C 278.992188 296.382812 279.175781 296.152344 279.375 295.898438 C 279.417969 295.847656 279.457031 295.796875 279.5 295.742188 C 279.691406 295.5 279.890625 295.238281 280.109375 294.949219 C 280.234375 294.789062 280.367188 294.609375 280.496094 294.4375 C 280.523438 294.398438 280.550781 294.363281 280.578125 294.328125 C 282.117188 292.28125 284.175781 289.5 286.164062 287.316406 C 287.488281 285.863281 288.773438 284.675781 289.835938 284.183594 C 290.195312 284.019531 290.546875 283.90625 290.894531 283.820312 L 290.898438 283.824219 C 291.320312 283.71875 291.730469 283.675781 292.132812 283.671875 C 292.207031 283.667969 292.277344 283.667969 292.351562 283.667969 C 292.523438 283.671875 292.695312 283.683594 292.863281 283.703125 C 292.929688 283.710938 292.996094 283.722656 293.0625 283.734375 C 295.753906 284.132812 297.695312 286.277344 297.695312 286.277344 C 297.695312 286.277344 297.179688 283.902344 294.949219 282.929688 "/><path d="M 313.265625 296.65625 C 313.960938 303.082031 310.050781 306.191406 305.300781 313.691406 C 302.289062 318.445312 305.378906 334.914062 309.382812 341.394531 C 311.1875 342.859375 313.25 343.808594 315.582031 344.074219 C 329.722656 345.691406 328.308594 333.769531 333.964844 328.113281 C 337.632812 324.445312 343.933594 323.746094 347.46875 319.851562 Z M 313.265625 296.65625 "/><path d="M 292.835938 290.691406 C 289.980469 289.261719 287.980469 292.976562 288.550781 294.179688 C 288.550781 294.179688 289.121094 294.40625 291.40625 294.179688 C 293.691406 293.957031 294.679688 291.613281 292.835938 290.691406 "/><path d="M 351.003906 318.273438 C 350.675781 318.046875 349.992188 317.570312 349.226562 317.03125 C 349.972656 315.183594 350.28125 312.839844 349.925781 309.730469 C 348.601562 298.140625 330.726562 293.066406 313.308594 294.390625 L 348.574219 318.371094 C 348.578125 318.367188 348.582031 318.363281 348.582031 318.355469 L 351.003906 320 C 351.003906 320 347.335938 325.910156 347.445312 326.449219 C 347.550781 326.988281 351.863281 327.851562 353.699219 324.617188 C 355.53125 321.382812 351.972656 318.9375 351.003906 318.273438 "/><path d="M 333.964844 254.996094 C 328.308594 249.339844 329.722656 237.421875 315.582031 239.039062 C 303.851562 240.378906 298.800781 258.675781 300.300781 276.289062 C 298.65625 276.320312 298.054688 277.136719 298.054688 278.1875 C 298.054688 279.035156 300.769531 280.578125 300.769531 280.578125 C 300.4375 280.289062 299.074219 279.050781 299.074219 278.355469 C 299.074219 277.5625 299.527344 277.050781 301.144531 277.050781 C 302.757812 277.050781 308.199219 276.199219 310.863281 278.894531 C 313.53125 281.585938 312.574219 285.414062 311.46875 286.347656 C 311.460938 286.351562 311.449219 286.339844 311.441406 286.34375 C 311.230469 287.015625 310.949219 287.714844 310.535156 288.453125 C 328.777344 290.5625 348.53125 285.585938 349.925781 273.382812 C 351.542969 259.242188 339.621094 260.65625 333.964844 254.996094 "/><path d="M 177.238281 327.636719 L 219.746094 327.636719 L 219.746094 340.023438 L 164.148438 340.023438 L 164.148438 241.492188 L 177.238281 241.492188 Z M 177.238281 327.636719 "/><path d="M 393.703125 327.074219 C 383.992188 317.222656 379.207031 305.117188 379.207031 290.757812 C 379.207031 276.402344 383.992188 264.296875 393.703125 254.441406 C 403.417969 244.589844 415.804688 239.664062 430.726562 239.664062 C 448.742188 239.664062 464.789062 248.953125 473.234375 263.589844 L 461.832031 270.207031 C 456.203125 259.367188 444.238281 252.332031 430.726562 252.332031 C 419.324219 252.332031 410.03125 255.992188 402.855469 263.3125 C 395.675781 270.632812 392.15625 279.78125 392.15625 290.757812 C 392.15625 301.597656 395.675781 310.746094 402.855469 318.0625 C 410.03125 325.386719 419.324219 329.046875 430.726562 329.046875 C 444.238281 329.046875 456.203125 322.007812 461.832031 311.308594 L 473.234375 317.785156 C 469.152344 325.105469 463.242188 331.015625 455.636719 335.378906 C 448.035156 339.742188 439.734375 341.855469 430.726562 341.855469 C 415.804688 341.855469 403.417969 336.925781 393.703125 327.074219 "/><path d="M 569.875 340.023438 L 553.828125 340.023438 L 511.316406 292.726562 L 511.316406 340.023438 L 498.226562 340.023438 L 498.226562 241.492188 L 511.316406 241.492188 L 511.316406 285.972656 L 552.417969 241.492188 L 568.464844 241.492188 L 524.972656 289.351562 Z M 569.875 340.023438 "/><path d="M 677.632812 241.492188 L 642.726562 300.1875 L 642.726562 340.023438 L 629.632812 340.023438 L 629.632812 300.046875 L 594.867188 241.492188 L 609.503906 241.492188 L 636.25 287.664062 L 662.992188 241.492188 Z M 677.632812 241.492188 "/><path d="M 343.609375 338.0625 L 343.609375 341.878906 L 345.386719 341.878906 C 346.871094 341.878906 347.761719 341.136719 347.761719 339.988281 C 347.761719 338.695312 346.984375 338.0625 345.386719 338.0625 Z M 348.277344 343.878906 L 351.132812 349.109375 L 348.019531 349.109375 L 345.613281 344.472656 L 343.609375 344.472656 L 343.609375 349.109375 L 340.757812 349.109375 L 340.757812 335.394531 L 345.386719 335.394531 C 348.613281 335.394531 350.613281 337.320312 350.613281 339.839844 C 350.613281 341.769531 349.835938 343.101562 348.277344 343.878906 M 353.765625 350.960938 C 356.171875 348.550781 357.359375 345.660156 357.359375 342.25 C 357.359375 338.84375 356.171875 335.953125 353.765625 333.539062 C 351.390625 331.132812 348.539062 329.945312 345.167969 329.945312 C 341.792969 329.945312 338.902344 331.132812 336.492188 333.539062 C 334.121094 335.953125 332.9375 338.84375 332.9375 342.25 C 332.9375 345.660156 334.121094 348.550781 336.492188 350.960938 C 338.902344 353.367188 341.792969 354.554688 345.167969 354.554688 C 348.539062 354.554688 351.390625 353.367188 353.765625 350.960938 M 345.167969 328.835938 C 348.871094 328.835938 352.023438 330.132812 354.652344 332.765625 C 357.285156 335.394531 358.582031 338.542969 358.582031 342.25 C 358.582031 345.957031 357.285156 349.109375 354.652344 351.738281 C 352.023438 354.371094 348.871094 355.664062 345.167969 355.664062 C 341.460938 355.664062 338.3125 354.371094 335.679688 351.738281 C 333.046875 349.109375 331.75 345.957031 331.75 342.25 C 331.75 338.542969 333.046875 335.394531 335.679688 332.765625 C 338.3125 330.132812 341.460938 328.835938 345.167969 328.835938 "/></svg></a>
+    <nav class="lg-nav" aria-label="Primary"><div class="nv"><button type="button" aria-expanded="false" aria-controls="mega-0">Wedges</button><div class="mega" id="mega-0"><div class="mega-in"><div class="mega-intro"><p class="lg-d3">Wedges</p><p>Forged, spin-happy, and priced without a tour contract baked in.</p><a class="lg-link" href="clubs.html#wedges">All wedges <span>&rarr;</span></a></div><div class="mega-cards"><a class="mt" href="carver.html"><span class="mt-ph"><img src="img/6_2ea13893-f7a8-4035-ad55-75ff49178d48.webp" alt="" loading="lazy"></span><span class="mt-row"><span class="mt-nm">Carver 02 Gold</span><span class="mt-pr">$99</span></span><span class="mt-sub">The one they ask about on the next tee.</span></a><a class="mt" href="black.html"><span class="mt-ph"><img src="img/6_cef3d6fc-8907-4866-b6aa-6301f8c614b5.webp" alt="" loading="lazy"></span><span class="mt-row"><span class="mt-nm">Carver 02 Black</span><span class="mt-pr">$109</span></span><span class="mt-sub">Same forged head, in the dark.</span></a></div><a class="mega-ph" href="clubs.html#wedges"><img src="img/two-gold-wedges.webp" alt="" loading="lazy"><span>Carver 02 Gold, on the fringe</span></a></div></div></div><div class="nv"><button type="button" aria-expanded="false" aria-controls="mega-1">Putters</button><div class="mega" id="mega-1"><div class="mega-in"><div class="mega-intro"><p class="lg-d3">Putters</p><p>Fully milled, finished in gold, and priced like nobody's paying for a tour van.</p><a class="lg-link" href="clubs.html#putters">All putters <span>&rarr;</span></a></div><div class="mega-cards"><a class="mt" href="blade.html"><span class="mt-ph"><img src="img/3_f3d878d3-a4bb-4cc9-82df-f68e8eec3f61.webp" alt="" loading="lazy"></span><span class="mt-row"><span class="mt-nm">Eclipse Blade</span><span class="mt-pr">$199</span></span><span class="mt-sub">Fully milled, and it tells you where you hit it.</span></a><a class="mt" href="mallet.html"><span class="mt-ph"><img src="img/1_b00c01f0-8116-464a-a39c-08a6ebf82b6f.webp" alt="" loading="lazy"></span><span class="mt-row"><span class="mt-nm">Eclipse Mallet</span><span class="mt-pr">$229</span></span><span class="mt-sub">Soft off the face, gold all over.</span></a></div><a class="mega-ph" href="clubs.html#putters"><img src="img/from-the-cup.webp" alt="" loading="lazy"><span>Eclipse, doing its job</span></a></div></div></div><div class="nv"><button type="button" aria-expanded="false" aria-controls="mega-2">Hybrid</button><div class="mega" id="mega-2"><div class="mega-in"><div class="mega-intro"><p class="lg-d3">Hybrid</p><p>Titanium, 19 degrees, and a lot friendlier than the fairway wood you keep leaving in the bag.</p><a class="lg-link" href="clubs.html#hybrid">See the hybrid <span>&rarr;</span></a></div><div class="mega-cards"><a class="mt" href="stryker.html"><span class="mt-ph"><img src="img/3_a032f79a-78ab-436e-81c9-eea7bb5f7f40.webp" alt="" loading="lazy"></span><span class="mt-row"><span class="mt-nm">Stryker</span><span class="mt-pr">$209</span></span><span class="mt-sub">High and easy from the rough.</span></a></div><a class="mega-ph" href="clubs.html#hybrid"><img src="img/11_0464f85e-ccad-487c-bb2a-1c0a5c7b673c.webp" alt="" loading="lazy"><span>Stryker, sitting down</span></a></div></div></div><div class="nv"><button type="button" aria-expanded="false" aria-controls="mega-3">Apparel</button><div class="mega" id="mega-3"><div class="mega-in"><div class="mega-intro"><p class="lg-d3">Apparel</p><p>Polos that move when you swing and hats that say it for you. Thirty days to send them back, tags on.</p><a class="lg-link" href="polos.html">Shop apparel <span>&rarr;</span></a></div><div class="mega-cards"><a class="mt" href="polos.html"><span class="mt-ph"><img src="img/GoldMirage1.webp" alt="" loading="lazy"></span><span class="mt-row"><span class="mt-nm">Polos</span><span class="mt-pr">$67</span></span><span class="mt-sub">Four-way stretch and UPF 50+, loud or quiet.</span></a><a class="mt" href="hats.html"><span class="mt-ph"><img src="img/39.webp" alt="" loading="lazy"></span><span class="mt-row"><span class="mt-nm">Hats</span><span class="mt-pr">$29</span></span><span class="mt-sub">The line on the front does the talking.</span></a><a class="mt" href="gear.html"><span class="mt-ph"><img src="img/DriverHeadCover1.webp" alt="" loading="lazy"></span><span class="mt-row"><span class="mt-nm">Gear</span><span class="mt-pr">From $9.95</span></span><span class="mt-sub">Covers, gloves, grips. The small stuff.</span></a></div><a class="mega-ph" href="polos.html"><img src="img/fit-sunset.webp" alt="" loading="lazy"><span>Nightshade polo, white hat</span></a></div></div></div><a href="story.html">Our Story</a></nav>
+    <div class="lg-hdr-act">
+      <a class="hdr-search" href="search.html" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+      <button type="button" class="bagbtn" data-cart-open aria-label="Open bag"><span class="lg-mags"><img class="is-ink" src="img/mags-bag-ink.webp" alt=""><img class="is-light" src="img/mags-bag-light.webp" alt=""></span><span class="n" data-n="0" aria-hidden="true">0</span></button>
+      <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span><i></i><i></i><i></i></span></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Menu"><details open><summary>Wedges</summary><p class="mn-intro">Forged, spin-happy, and priced without a tour contract baked in.</p><div class="mn-grid"><a class="mn-card" href="carver.html"><span class="mn-ph"><img src="img/6_2ea13893-f7a8-4035-ad55-75ff49178d48.webp" alt="" loading="lazy"></span><span class="mn-row"><span class="mn-nm">Carver 02 Gold</span><span class="mn-pr">$99</span></span><span class="mn-sub">The one they ask about on the next tee.</span></a><a class="mn-card" href="black.html"><span class="mn-ph"><img src="img/6_cef3d6fc-8907-4866-b6aa-6301f8c614b5.webp" alt="" loading="lazy"></span><span class="mn-row"><span class="mn-nm">Carver 02 Black</span><span class="mn-pr">$109</span></span><span class="mn-sub">Same forged head, in the dark.</span></a></div><a class="lg-link mn-all" href="clubs.html#wedges">All wedges <span>&rarr;</span></a></details><details><summary>Putters</summary><p class="mn-intro">Fully milled, finished in gold, and priced like nobody's paying for a tour van.</p><div class="mn-grid"><a class="mn-card" href="blade.html"><span class="mn-ph"><img src="img/3_f3d878d3-a4bb-4cc9-82df-f68e8eec3f61.webp" alt="" loading="lazy"></span><span class="mn-row"><span class="mn-nm">Eclipse Blade</span><span class="mn-pr">$199</span></span><span class="mn-sub">Fully milled, and it tells you where you hit it.</span></a><a class="mn-card" href="mallet.html"><span class="mn-ph"><img src="img/1_b00c01f0-8116-464a-a39c-08a6ebf82b6f.webp" alt="" loading="lazy"></span><span class="mn-row"><span class="mn-nm">Eclipse Mallet</span><span class="mn-pr">$229</span></span><span class="mn-sub">Soft off the face, gold all over.</span></a></div><a class="lg-link mn-all" href="clubs.html#putters">All putters <span>&rarr;</span></a></details><details><summary>Hybrid</summary><p class="mn-intro">Titanium, 19 degrees, and a lot friendlier than the fairway wood you keep leaving in the bag.</p><div class="mn-grid"><a class="mn-card" href="stryker.html"><span class="mn-ph"><img src="img/3_a032f79a-78ab-436e-81c9-eea7bb5f7f40.webp" alt="" loading="lazy"></span><span class="mn-row"><span class="mn-nm">Stryker</span><span class="mn-pr">$209</span></span><span class="mn-sub">High and easy from the rough.</span></a></div><a class="lg-link mn-all" href="clubs.html#hybrid">See the hybrid <span>&rarr;</span></a></details><details><summary>Apparel</summary><p class="mn-intro">Polos that move when you swing and hats that say it for you. Thirty days to send them back, tags on.</p><div class="mn-grid"><a class="mn-card" href="polos.html"><span class="mn-ph"><img src="img/GoldMirage1.webp" alt="" loading="lazy"></span><span class="mn-row"><span class="mn-nm">Polos</span><span class="mn-pr">$67</span></span><span class="mn-sub">Four-way stretch and UPF 50+, loud or quiet.</span></a><a class="mn-card" href="hats.html"><span class="mn-ph"><img src="img/39.webp" alt="" loading="lazy"></span><span class="mn-row"><span class="mn-nm">Hats</span><span class="mn-pr">$29</span></span><span class="mn-sub">The line on the front does the talking.</span></a><a class="mn-card" href="gear.html"><span class="mn-ph"><img src="img/DriverHeadCover1.webp" alt="" loading="lazy"></span><span class="mn-row"><span class="mn-nm">Gear</span><span class="mn-pr">From $9.95</span></span><span class="mn-sub">Covers, gloves, grips. The small stuff.</span></a></div><a class="lg-link mn-all" href="polos.html">Shop apparel <span>&rarr;</span></a></details><a class="mn-link" href="story.html">Our Story <span aria-hidden="true">&rarr;</span></a><a class="mn-photo" href="story.html"><img src="img/walk-off-green.webp" alt="" loading="lazy"><span>It's better to be lucky.</span></a><div class="mn-foot"><a href="faq.html#shipping">Shipping</a><a href="faq.html#returns">Sixty-day returns</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div></nav>
+</header>
+
+<main>
+<nav class="crumb lg-wrap" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li><a href="clubs.html">Clubs</a></li><li><a href="eclipse.html">Putters</a></li><li><span aria-current="page">Eclipse Mallet</span></li></ol></nav>
+
+<!-- ============ THE FOLD ============ -->
+<div class="lg-wrap">
+<div class="pdp">
+  <div>
+    <div class="gal" data-gal aria-label="Product images">
+      <figure class="cut" data-zoom="img/mallet-full-cut.webp"><img src="img/mallet-full-cut.webp" alt="The Eclipse Mallet putter"></figure>
+      <figure class="cut" data-zoom="img/lgp02-gold-pack.webp"><img src="img/lgp02-gold-pack.webp" alt="The Eclipse Mallet from above" loading="lazy"></figure>
+      <figure class="wide" data-zoom="img/black-hat-mallet.webp"><img src="img/black-hat-mallet.webp" alt="The Eclipse Mallet on the green" loading="lazy"></figure>
+      <figure data-zoom="img/two-hats-mallet.webp"><img src="img/two-hats-mallet.webp" alt="The Mallet and two Lucky hats" loading="lazy"></figure>
+    </div>
+    <div class="dots" data-dots aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="buy" id="buy">
+    <h1 class="lg-d1">Eclipse <span class="lg-foil-word">Mallet</span></h1>
+    <div class="rvl"><span class="lg-stars" aria-label="4.7 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><span>4.7 from 61 reviews · <a href="#reviews">read them</a></span></div>
+    <div class="price"><b data-price>$229</b></div>
+    <p class="lg-body" data-lede>Welcome to the meeting. Everybody here has missed a four-footer, and the Eclipse Mallet is how you stop coming back.</p>
+    <p class="lg-body">A precision-milled fang mallet in 304 stainless steel. No insert, so the ball comes off the face crisp and you feel exactly where you hit it.</p>
+    <p class="lg-body">Moderate toe hang for a slight to medium arc, and the weight sits out in the wings, so the putts you don't middle still hold their line.</p>
+    <a class="readmore" href="#story">Read the full breakdown <span aria-hidden="true">&darr;</span></a>
+
+    <div class="row"><span class="lg-label">Hand <span class="m" data-pick="hand"></span></span></div>
+    <div class="lg-chips" data-opt="hand" role="group" aria-label="hand"><button class="lg-chip" type="button" data-v="RH" aria-pressed="true">Right hand</button><button class="lg-chip" type="button" data-v="LH" aria-pressed="false">Left hand</button></div>
+
+    <div class="cta"><button class="lg-btn" type="button" data-atc>Put it in the bag · $229</button></div>
+    <div class="trustl"><span class="lg-stock" data-stockline>In stock · ships in 1 to 2 days</span><span class="trustl-links"><a href="faq.html#returns">Sixty days to make up your mind</a><a href="faq.html#shipping">Free shipping at $195</a><a href="#faq-length">Is 35 inches right for me?</a></span></div>
+
+    <div class="lg-faq">
+      <details class="lg-fq"><summary>What's in the box</summary><div class="lg-fq-a"><p>One putter on the Lucky stock shaft, with the oversized 3.0 grip already fitted. No headcover. The Mallet cover is $29.95.</p></div></details>
+      <details class="lg-fq"><summary>Shipping and returns</summary><div class="lg-fq-a"><p>Orders leave Long Beach, California in 1 to 2 business days. Every club gets sixty days from delivery. Talk to us before anything ships back, because club returns need our OK and a few photos first.</p></div></details>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ THE FULL BREAKDOWN ============ -->
+<section class="lg-sec" id="story"><div class="lg-wrap">
+  <div class="bk">
+    <div>
+      <div class="hd2"><h2 class="lg-d2">The full breakdown</h2></div>
+      <p class="lg-body">The Eclipse Mallet is a precision-milled fang mallet, cut from a solid piece of 304 stainless steel. There is no insert and nothing glued into the face. The face carries a diamond-milled pattern, so the ball comes off crisp and you feel exactly where you hit it.</p>
+      <p class="lg-body">The head is a fang shape: two rear wings with the weight pushed out to the edges. Catch one off the toe and the head stays on its line instead of twisting away, so the ball still rolls where you aimed it.</p>
+      <p class="lg-body">Balance it on a finger and the toe settles about halfway. That is moderate toe hang, built for a stroke with a slight to medium arc. The face opens a touch going back and squares up coming through without you steering it.</p>
+      <p class="lg-body">The oversized 3.0 grip comes fitted. It quiets your hands over the short ones. 3.5 degrees of loft, 72 degree lie, 35 inches, right or left hand, finished in gold from the head to the shaft.</p>
+      <div class="bk-facts">
+        <div><span>Type</span><b>Fang mallet, precision-milled, no insert</b></div>
+        <div><span>Characteristics</span><b>Moderate toe hang, weight out in the wings, oversized grip fitted</b></div>
+        <div><span>Design</span><b>Gold head and shaft, white and gold grip, centre line framed by the wings</b></div>
+        <div><span>For who</span><b>Golfers with a slight to medium arc who want the misses to stay on line</b></div>
+        <div><span>In the box</span><b>The putter, grip fitted. Covers sold separately</b></div>
+        <div><span>Care guide</span><b><a href="faq.html#clubs">Looking after the gold finish</a></b></div>
+      </div>
+    </div>
+    <figure class="lg-frame"><img src="img/putter-in-hand.webp" alt="The Eclipse Mallet in hand" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<!-- ============ THE CLUB IN ACTION ============ -->
+<section class="lg-sec film" id="film" style="padding-top:0"><div class="lg-wrap">
+  <div class="lg-split">
+    <div>
+      <div class="hd2"><h2 class="lg-d2">The Mallet in action</h2><p class="ld">Three putts: centre, toe, heel. Watch the line hold on all three.</p></div>
+    </div>
+    <div class="lg-slot" data-md-open="md-shot" data-title="The film" data-brief="16:9, 40 to 60 seconds. Head from above, alignment at address, then three putts: centre, toe, heel, all holding the line.">
+      <div><span class="play" aria-hidden="true">&#9654;</span><small>Film needed · 16:9 · 40 to 60 s</small>Head from above, alignment at address, then three putts: centre, toe, heel.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ TECH ============ -->
+<section class="lg-sec ctech" id="tech"><div class="lg-wrap">
+  <div class="hd2"><h2 class="lg-d2">Precision-milled. Properly weighted.</h2></div>
+  <div class="ctech-cards">
+    <article class="ctc">
+      <div class="ctc-media"><video class="ctc-vid" muted playsinline loop preload="none" poster="img/vid-mallet-face.jpg" data-src="img/vid-mallet-face.mp4" aria-label="The milled face"></video></div>
+      <div class="ctc-bd"><h3>A precision-milled head. No insert.</h3><p>Cut from solid 304 stainless with a diamond-milled face. Crisp off the face, and you feel exactly where you hit it.</p></div>
+    </article>
+    <article class="ctc">
+      <div class="ctc-media"><div class="lg-slot" style="position:absolute;inset:0;border-radius:0;color:#fff"><div><small>Clip to redo · 6 to 9 s</small>The wings from above, shaft entering at the heel, weight shown out at the edges.</div></div></div>
+      <div class="ctc-bd"><h3>Weight out in the wings.</h3><p>365 grams, pushed to the edges of the head. A putt off the toe still rolls where you aimed it.</p></div>
+    </article>
+    <article class="ctc">
+      <div class="ctc-media"><div class="lg-slot" style="position:absolute;inset:0;border-radius:0;color:#fff"><div><small>Clip to make · 6 to 9 s</small>The Mallet balanced on a finger, the toe settling halfway.</div></div></div>
+      <div class="ctc-bd"><h3>Moderate toe hang.</h3><p>Built for a slight to medium arc, which is most strokes. Not face-balanced, on purpose.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ COMPARING THE TWO ============ -->
+<section class="lg-sec cpick" id="which"><div class="lg-wrap">
+  <div class="hd2"><h2 class="lg-d2">Comparing the Blade and the Mallet</h2><p class="ld">Both are precision-milled, both 3.5 degrees at 35 inches, both gold. The difference is the shape, the toe hang and how much the putter helps when you miss the middle.</p></div>
+  <table class="ep-tbl">
+    <thead><tr><th scope="col">Model</th><th scope="col">Eclipse Blade<span>$199</span></th><th scope="col" class="here">Eclipse Mallet<span>$229</span><em>You're looking at it</em></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Look</th><td>Compact, sharp lines, classic</td><td class="here">Fang mallet, two wings that frame the ball</td></tr>
+      <tr><th scope="row">Toe hang</th><td>Strong, for an arcing stroke</td><td class="here">Moderate, for a slight to medium arc</td></tr>
+      <tr><th scope="row">Alignment line</th><td>One short sight line</td><td class="here">Centre line, framed by the wings</td></tr>
+      <tr><th scope="row">Feel</th><td>Crisp, maximum feedback</td><td class="here">Crisp, steadier on off-centre hits</td></tr>
+      <tr><th scope="row">Best for</th><td>Golfers who want to feel every putt</td><td class="here">Golfers who want the misses to stay on line</td></tr>
+      <tr><th scope="row">Key benefit</th><td>Pace control</td><td class="here">Stays on line off the toe or heel</td></tr>
+    </tbody>
+    <tfoot><tr><td></td><td><a class="lg-btn-line lg-btn-sm" href="blade.html">See the Blade</a></td><td class="here"><a class="lg-btn lg-btn-sm" href="#buy">Put it in the bag</a></td></tr></tfoot>
+  </table>
+  <p class="cpick-more"><a href="eclipse.html">See both putters on one page <span aria-hidden="true">&rarr;</span></a></p>
+</div></section>
+
+<!-- ============ SPECS: tiles + Clubs / Shafts / Grips ============ -->
+<section class="lg-sec lg-contour" id="specs" style="border-top:1px solid var(--lg-rule)"><div class="lg-wrap">
+  <div class="hd">
+    <div class="hd2"><h2 class="lg-d2">Specs</h2><p class="ld">One loft, one length. 3.5 degrees at 35 inches.</p></div>
+  </div>
+  <div class="lg-monitor">
+    <div class="lg-monitor-hd"><span class="lg-label">Eclipse Mallet · LGP02</span><span class="lg-label lg-live"><i></i>In stock</span></div>
+    <div class="lg-monitor-in">
+      <div class="lg-monitor-ph"><img src="img/mallet-full-cut.webp" alt="Eclipse Mallet, the full club"></div>
+      <div class="lg-monitor-tiles">
+        <div class="lg-mt"><span>Fully milled</span><b>304</b><em>stainless steel</em></div>
+        <div class="lg-mt"><span>Head weight</span><b>365 g</b></div>
+        <div class="lg-mt"><span>Lie</span><b>72°</b></div>
+        <div class="lg-mt"><span>Loft</span><b>3.5°</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="seg specs-tabs" data-spectabs role="tablist"><button class="lg-chip" type="button" data-tab="clubs" aria-pressed="true">Club</button><button class="lg-chip" type="button" data-tab="shafts" aria-pressed="false">Shaft</button><button class="lg-chip" type="button" data-tab="grips" aria-pressed="false">Grip</button></div>
+  <div class="tbl" data-spectab="clubs"><table class="lg-table"><tbody>
+    <tr><th scope="row">Head shape</th><td>Fang mallet</td></tr>
+    <tr><th scope="row">Construction</th><td>Precision CNC-milled, no insert</td></tr>
+    <tr><th scope="row">Material</th><td>304 stainless steel</td></tr>
+    <tr><th scope="row">Face</th><td>Milled diamond pattern across the whole face</td></tr>
+    <tr><th scope="row">Neck</th><td>Short slant neck at the heel</td></tr>
+    <tr><th scope="row">Toe hang</th><td>Moderate</td></tr>
+    <tr><th scope="row">Offset</th><td>Minimal</td></tr>
+    <tr><th scope="row">Head weight</th><td>365 g</td></tr>
+    <tr><th scope="row">Total weight</th><td>532 g</td></tr>
+    <tr><th scope="row">Loft</th><td>3.5 degrees</td></tr>
+    <tr><th scope="row">Lie</th><td>72 degrees</td></tr>
+    <tr><th scope="row">Length</th><td>35 inches</td></tr>
+    <tr><th scope="row">Finish</th><td>Gold</td></tr>
+    <tr><th scope="row">Hand</th><td>Right and left</td></tr>
+    <tr><th scope="row">Headcover</th><td>Not included</td></tr>
+  </tbody></table></div>
+  <div class="tbl" data-spectab="shafts" hidden><table class="lg-table"><tbody>
+    <tr><th scope="row">Shaft</th><td>Lucky stock steel</td></tr>
+    <tr><th scope="row">Flex</th><td>Regular</td></tr>
+    <tr><th scope="row">Kick point</th><td>Mid</td></tr>
+    <tr><th scope="row">Weight</th><td>110 g</td></tr>
+    <tr><th scope="row">Finish</th><td>Gold, matched to the head</td></tr>
+  </tbody></table></div>
+  <div class="tbl" data-spectab="grips" hidden><table class="lg-table"><tbody>
+    <tr><th scope="row">Grip</th><td>Lucky oversized 3.0</td></tr>
+    <tr><th scope="row">Colour</th><td>White and gold</td></tr>
+    <tr><th scope="row">Weight</th><td>63 g</td></tr>
+    <tr><th scope="row">Fitted</th><td>Comes on the putter</td></tr>
+    <tr><th scope="row">Also sold</th><td><a href="gear.html#putter-grips">On its own, in four sizes</a></td></tr>
+  </tbody></table></div>
+  
+</div></section>
+
+<!-- ============ PHOTO BEAT ============ -->
+<div class="lg-pband" aria-label="On the course">
+  <figure><img src="img/putt-sunset.webp" alt="A putt at sunset" loading="lazy"></figure>
+  <figure><img src="img/two-hats-mallet.webp" alt="The Mallet and two Lucky hats" loading="lazy"></figure>
+  <figure><img src="img/from-the-cup.webp" alt="A putt dropping, shot from the cup" loading="lazy"></figure>
+</div>
+
+<!-- ============ REVIEWS, plus the camera row ============ -->
+<section class="lg-sec" id="reviews"><div class="lg-wrap">
+  <div class="hd2"><h2 class="lg-d2">Reviews</h2><p class="ld">4.7 stars from 61 verified buyers.</p></div>
+  <div class="lg-grid" style="margin-top:clamp(18px,2.5vw,26px)">
+    <figure class="lg-quote"><span class="lg-stars" aria-label="5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><blockquote>&ldquo;I love my mallet putter with the Lucky Golf head cover as well! I'm 6'7 and the 35" length is perfect for me!&rdquo;</blockquote><figcaption><b>Giff T.</b> · Verified buyer</figcaption></figure>
+    <figure class="lg-quote"><span class="lg-stars" aria-label="5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><blockquote>&ldquo;Perfect putter, craftsmanship is second to none, Specs are perfect.  Love my putter!&rdquo;</blockquote><figcaption><b>Anonymous</b> · Verified buyer</figcaption></figure>
+    <figure class="lg-quote"><span class="lg-stars" aria-label="5 out of 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></span><blockquote>&ldquo;Bought my boyfriend the limited edition mallet putter for graduation and he loved it! The gold has a very striking look that catches the eye.&rdquo;</blockquote><figcaption><b>Anonymous</b> · Verified buyer</figcaption></figure>
+  </div>
+  <div class="hd" style="margin-top:clamp(28px,4vw,48px)"><div><h2 class="lg-d3">Reviewed on camera</h2></div><a class="lg-link" href="community.html">See every clip <span>&rarr;</span></a></div>
+  <div class="cam">
+    <div class="lg-slot"><div><span class="play" aria-hidden="true">&#9654;</span><small>Reel · @swingsum__</small>Eclipse Mallet, the stroke from behind</div></div>
+    <div class="lg-slot"><div><span class="play" aria-hidden="true">&#9654;</span><small>Reel · @galaxyrickgolf</small>Eclipse Mallet, a long one dropping</div></div>
+    <div class="lg-slot"><div><span class="play" aria-hidden="true">&#9654;</span><small>Reel · @luckygolfofficial</small>Eclipse Mallet at address</div></div>
+  </div>
+</div></section>
+
+<!-- ============ MORE FROM THE BAG ============ -->
+<section class="lg-sec more" id="more"><div class="lg-wrap">
+  <div class="hd"><div><h2 class="lg-d2">Others also viewed</h2></div><a class="lg-link" href="clubs.html">See every club <span>&rarr;</span></a></div>
+  <div class="lg-grid">
+    <a class="lg-card" href="blade.html"><span class="lg-card-ph"><span class="lg-tag">Sold out</span><img src="img/blade-cut.webp" alt="" loading="lazy"></span><span class="lg-card-bd"><span class="lg-card-nm">Eclipse Blade</span><span class="lg-card-pr">$199</span><span class="lg-card-ln">Precision-milled, strong toe hang.</span></span></a>
+    <a class="lg-card" href="carver.html"><span class="lg-card-ph"><img src="img/gold-full-cut.webp" alt="" loading="lazy"></span><span class="lg-card-bd"><span class="lg-card-nm">Carver 02 Gold</span><span class="lg-card-pr">From $99</span><span class="lg-card-ln">The forged wedge everybody asks about.</span></span></a>
+    <a class="lg-card" href="stryker.html"><span class="lg-card-ph"><img src="img/stryker-full-cut.webp" alt="" loading="lazy"></span><span class="lg-card-bd"><span class="lg-card-nm">Stryker</span><span class="lg-card-pr">$209</span><span class="lg-card-ln">Gets it airborne from lies your long iron can't.</span></span></a>
+    <a class="lg-card" href="gear-cover-mallet.html"><span class="lg-card-ph is-fit"><img src="img/gear-cover-mallet.webp" alt="" loading="lazy"></span><span class="lg-card-bd"><span class="lg-card-nm">Lucky Mallet Cover</span><span class="lg-card-pr">$29.95</span><span class="lg-card-ln">Cut for a mallet head. The putter ships without one.</span></span></a>
+  </div>
+</div></section>
+
+<!-- ============ THE LAST WORD ============ -->
+<section class="lg-signoff" id="last"><div class="lg-wrap">
+  <h2 class="lg-d1">&ldquo;It's better to be <span class="lg-foil-word">lucky.</span>&rdquo;</h2>
+  <p class="lg-lede">Four-footers, you've been warned.</p>
+  <a class="lg-btn-line" href="#buy">Pick a hand <span aria-hidden="true">&rarr;</span></a>
+  <div class="lg-signoff-mags" aria-hidden="true"><span class="lg-mags"><img class="is-ink" src="img/mags-ink.webp" alt=""><img class="is-light" src="img/mags-light.webp" alt=""></span></div>
+</div></section>
+</main>
+
+<footer class="lg-ftr"><div class="lg-wrap">
+  <div class="ftr-news">
+    <div><span class="lg-label">First look</span><p>New lofts, restocks and the odd bad idea, straight to your inbox.</p></div>
+    <form class="lg-form" data-news novalidate><label class="sr" for="news-email">Email</label><input class="lg-input" id="news-email" type="email" placeholder="you@somewhere.com" autocomplete="email" required><button class="lg-btn-line" type="submit">Sign me up</button></form>
+  </div>
+  <div class="lg-ftr-in">
+    <div class="ftr-brand"><a class="lg-logo" href="home.html" aria-label="Lucky Golf home"><svg viewBox="164.15 237.42 513.48 118.24" fill="currentColor" fill-rule="nonzero" role="img" aria-label="Lucky Golf"><path d="M 294.949219 282.929688 C 294.460938 282.714844 294.03125 282.59375 293.699219 282.523438 C 297.121094 263.269531 292.363281 240.539062 279.234375 239.039062 C 265.09375 237.421875 266.507812 249.339844 260.847656 254.996094 C 255.191406 260.65625 243.273438 259.242188 244.890625 273.382812 C 246.257812 285.347656 265.269531 290.367188 283.203125 288.570312 L 278.699219 294.238281 C 262.21875 293.636719 246.140625 298.761719 244.890625 309.730469 C 243.273438 323.871094 255.191406 322.457031 260.847656 328.113281 C 263.574219 330.835938 264.660156 335.011719 266.632812 338.429688 C 269.761719 343.292969 283.121094 337.703125 285.691406 330.847656 C 288.265625 323.988281 282.480469 313.277344 283.765625 305.988281 C 276.691406 301.917969 276.902344 298.785156 278.835938 296.5625 C 278.992188 296.382812 279.175781 296.152344 279.375 295.898438 C 279.417969 295.847656 279.457031 295.796875 279.5 295.742188 C 279.691406 295.5 279.890625 295.238281 280.109375 294.949219 C 280.234375 294.789062 280.367188 294.609375 280.496094 294.4375 C 280.523438 294.398438 280.550781 294.363281 280.578125 294.328125 C 282.117188 292.28125 284.175781 289.5 286.164062 287.316406 C 287.488281 285.863281 288.773438 284.675781 289.835938 284.183594 C 290.195312 284.019531 290.546875 283.90625 290.894531 283.820312 L 290.898438 283.824219 C 291.320312 283.71875 291.730469 283.675781 292.132812 283.671875 C 292.207031 283.667969 292.277344 283.667969 292.351562 283.667969 C 292.523438 283.671875 292.695312 283.683594 292.863281 283.703125 C 292.929688 283.710938 292.996094 283.722656 293.0625 283.734375 C 295.753906 284.132812 297.695312 286.277344 297.695312 286.277344 C 297.695312 286.277344 297.179688 283.902344 294.949219 282.929688 "/><path d="M 313.265625 296.65625 C 313.960938 303.082031 310.050781 306.191406 305.300781 313.691406 C 302.289062 318.445312 305.378906 334.914062 309.382812 341.394531 C 311.1875 342.859375 313.25 343.808594 315.582031 344.074219 C 329.722656 345.691406 328.308594 333.769531 333.964844 328.113281 C 337.632812 324.445312 343.933594 323.746094 347.46875 319.851562 Z M 313.265625 296.65625 "/><path d="M 292.835938 290.691406 C 289.980469 289.261719 287.980469 292.976562 288.550781 294.179688 C 288.550781 294.179688 289.121094 294.40625 291.40625 294.179688 C 293.691406 293.957031 294.679688 291.613281 292.835938 290.691406 "/><path d="M 351.003906 318.273438 C 350.675781 318.046875 349.992188 317.570312 349.226562 317.03125 C 349.972656 315.183594 350.28125 312.839844 349.925781 309.730469 C 348.601562 298.140625 330.726562 293.066406 313.308594 294.390625 L 348.574219 318.371094 C 348.578125 318.367188 348.582031 318.363281 348.582031 318.355469 L 351.003906 320 C 351.003906 320 347.335938 325.910156 347.445312 326.449219 C 347.550781 326.988281 351.863281 327.851562 353.699219 324.617188 C 355.53125 321.382812 351.972656 318.9375 351.003906 318.273438 "/><path d="M 333.964844 254.996094 C 328.308594 249.339844 329.722656 237.421875 315.582031 239.039062 C 303.851562 240.378906 298.800781 258.675781 300.300781 276.289062 C 298.65625 276.320312 298.054688 277.136719 298.054688 278.1875 C 298.054688 279.035156 300.769531 280.578125 300.769531 280.578125 C 300.4375 280.289062 299.074219 279.050781 299.074219 278.355469 C 299.074219 277.5625 299.527344 277.050781 301.144531 277.050781 C 302.757812 277.050781 308.199219 276.199219 310.863281 278.894531 C 313.53125 281.585938 312.574219 285.414062 311.46875 286.347656 C 311.460938 286.351562 311.449219 286.339844 311.441406 286.34375 C 311.230469 287.015625 310.949219 287.714844 310.535156 288.453125 C 328.777344 290.5625 348.53125 285.585938 349.925781 273.382812 C 351.542969 259.242188 339.621094 260.65625 333.964844 254.996094 "/><path d="M 177.238281 327.636719 L 219.746094 327.636719 L 219.746094 340.023438 L 164.148438 340.023438 L 164.148438 241.492188 L 177.238281 241.492188 Z M 177.238281 327.636719 "/><path d="M 393.703125 327.074219 C 383.992188 317.222656 379.207031 305.117188 379.207031 290.757812 C 379.207031 276.402344 383.992188 264.296875 393.703125 254.441406 C 403.417969 244.589844 415.804688 239.664062 430.726562 239.664062 C 448.742188 239.664062 464.789062 248.953125 473.234375 263.589844 L 461.832031 270.207031 C 456.203125 259.367188 444.238281 252.332031 430.726562 252.332031 C 419.324219 252.332031 410.03125 255.992188 402.855469 263.3125 C 395.675781 270.632812 392.15625 279.78125 392.15625 290.757812 C 392.15625 301.597656 395.675781 310.746094 402.855469 318.0625 C 410.03125 325.386719 419.324219 329.046875 430.726562 329.046875 C 444.238281 329.046875 456.203125 322.007812 461.832031 311.308594 L 473.234375 317.785156 C 469.152344 325.105469 463.242188 331.015625 455.636719 335.378906 C 448.035156 339.742188 439.734375 341.855469 430.726562 341.855469 C 415.804688 341.855469 403.417969 336.925781 393.703125 327.074219 "/><path d="M 569.875 340.023438 L 553.828125 340.023438 L 511.316406 292.726562 L 511.316406 340.023438 L 498.226562 340.023438 L 498.226562 241.492188 L 511.316406 241.492188 L 511.316406 285.972656 L 552.417969 241.492188 L 568.464844 241.492188 L 524.972656 289.351562 Z M 569.875 340.023438 "/><path d="M 677.632812 241.492188 L 642.726562 300.1875 L 642.726562 340.023438 L 629.632812 340.023438 L 629.632812 300.046875 L 594.867188 241.492188 L 609.503906 241.492188 L 636.25 287.664062 L 662.992188 241.492188 Z M 677.632812 241.492188 "/><path d="M 343.609375 338.0625 L 343.609375 341.878906 L 345.386719 341.878906 C 346.871094 341.878906 347.761719 341.136719 347.761719 339.988281 C 347.761719 338.695312 346.984375 338.0625 345.386719 338.0625 Z M 348.277344 343.878906 L 351.132812 349.109375 L 348.019531 349.109375 L 345.613281 344.472656 L 343.609375 344.472656 L 343.609375 349.109375 L 340.757812 349.109375 L 340.757812 335.394531 L 345.386719 335.394531 C 348.613281 335.394531 350.613281 337.320312 350.613281 339.839844 C 350.613281 341.769531 349.835938 343.101562 348.277344 343.878906 M 353.765625 350.960938 C 356.171875 348.550781 357.359375 345.660156 357.359375 342.25 C 357.359375 338.84375 356.171875 335.953125 353.765625 333.539062 C 351.390625 331.132812 348.539062 329.945312 345.167969 329.945312 C 341.792969 329.945312 338.902344 331.132812 336.492188 333.539062 C 334.121094 335.953125 332.9375 338.84375 332.9375 342.25 C 332.9375 345.660156 334.121094 348.550781 336.492188 350.960938 C 338.902344 353.367188 341.792969 354.554688 345.167969 354.554688 C 348.539062 354.554688 351.390625 353.367188 353.765625 350.960938 M 345.167969 328.835938 C 348.871094 328.835938 352.023438 330.132812 354.652344 332.765625 C 357.285156 335.394531 358.582031 338.542969 358.582031 342.25 C 358.582031 345.957031 357.285156 349.109375 354.652344 351.738281 C 352.023438 354.371094 348.871094 355.664062 345.167969 355.664062 C 341.460938 355.664062 338.3125 354.371094 335.679688 351.738281 C 333.046875 349.109375 331.75 345.957031 331.75 342.25 C 331.75 338.542969 333.046875 335.394531 335.679688 332.765625 C 338.3125 330.132812 341.460938 328.835938 345.167969 328.835938 "/></svg></a><p>Clubs that play like the big names, without the tour contracts and the retail markup in the price.</p></div>
+    <div><h3>Clubs</h3><ul><li><a href="carver.html">Carver 02 Gold</a></li><li><a href="black.html">Carver 02 Black</a></li><li><a href="blade.html">Eclipse Blade</a></li><li><a href="mallet.html">Eclipse Mallet</a></li><li><a href="stryker.html">Stryker</a></li></ul></div>
+    <div><h3>Apparel</h3><ul><li><a href="polos.html">The Classic Polo</a></li><li><a href="polos.html">The Blade Polo</a></li><li><a href="hats.html">Hats</a></li><li><a href="gear.html">Gear</a></li></ul></div>
+    <div><h3>Support</h3><ul><li><a href="faq.html#returns">Sixty-day returns</a></li><li><a href="faq.html#shipping">Shipping</a></li><li><a href="contact.html">Contact</a></li><li><a href="faq.html">FAQ</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="community.html">Community</a></li><li><a href="giftcard.html">Gift cards</a></li><li><a href="story.html">Our Story</a></li><li><a href="compare.html">Lucky vs the big names</a></li></ul></div>
+  </div>
+  <div class="lg-ftr-base"><span>&copy; 2026 Lucky Golf</span>
+    <span class="lg-ftr-soc"><a href="https://www.instagram.com/luckygolfofficial/" target="_blank" rel="noopener" aria-label="Lucky Golf on Instagram"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /> </svg></a><a href="https://www.tiktok.com/@luckygolfofficial" target="_blank" rel="noopener" aria-label="Lucky Golf on TikTok"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"> <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/> </svg></a><a href="https://www.youtube.com/@LuckyGolfOfficial" target="_blank" rel="noopener" aria-label="Lucky Golf on YouTube"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /> <path d="m10 15 5-3-5-3z" /> </svg></a></span>
+    <span>It's better to be lucky.</span></div>
+</div></footer>
+
+<div class="stickybar" data-sticky>
+  <span class="sb-ph"><img src="img/mallet-full-cut.webp" alt=""></span>
+  <div><b data-sticky-name>Eclipse Mallet</b><span data-sticky-price>$229</span></div>
+  <nav class="sb-nav" aria-label="On this page"><a href="#story">Breakdown</a><a href="#tech">Tech</a><a href="#specs">Specs</a><a href="#reviews">Reviews</a></nav>
+  <a class="sb-change" href="#buy" data-sb-change>Change</a>
+  <button class="lg-btn" type="button" data-atc-sticky>Put it in the bag</button>
+</div>
+
+<div class="md" id="md-shot" hidden role="dialog" aria-modal="true" aria-labelledby="md-shot-t"><div class="md-bd" data-md-close></div><div class="md-panel">
+  <button type="button" class="md-x" data-md-close aria-label="Close">&times;</button>
+  <h2 class="lg-d3" id="md-shot-t">Shot needed</h2>
+  <p data-shot-brief></p>
+</div></div>
+<dialog class="zoom" id="zoom" aria-label="Image"><button type="button" class="md-x" data-zoom-close aria-label="Close" style="position:absolute">&times;</button><img src="" alt=""></dialog>
+
+<div class="cd" id="cd" hidden role="dialog" aria-modal="true" aria-labelledby="cd-title">
+  <div class="cd-bd" data-cart-close></div>
+  <div class="cd-panel">
+    <div class="cd-hd"><h2 class="lg-d3" id="cd-title">Your bag</h2><button type="button" class="cd-x" data-cart-close aria-label="Close bag">&times;</button></div>
+    <div class="cd-ship"><p id="cd-say"></p><div class="lg-hole" id="cd-hole"></div></div>
+    <div class="cd-body"><div id="cd-list"></div></div>
+    <div class="cd-foot">
+      <div class="cd-sub"><span>Subtotal</span><span id="cd-sub">$0</span></div>
+      <p class="cd-note">Shipping and tax calculated at checkout</p>
+      <a href="#" class="lg-btn lg-btn-block" id="cd-go">Check out <span aria-hidden="true">&rarr;</span></a>
+      <p class="cd-mock">Preview only. No live checkout wired up.</p>
+    </div>
+  </div>
+</div>
+<script src="lucky.js"></script>
+<script>window.LG_BUILT=["carver.html", "home.html", "clubs.html", "polos.html", "polo-azalea.html", "hats.html", "story.html", "faq.html", "trybe.html", "compare.html", "cart.html", "search.html", "404.html", "black.html", "blade.html", "mallet.html", "stryker.html", "gear.html", "hat-white-gold-classic.html", "collection-all.html", "gear-grip-clover-black.html", "community.html", "reviews.html", "giftcard.html", "account.html", "policy.html", "blog.html", "article.html", "havoc-tease.html", "havoc.html", "havoc-setup.html", "eclipse.html", "mallet-v2.html"];</script>
+<script src="site.js"></script>
+<script>
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  /* gallery dots */
+  (function(){ var g = $('[data-gal]'), d = $('[data-dots]'); if (!g || !d) return; d.children[0].classList.add('on');
+    g.addEventListener('scroll', function(){ var i = Math.round(g.scrollLeft / g.clientWidth); $$('i', d).forEach(function(x, j){ x.classList.toggle('on', j === i); }); }, { passive: true }); })();
+  /* hand chips */
+  document.addEventListener('click', function(e){ var b = e.target.closest('[data-opt] button'); if (!b) return;
+    $$('button', b.closest('[data-opt]')).forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    $('[data-pick="hand"]').textContent = '· ' + b.textContent; $('[data-sticky-name]').textContent = 'Eclipse Mallet · ' + b.textContent; });
+  /* spec tabs */
+  $('[data-spectabs]').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return;
+    $$('button', this).forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    $$('[data-spectab]').forEach(function(t){ t.hidden = t.dataset.spectab !== b.dataset.tab; }); });
+  /* add */
+  function add(){ LuckyBag.add([{ name: 'Eclipse Mallet', short: 'Eclipse Mallet', price: 229, img: 'img/mallet-full-cut.webp', hud: [$('[data-opt] [aria-pressed="true"]').textContent] }]);
+    var b = $('[data-atc]'); b.setAttribute('data-done', ''); b.textContent = 'Added'; setTimeout(function(){ b.removeAttribute('data-done'); b.textContent = 'Put it in the bag · $229'; }, 1600); }
+  $('[data-atc]').addEventListener('click', add); $('[data-atc-sticky]').addEventListener('click', add);
+  /* the bar arrives once the buy box has gone */
+  var buy = $('.buy'), sticky = $('[data-sticky]');
+  window.addEventListener('scroll', function(){ var on = buy.getBoundingClientRect().bottom < 40; if (on !== sticky.hasAttribute('data-on')) sticky.toggleAttribute('data-on', on); }, { passive: true });
+  /* clips + hang */
+  if ('IntersectionObserver' in window){ var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var el = e.target;
+    if (el.tagName === 'VIDEO'){ if (e.isIntersecting){ if (!el.src) el.src = el.getAttribute('data-src'); var p = el.play(); if (p && p.catch) p.catch(function(){}); } else el.pause(); }
+    else if (e.isIntersecting) el.classList.add('is-on'); }); }, { threshold: 0.35 });
+    $$('.ctc-vid').forEach(function(el){ io.observe(el); }); }
+  /* shot brief modal */
+  document.addEventListener('click', function(e){ var t = e.target.closest('[data-md-open="md-shot"]'); if (!t) return;
+    $('#md-shot-t').textContent = t.dataset.title || 'Shot needed'; $('[data-shot-brief]').textContent = t.dataset.brief || ''; });
+})();
+</script>
+</body>
+</html>

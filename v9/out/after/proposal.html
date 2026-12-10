@@ -1,0 +1,129 @@
+<meta charset="utf-8">
+<title>Eclipse Pages Proposal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a deep-green review shell (the same shell as the Lucky board) with a page rail, a device toggle and
+   one scaled frame. Notes sit above the frame so Cole reads what to look at before he looks. */
+:root{--bg:#06110B;--bg2:#0B1911;--line:#22382B;--text:#F4F3F0;--muted:#A9B5AC;--gold:#C29A2B;--gold-hi:#EDD27C;--frame:#fff;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#06110B;--bg2:#0B1911;--line:#22382B;--text:#F4F3F0;--muted:#A9B5AC;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#06110B;--bg2:#0B1911;--line:#22382B;--text:#F4F3F0;--muted:#A9B5AC;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;display:grid;grid-template-rows:auto auto 1fr;min-height:100vh}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;line-height:1.15;min-width:0}
+.brand b{display:block;font-weight:800;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:22px}
+.brand span{font-size:12px;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:none;padding:8px 11px;min-height:36px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--text);color:#06110B}
+.open{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);white-space:nowrap}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px 26px;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--bg2)}
+.panel[hidden]{display:none}
+@media (max-width:1100px){.panel{grid-template-columns:1fr}}
+.panel h2{margin:0 0 4px;font-weight:800;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:24px;line-height:1;text-wrap:balance}
+.panel h3{margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);font-weight:650}
+.panel p{margin:0;color:var(--muted);font-size:13.5px;max-width:62ch}
+.panel ul{margin:0;padding:0 0 0 16px;color:var(--muted);font-size:13.5px;display:grid;gap:5px}
+.panel li b{color:var(--text);font-weight:650}
+.stage{position:relative;overflow:hidden;background:#030906;min-height:60vh}
+.frame{position:absolute;top:0;left:50%;transform-origin:top center;background:var(--frame);box-shadow:0 0 0 1px var(--line)}
+.frame iframe{border:0;display:block;width:100%;height:100%}
+.badge{position:absolute;left:12px;top:12px;z-index:2;padding:6px 10px;border-radius:8px;background:rgba(6,17,11,.85);border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.badge i{font-style:normal;color:var(--gold-hi)}
+.fallback{display:none;padding:24px;color:var(--muted)}
+.fallback a{color:var(--gold-hi)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+
+<div class="top">
+  <div class="brand"><b>Eclipse pages</b><span>Proposal · 2026-10-18 · nothing on the live site has changed</span></div>
+  <div class="seg" id="pages" role="group" aria-label="Page">
+    <button type="button" data-p="eclipse.html" aria-pressed="true">Eclipse family page</button>
+    <button type="button" data-p="mallet-v2.html" aria-pressed="false">Mallet product page v2</button>
+  </div>
+  <div class="seg" id="ground" role="group" aria-label="Ground">
+    <button type="button" data-g="" aria-pressed="true">Daylight</button>
+    <button type="button" data-g="dark" aria-pressed="false">Twilight</button>
+  </div>
+  <div class="seg" id="dev" role="group" aria-label="Device">
+    <button type="button" data-w="1440" data-h="9000" aria-pressed="true">Desktop</button>
+    <button type="button" data-w="390" data-h="14000" aria-pressed="false">Phone</button>
+  </div>
+  <a class="open" id="open" href="eclipse.html" target="_blank" rel="noopener">Open the page on its own ↗</a>
+</div>
+
+<div class="panel" id="notes-eclipse">
+  <div><h2>The Eclipse family page, third pass</h2><p>Takomo's Lumo page block for block, in their order: hero, Introducing, Models, three photos, Tech, Compare, three questions, two gear photos, Q&amp;A, CTA. Daylight is our system; Twilight shows it on ink like theirs. The full side-by-side review is a separate page, linked in the chat.</p></div>
+  <div><h3>What changed</h3><ul>
+    <li><b>Hero:</b> ECLIPSE wordmark top left, Models / Tech / FAQ, a Blade | Mallet switch, one line: "Precision-milled. Built for your stroke." Photo now, film later.</li>
+    <li><b>Introducing the Eclipse:</b> their carousel to the pixel: one 16:9 slide, title and one line centred on a dimmed photo, dot pill with progress, pause, autoplay. Slide 2 is a new top-down Mallet shot made with Astra; its QA sheet is on the review page.</li>
+    <li><b>Models</b> with a Gold / Black (coming soon) toggle and Show more, then three photos at their own 3:2 shape with the model names on them.</li>
+    <li><b>Gear:</b> two photo tiles with a label each, whole photo showing. The cropped cover cards are gone (here and on the Mallet page).</li>
+    <li><b>Tech:</b> the face clip, the Blade top-line clip, and one labelled slot for a toe-hang clip. The toe-hang drawing is gone. The wings clip is out until it's redone with the shaft at the heel.</li>
+    <li><b>Compare:</b> Takomo's six rows exactly. Then three questions, covers and grips, Q&amp;A, one photo CTA.</li>
+  </ul></div>
+  <div><h3>Your calls</h3><ul>
+    <li>Build it: yes or no.</li>
+    <li>Clips to make: toe hang (both heads), and the wings redo. CGI or shoot.</li>
+    <li>Black photos: the two cut-outs when the finish lands.</li>
+    <li>Headline wording, if you want it closer or further from theirs.</li>
+  </ul></div>
+</div>
+
+<div class="panel" id="notes-mallet" hidden>
+  <div><h2>The Mallet product page, v2, second pass</h2><p>Same order as before, Takomo-plain. The top half is what changes against the live page; from the spec sheet down it's the live page with straighter headings.</p></div>
+  <div><h3>What changed</h3><ul>
+    <li><b>Buy box:</b> three short paragraphs like theirs: the lede, what it is, who it's for. Then "Read the full breakdown".</li>
+    <li><b>The full breakdown:</b> four paragraphs and Type / Characteristics / Design / For who / In the box / Care guide, their headings.</li>
+    <li><b>Tech:</b> the face clip plus two labelled slots (wings redo, toe hang). No drawing.</li>
+    <li><b>Compare:</b> the same six-row table as the family page, your column marked.</li>
+    <li><b>Specs:</b> Club / Shaft / Grip tabs kept. Reviews, reels, "Others also viewed", sign-off kept.</li>
+  </ul></div>
+  <div><h3>Your calls</h3><ul>
+    <li>Ship this order to all five club pages, or putters first.</li>
+    <li>Offset in millimetres for the spec sheet.</li>
+  </ul></div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="badge"><i id="badge-p">Eclipse family page</i> · <span id="badge-d">Desktop</span></div>
+  <div class="frame" id="frame"><iframe id="if" src="eclipse.html" title="Preview"></iframe></div>
+  <div class="fallback" id="fb">If the frame stays blank, open the page on its own: <a href="eclipse.html" target="_blank" rel="noopener">Eclipse family page</a> · <a href="mallet-v2.html" target="_blank" rel="noopener">Mallet product page v2</a></div>
+</div>
+
+<script>
+(function(){
+  var page = 'eclipse.html', w = 1440, h = 9000, ground = '';
+  var $ = function(s){ return document.querySelector(s); };
+  function fit(){
+    var st = $('#stage'), f = $('#frame');
+    var sw = st.clientWidth, s = Math.min(1, (sw - 24) / w);
+    f.style.width = w + 'px'; f.style.height = h + 'px';
+    f.style.transform = 'translateX(-50%) scale(' + s + ')';
+    st.style.height = Math.max(window.innerHeight * .6, h * s) + 'px';
+  }
+  function go(){
+    var src = page + (ground && page === 'eclipse.html' ? '?ground=' + ground : ''); $('#if').src = src; $('#open').href = src;
+    $('#badge-p').textContent = page === 'eclipse.html' ? 'Eclipse family page' : 'Mallet product page v2';
+    $('#notes-eclipse').hidden = page !== 'eclipse.html'; $('#notes-mallet').hidden = page === 'eclipse.html';
+    fit(); window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('#pages button').forEach(function(b){ b.addEventListener('click', function(){
+    document.querySelectorAll('#pages button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); page = b.dataset.p; go(); }); });
+  document.querySelectorAll('#ground button').forEach(function(b){ b.addEventListener('click', function(){
+    document.querySelectorAll('#ground button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); ground = b.dataset.g; go(); }); });
+  document.querySelectorAll('#dev button').forEach(function(b){ b.addEventListener('click', function(){
+    document.querySelectorAll('#dev button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    w = +b.dataset.w; h = +b.dataset.h; $('#badge-d').textContent = b.textContent; fit(); }); });
+  window.addEventListener('resize', fit);
+  $('#if').addEventListener('load', function(){ try { var d = $('#if').contentDocument; if (d && d.body){ h = Math.max(1200, d.body.scrollHeight + 40); fit(); } } catch (e) {} });
+  setTimeout(function(){ try { if (!$('#if').contentDocument || !$('#if').contentDocument.body.children.length) $('#fb').style.display = 'block'; } catch (e) { $('#fb').style.display = 'block'; } }, 4000);
+  fit();
+})();
+</script>
