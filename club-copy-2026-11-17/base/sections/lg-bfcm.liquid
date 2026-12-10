@@ -1,0 +1,961 @@
+{%- comment -%}
+  The Black Friday / Cyber Monday 2026 page (/pages/black-friday, template page.black-friday).
+  ONE stable URL for every phase, so the PostPilot QR printed in October never breaks:
+    mail  (until Nov 23)  direct mail early access, code LUCKYMAIL
+    list  (Nov 24 to 25)  email/SMS early access
+    live  (Nov 26 to 29)  Black Friday for everyone, automatic
+    cm    (Nov 30)        Cyber Monday, last day
+    over  (Dec 1 on)      order by Christmas: deal over, clubs still here
+  Round 5 (2026-10-28, Cole's Vice side-by-side notes): live-now status in the hero, gifts beside the $100, the framing
+  line, "basically a free wedge"; deal cards are ONE picture with the words on it and the whole card clickable, every set
+  card says $100 off + towel + divot tool + what you save, a set opens a choose-your-lofts sheet; lifestyle strip from the
+  night shoot; the shop is tabbed (Wedges / Putters / Hybrid / Apparel) with the ladder meter lighting up as you add;
+  proof = the site's own trust line; an upcoming band for the driver and irons (Jan 6) with its own list.
+  The money is the Lucky Discounts app's "Lucky club ladder" (Mobius Digital Tools/lucky-discounts): products tagged
+  "club" count, $50 off 2, $100 off 3+. Gift: any club on LUCKYMAIL, 2+ clubs from Nov 24 (one set per order).
+  Arriving with ?utm_source=postpilot or ?code=X applies the code (GET /discount/CODE). Preview a phase: ?bf_phase=live
+  Nov 2 (Cole, after the sales check): the Early Black Friday offer stays as it is. Added: the hero counts down to its end
+  (Theme settings > Carver sets offer > Countdown), and a "What's coming" row of dated tiles with Notify me.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign ship = settings.lg_free_shipping | default: 195
+  assign carver = all_products['lucky-golf-lgw02-gold']
+  assign rc = carver.metafields.reviews.rating_count.value | default: 0
+  assign rv = carver.metafields.reviews.rating.value.rating
+  assign jd = carver.metafields.judgeme.review_widget_data.value
+  assign hero2400 = 'lg-bf-hero-2400.jpg' | asset_url
+  assign hero1200 = 'lg-bf-hero-1200.jpg' | asset_url
+  assign phase_keys = "early,soon,mail,list,live,cm,over" | split: ","
+  assign trust_lines = s.trust | newline_to_br | split: '<br />'
+  assign trust_icons = s.trust_icons | split: ','
+-%}
+    {%- assign tkh = 'lucky-golf-lgw02-gold,limited-edition-mallet-putter,signature-gold-putters,lucky-striker-hybrid-limited-edition' | split: ',' -%}
+    {%- assign tk_n = 0 -%}{%- assign tk_sum = 0.0 -%}{%- assign tk_shown = 0 -%}
+    {%- capture tk_cards -%}
+    {%- for h in tkh -%}{%- assign rj = all_products[h].metafields.judgeme.review_widget_data.value -%}
+      {%- if rj -%}
+        {%- assign c0 = rj.number_of_reviews | default: 0 -%}{%- assign tk_n = tk_n | plus: c0 -%}{%- assign tk_sum = rj.average_rating | times: c0 | plus: tk_sum -%}
+        {%- for r in rj.reviews -%}
+          {%- assign pic = r.pictures_urls.first.huge | default: r.pictures_urls.first.original | default: r.pictures_urls.first -%}
+          {%- if tk_shown < 3 and r.rating >= 5 and r.body.size > 30 and r.body.size < 170 -%}
+          {%- assign tk_shown = tk_shown | plus: 1 -%}
+          <li class="tk-rv{% if pic == blank %} is-text{% endif %}">{% if pic != blank %}<img src="{{ pic }}" alt="{{ r.reviewer_name | escape }}'s {{ r.product_title | escape }}" loading="lazy">{% endif %}<span><i aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</i><q>{{ r.body | strip_html | strip | truncate: 140 }}</q><b>{{ r.reviewer_name | default: 'A golfer' }}</b><small>{{ r.product_title }}</small></span></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign tk_avg = 4.8 -%}{%- if tk_n > 0 -%}{%- assign tk_avg = tk_sum | divided_by: tk_n | round: 1 -%}{%- endif -%}
+<div class="bf-page" data-bf-page data-phase="mail">
+
+<section class="bf-hero">
+  <div class="bf-hero-ph">
+    {%- if s.hero_image != blank -%}
+      {{ s.hero_image | image_url: width: 2400 | image_tag: alt: s.hero_alt, loading: 'eager', fetchpriority: 'high', widths: '750,1200,1600,2400', sizes: '100vw' }}
+    {%- else -%}
+      <img src="{{ hero1200 }}" srcset="{{ hero1200 }} 1200w, {{ hero2400 }} 2400w" sizes="100vw" alt="{{ s.hero_alt | escape }}" loading="eager" fetchpriority="high" width="2160" height="2700">
+    {%- endif -%}
+  </div>
+  <div class="lg-wrap bf-hero-in">
+    {%- for k in phase_keys -%}
+      {%- assign st_key = k | append: '_status' -%}{%- if k == 'soon' -%}{%- assign soon_st = 'Black Friday · starts Thursday, Nov 26 at 6pm Central' -%}{%- endif -%}{%- assign h_key = k | append: '_heading' -%}{%- assign h2_key = k | append: '_heading2' -%}{%- assign d_key = k | append: '_deal' -%}
+      <div class="bf-ph" data-bf-show="{{ k }}"{% unless k == 'early' %} hidden{% endunless %}>
+        {%- if k == 'soon' %}<p class="bf-live"><i></i>{{ soon_st }}</p>{% endif -%}
+        {%- if s[st_key] != blank %}<p class="bf-live{% if k == 'cm' %} is-last{% elsif k == 'over' %} is-off{% endif %}"><i></i>{{ s[st_key] }}</p>{% endif -%}
+        <div class="bf-h1-row">
+          <{% if k == 'early' %}h1{% else %}h2{% endif %} class="bf-h1"><span class="bf-big1">{% if k == 'soon' %}Black Friday{% else %}{{ s[h_key] }}{% endif %}</span><span class="bf-big">{% if k == 'soon' %}Starts Thursday at 6pm Central.{% else %}{{ s[h2_key] }}{% endif %}</span></{% if k == 'early' %}h1{% else %}h2{% endif %}>
+          {%- unless s.gifts_gone or k == 'over' or k == 'early' or k == 'live' or k == 'cm' or k == 'soon' or k == 'list' or k == 'mail' -%}
+          <p class="bf-plus"><span>+ free towel</span><span>+ free divot tool</span><small data-bf-gift-at>{{ s.plus_line }}</small></p>
+          {%- endunless -%}
+        </div>
+        {%- if k == 'early' -%}
+        {%- comment %} Nov 7 (Cole, phone): the deal is the first thing you read, big, no box. {% endcomment -%}
+        {%- endif -%}
+        {%- if k == 'live' or k == 'cm' or k == 'soon' -%}
+        {%- elsif s.gifts_gone and k != 'over' -%}<p class="bf-deal">{{ s.gone_deal }}</p>
+        {%- elsif s[d_key] != blank -%}<p class="bf-deal">{{ s[d_key] }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+
+    <div class="bf-ticket" data-bf-show="mail list" data-bf-code hidden>
+      <span class="bf-ticket-l"><small data-code-off>Code at checkout</small><small data-code-on hidden>Already in your bag</small><b data-code-text>{{ s.mail_code }}</b></span>
+      <span class="bf-ticket-r" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+    </div>
+
+    <div class="bf-go" data-bf-show="early mail list live cm">
+      <a class="lg-btn" href="#b3-shop" data-bf-show="early">{{ s.hero_btn }}</a><a class="lg-btn" href="#b3-shop" data-bf-show="mail list live cm" hidden>Shop the deal</a><a class="lg-btn" href="#b3-soon-h" data-bf-show="soon" hidden>Get on the list</a>
+      {%- if s.hero_btn2 != blank %}<a class="bf-go-2" href="#shop">{{ s.hero_btn2 }}</a>{% endif -%}
+    </div>
+    <p class="tk-score is-hero" data-bf-show="early mail list live cm" hidden><i aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</i><b>{{ tk_avg }} stars</b> &middot; {{ tk_n }} verified reviews</p>
+    <p class="bf-when" data-bf-show="early mail list live cm">
+      <span data-bf-ends>{{ s.ends_line }}</span>
+      <span class="bf-clock" data-bf-clock hidden><span class="bf-clock-l" data-clock-label>{{ s.clock_label }}</span><span class="bf-cd"><span><b data-d>0</b><i>days</i></span><span><b data-h>00</b><i>hrs</i></span><span><b data-m>00</b><i>min</i></span><span><b data-s>00</b><i>sec</i></span></span></span>
+    </p>
+    {%- comment %} Nov 3 (Cole): the hero says the deals by name, not "up to". Prices come from Theme settings > Black Friday club prices. {% endcomment -%}
+    {%- if s.chips_on -%}
+    <ul class="bf-chips" data-bf-show="early live cm" aria-label="On sale now">
+      <li><a href="#deal-hybrid">Stryker <b data-sale-show="eb off">${{ settings.sale_hybrid_eb }}</b><b data-sale-show="bf">${{ settings.sale_hybrid_bf }}</b></a></li>
+      <li><a href="#deal-putters">Eclipse <b data-sale-show="eb off">${{ settings.sale_putter_eb }}</b><b data-sale-show="bf">${{ settings.sale_putter_bf }}</b></a></li>
+      <li><a href="#deals"><b data-sale-show="eb off">${{ settings.cs_t3 }} off</b><b data-sale-show="bf">${{ settings.sale_bf_t3 }} off</b> 3 clubs</a></li>
+    </ul>
+    {%- endif -%}
+    <div class="bf-lad-wrap" data-bf-show="mail list">
+      <ol class="bf-lad" aria-label="The ladder">
+        <li class="is-top"><b>3 or more</b><span data-lad-3>{{ s.lad_3 }}</span></li>
+        <li><b>2 clubs</b><span data-lad-2>{{ s.lad_2 }}</span></li>
+        <li data-bf-show="mail" hidden><b>1 club</b><span data-lad-1>{{ s.lad_1 }}</span></li>
+        <li data-bf-show="live cm" hidden><b>1 club</b><span>{{ s.lad_1 }}</span></li>
+      </ol>
+    </div>
+
+    <div class="bf-go" data-bf-show="over" hidden><a class="lg-btn" href="#shop">{{ s.over_btn }}</a></div>
+  </div>
+</section>
+{%- render 'lg-bf3', s: s, part: 'top' -%}
+
+{%- comment -%}
+  Nov 13 (Cole: "Takomo's is better"): the Black Friday phases get Takomo's page. Dark, one offer, two unlock cards,
+  how it works, "combos most golfers buy" with the math written out, then the shop. Shown on live + cm only; Early Black
+  Friday keeps the page above as it was. Combo buttons are [data-card][data-pieces], so lg-bfcm.js opens the same
+  pick-your-lofts sheet the set cards use.
+{%- endcomment -%}
+{%- liquid
+  assign img_gold = 'lg-bf-c-gold.webp' | asset_url
+  assign img_black = 'lg-bf-c-black.webp' | asset_url
+  assign img_mallet = 'lg-bf-c-mallet.webp' | asset_url
+  assign img_stryker = 'lg-bf-c-stryker.webp' | asset_url
+  assign img_polo = 'lg-bf-fr-polo-hat.webp' | asset_url
+  assign img_cover = 'lg-bf-up-accessories.webp' | asset_url
+  assign hyb_bf = settings.sale_hybrid_bf | default: 169
+  assign hyb_was = settings.sale_hybrid_was | default: 219
+  assign t3 = settings.sale_bf_t3 | default: 100
+  assign t2 = settings.sale_bf_t2 | default: 50
+  assign put_bf = settings.sale_putter_bf | default: 169
+  assign put_was = settings.sale_putter_was | default: 229
+-%}
+<section class="tk" data-bf-show="retired" hidden aria-labelledby="tk-unlock-h">
+  <div class="lg-wrap tk-in">
+
+    <p class="tk-k tk-k-big" id="tk-unlock-h">Shop and unlock</p>
+    <div class="tk-tiers">
+      <a class="tk-tier is-club" href="#tk-combos">
+        <span class="tk-tier-tx"><i class="tk-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i><b>2 clubs: ${{ t2 }} off</b><span>Free towel + divot tool + free shipping</span></span>
+        <img src="{{ img_black }}" alt="Black Carver wedge" loading="lazy">
+      </a>
+      <a class="tk-tier is-club is-top" href="#tk-combos">
+        <span class="tk-tier-tx"><i class="tk-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i><b>3 clubs: free wedge</b></span>
+        <img src="{{ img_gold }}" alt="Gold Carver wedge" loading="lazy">
+      </a>
+      <a class="tk-tier is-club" href="#shop">
+        <span class="tk-tier-tx"><b>Putters: ${{ put_was | minus: put_bf }} off</b><span><s>${{ put_was }}</s> ${{ put_bf }}</span></span>
+        <img src="{{ img_mallet }}" alt="Eclipse Mallet putter" loading="lazy">
+      </a>
+      <a class="tk-tier is-club" href="#shop">
+        <span class="tk-tier-tx"><b>Stryker hybrid: ${{ hyb_was | minus: hyb_bf }} off</b><span><s>${{ hyb_was }}</s> ${{ hyb_bf }}</span></span>
+        <img src="{{ img_stryker }}" alt="Stryker hybrid" loading="lazy">
+      </a>
+      <a class="tk-tier is-polo" href="#apparel">
+        <span class="tk-tier-tx"><b>Buy 1, get 1 free</b><span>On all polos + hats</span></span>
+        <img src="{{ img_polo }}" alt="Lucky polo" loading="lazy">
+      </a>
+      <a class="tk-tier is-acc" href="#accessories">
+        <span class="tk-tier-tx"><b>New accessories</b><span>Up to 25% off</span></span>
+        <img src="{{ img_cover }}" alt="Mallet head cover" loading="lazy">
+      </a>
+    </div>
+
+    <h2 class="tk-h tk-gap">How it works</h2>
+    <ol class="tk-how">
+      <li><b>1/ Build your bag</b><span>Add clubs: Carver wedges, Eclipse putters, the Stryker. Any mix.</span></li>
+      <li><b>2/ The deal unlocks</b><span>2 clubs: ${{ t2 }} off + free towel and divot tool. 3 clubs: free wedge.</span></li>
+      <li><b>3/ Pick your lofts</b><span>Choose a loft for each wedge, 50&deg; to 60&deg;. Ships in 1 to 2 business days.</span></li>
+    </ol>
+
+    <h2 class="tk-h tk-gap" id="tk-combos">Combos most golfers buy</h2>
+    <div class="tk-combos">
+      {%- comment %} rows: name|price|was|img ; the third gold Carver is the free one (3 for $197 is less than 2 at $99) {% endcomment -%}
+      <article class="tk-combo">
+        <i class="tk-tag">Unlock a free wedge</i><h3><small>The Gapper</small>3 gold wedges</h3>
+        <ul>
+          <li><span class="tk-th"><img src="{{ img_gold }}" alt="" loading="lazy"></span><span>Carver 02 Gold</span><b>$99</b></li>
+          <li><span class="tk-th"><img src="{{ img_gold }}" alt="" loading="lazy"></span><span>Carver 02 Gold</span><b>$99</b></li>
+          <li class="is-free"><span class="tk-th"><img src="{{ img_gold }}" alt="" loading="lazy"></span><span><em>Unlock a free wedge</em>Carver 02 Gold</span><b><s>$99</s> Free</b></li>
+        </ul>
+        <p class="tk-gifts">+ towel + divot tool + free shipping</p>
+        <p class="tk-tot"><span>You pay</span><b>$197</b><s>$297</s></p>
+        <p class="tk-each">Free wedge</p>
+        <button type="button" class="lg-btn tk-btn" data-card data-pieces="carver::Gold,carver::Gold,carver::Gold" data-name="The Gapper">Pick my lofts</button>
+      </article>
+      <article class="tk-combo">
+        <i class="tk-tag">Unlock a free wedge</i><h3><small>Two-Tone</small>2 gold + 1 black wedges</h3>
+        <ul>
+          <li><span class="tk-th"><img src="{{ img_black }}" alt="" loading="lazy"></span><span>Carver 02 Black</span><b>$119</b></li>
+          <li><span class="tk-th"><img src="{{ img_gold }}" alt="" loading="lazy"></span><span>Carver 02 Gold</span><b>$99</b></li>
+          <li class="is-free"><span class="tk-th"><img src="{{ img_gold }}" alt="" loading="lazy"></span><span><em>Unlock a free wedge</em>Carver 02 Gold</span><b><s>$99</s> Free</b></li>
+        </ul>
+        <p class="tk-gifts">+ towel + divot tool + free shipping</p>
+        <p class="tk-tot"><span>You pay</span><b>$217</b><s>$317</s></p>
+        <p class="tk-each">$100 off</p>
+        <button type="button" class="lg-btn tk-btn" data-card data-pieces="carver::Gold,carver::Black,carver::Gold" data-name="Two-Tone">Pick my lofts</button>
+      </article>
+      <article class="tk-combo">
+        <i class="tk-tag">Unlock a free wedge</i><h3><small>Up and Down</small>2 gold wedges + mallet putter</h3>
+        <ul>
+          <li><span class="tk-th"><img src="{{ img_mallet }}" alt="" loading="lazy"></span><span>Eclipse Mallet</span><b>${{ put_bf }} <s>${{ put_was }}</s></b></li>
+          <li><span class="tk-th"><img src="{{ img_gold }}" alt="" loading="lazy"></span><span>Carver 02 Gold</span><b>$99</b></li>
+          <li class="is-free"><span class="tk-th"><img src="{{ img_gold }}" alt="" loading="lazy"></span><span><em>Unlock a free wedge</em>Carver 02 Gold</span><b><s>$99</s> Free</b></li>
+        </ul>
+        <p class="tk-gifts">+ head cover + towel + divot tool + free shipping</p>
+        <p class="tk-tot"><span>You pay</span><b>$267</b><s>$427</s></p>
+        <p class="tk-each">$160 off</p>
+        <button type="button" class="lg-btn tk-btn" data-card data-pieces="carver::Gold,carver::Gold,mallet" data-name="Up and Down">Pick my lofts</button>
+      </article>
+      <article class="tk-combo">
+        <h3><small>Blackout</small>3 black wedges</h3>
+        <ul>
+          <li><span class="tk-th"><img src="{{ img_black }}" alt="" loading="lazy"></span><span>Carver 02 Black</span><b>$119</b></li>
+          <li><span class="tk-th"><img src="{{ img_black }}" alt="" loading="lazy"></span><span>Carver 02 Black</span><b>$119</b></li>
+          <li><span class="tk-th"><img src="{{ img_black }}" alt="" loading="lazy"></span><span>Carver 02 Black</span><b>$119</b></li>
+          <li class="is-off"><span>Black Friday</span><b>&minus;${{ t3 }}</b></li>
+        </ul>
+        <p class="tk-gifts">+ towel + divot tool + free shipping</p>
+        <p class="tk-tot"><span>You pay</span><b>$257</b><s>$357</s></p>
+        <p class="tk-each">$100 off</p>
+        <button type="button" class="lg-btn tk-btn" data-card data-pieces="carver::Black,carver::Black,carver::Black" data-name="Blackout">Pick my lofts</button>
+      </article>
+    </div>
+    <p class="tk-own"><a href="#shop">Shop clubs &darr;</a></p>
+  </div>
+</section>
+
+
+{%- comment -%}
+  What's coming (Vice-style dated tiles), from the "Coming-up tile" blocks. lg-bfcm.js reads each tile's dates: before its
+  start it says "From Nov 26" and counts down to the start; from the start it says "Live now" (and counts down to its end
+  if it has one); after the end it says "Ended". No start date = "Coming soon". Notify me puts them on a Klaviyo list.
+  The tiles only point at things: every deal on the page is already on. Countdowns use real dates only.
+{%- endcomment -%}
+{%- assign days = section.blocks | where: "type", "day" -%}
+{%- if days.size > 0 -%}
+<section class="lg-wrap bf-sec bf-cal bf-vts" id="calendar" data-bf-show="over" aria-labelledby="bf-cal-h">
+  <div class="bf-hd">
+    <h2 class="bf-h" id="bf-cal-h">{{ s.cal_title }}</h2>
+    {%- if s.cal_line != blank %}<p class="bf-l">{{ s.cal_line }}</p>{% endif -%}
+  </div>
+  <div class="bf-cal-row">
+  <div class="bf-cal-track" data-cal>
+    {%- for block in days -%}{%- assign b = block.settings -%}
+    {%- assign cut = b.product.metafields.custom.cutout.value | default: b.product.featured_image -%}
+    {%- assign line = b.line -%}{%- if b.use_bf_offer -%}{%- assign line = s.bf_offer -%}{%- endif -%}
+    {%- comment %} Nov 3, round 3 (Cole: "like Vice"): wide picture tiles, the deal written on the left. Live deals and what's coming share one row.
+      big / title / line switch to their _bf versions on Black Friday (html[data-sale]). light = a studio render on white. {% endcomment -%}
+    <article class="bf-vt{% if b.light %} is-light{% endif %}{% if b.tease %} is-tease{% endif %}" data-day data-start="{{ b.start | escape }}" data-until="{{ b.until | escape }}" data-count="{{ b.count | default: 'auto' }}"
+      data-when="{{ b.when | escape }}" data-clk="{{ b.clk | escape }}" data-src="Black Friday page: {{ b.label | escape }}" data-list="{{ b.list | default: s.cal_list | escape }}" {{ block.shopify_attributes }}>
+      <div class="bf-vt-ph" style="{% if b.tf != blank %}--tf:{{ b.tf }};{% endif %}--pos:{{ b.pos | default: '70% 50%' }};--pos-m:{{ b.pos_m | default: b.pos | default: '60% 40%' }}">
+        {%- if b.image != blank and b.tease -%}{{ b.image | image_url: width: 2000 | image_tag: alt: '', loading: 'lazy', widths: '1000,1400,2000', sizes: '(min-width: 750px) 80vw, 160vw' }}
+        {%- elsif b.image != blank -%}{{ b.image | image_url: width: 1600 | image_tag: alt: '', loading: 'lazy', widths: '600,900,1200,1600', sizes: '(min-width: 750px) 50vw, 86vw' }}
+        {%- elsif b.asset != blank -%}<img src="{{ b.asset | asset_url }}" alt="" loading="lazy">
+        {%- elsif cut != blank -%}{{ cut | image_url: width: 1200 | image_tag: alt: b.product.title, loading: 'lazy' }}{%- endif -%}
+      </div>
+      <div class="bf-vt-tx">
+        <i class="bf-live is-sm" data-day-st><b></b><span>{{ b.when }}</span></i>
+        <p class="bf-day-k sr">{{ b.label }}<span>{{ b.when }}</span></p>
+        {%- if b.big != blank -%}<p class="bf-vt-big">{% if b.big_bf != blank %}<span data-sale-show="eb off">{{ b.big }}</span><span data-sale-show="bf">{{ b.big_bf }}</span>{% else %}{{ b.big }}{% endif %}</p>{%- endif -%}
+        <h3 class="bf-day-h bf-vt-h">{% if b.title_bf != blank %}<span data-sale-show="eb off">{{ b.title }}</span><span data-sale-show="bf">{{ b.title_bf }}</span>{% else %}{{ b.title }}{% endif %}</h3>
+        {%- if line != blank %}<p class="bf-day-l bf-vt-l">{% if b.line_bf != blank %}<span data-sale-show="eb off">{{ line }}</span><span data-sale-show="bf">{{ b.line_bf }}</span>{% else %}{{ line }}{% endif %}</p>{% endif -%}
+        <p class="bf-day-clk bf-vt-clk" data-day-clk hidden><span data-day-clk-l></span> <b data-day-clk-t></b></p>
+        <div class="bf-day-go">
+          {%- if b.link != blank %}<a class="lg-btn" href="{{ b.link }}" data-day-shop hidden>{{ b.btn | default: 'Shop it' }}</a>{% endif -%}
+          <button type="button" class="lg-btn bf-day-notify" data-day-notify hidden>{{ s.cal_notify | default: 'Notify me' }}</button>
+        </div>
+      </div>
+    </article>
+    {%- endfor -%}
+  </div>
+  <button type="button" class="bf-arr is-prev" data-cal-prev aria-label="Earlier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="bf-arr is-next" data-cal-next aria-label="Later"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</section>
+{%- endif -%}
+
+{%- render 'lg-bf-deals', s: s, blocks: section.blocks -%}
+
+{%- assign cards = section.blocks | where: "type", "highlight" -%}
+{%- if cards.size > 0 -%}
+<section class="lg-wrap bf-sec{% if s.sets_port %} bf-sets-port{% endif %}" id="deals" data-bf-show="retired" aria-labelledby="bf-deals-h">
+  <div class="bf-hd">
+    <h2 class="bf-h" id="bf-deals-h"><span data-bf-show="early mail list">{{ s.deals_title_early }}</span><span data-bf-show="live" hidden>{{ s.deals_title }}</span><span data-bf-show="cm" hidden>{{ s.deals_title_cm }}</span></h2>
+    <p class="bf-kick" data-bf-show="live cm" hidden>Sets</p>
+    <p class="bf-l"><span data-bf-show="early mail">{{ s.deals_line }}</span><span data-bf-show="list live cm" hidden>Three clubs that go together. The $100 is already off, the towel and divot tool are in, and it ships free.</span></p>
+  </div>
+  <div class="bf-cars" data-cars>
+  <div class="bf-cards" data-cards>
+    {%- for block in cards -%}{%- assign b = block.settings -%}
+      {%- assign im_m = 'lg-bf-card-' | append: b.key | append: '-m.jpg' | asset_url -%}
+      {%- assign im_d = 'lg-bf-card-' | append: b.key | append: '-d.jpg' | asset_url -%}
+      {%- assign show = b.phases | default: 'early mail list live cm' -%}
+      {%- assign soon = b.soon_phases | default: '' -%}
+      {%- if b.pieces != blank -%}
+      <button type="button" class="bf-card{% if b.text_right %} is-right{% endif %}" data-card data-pieces="{{ b.pieces | escape }}" data-name="{{ b.name | escape }}" data-soon="{{ soon }}" data-bf-show="{{ show }}" {{ block.shopify_attributes }}>
+      {%- else -%}
+      <a class="bf-card{% if b.text_right %} is-right{% endif %}" href="{{ b.link | default: '#shop' }}" data-card data-soon="{{ soon }}" data-bf-show="{{ show }}" {{ block.shopify_attributes }}>
+      {%- endif -%}
+        <picture>{% unless s.sets_port %}<source media="(min-width:750px)" srcset="{{ im_d }}">{% endunless %}<img src="{{ im_m }}" alt="" loading="{% if forloop.index < 3 %}eager{% else %}lazy{% endif %}" width="942" height="1386"></picture>
+        <span class="bf-card-tx">
+          <span class="bf-card-top">
+            <i class="bf-live is-sm is-soon" data-card-soon hidden><b></b><span>{{ b.soon_status | default: 'Coming Nov 24' }}</span></i>
+            <i class="bf-live is-sm is-low" data-card-low hidden><b></b><span>Running low</span></i>
+          </span>
+          <span class="bf-card-bot">
+            {%- if b.chip != blank and b.pieces == blank %}<i class="bf-st is-gold">{{ b.chip }}</i>{% endif -%}
+            <b class="bf-card-name">{{ b.name }}</b>
+            {%- comment %} Round 11: the words say the money in order. What it is, what comes off, what you save, then the price. The wink line is desktop-only. {% endcomment -%}
+            <span class="bf-card-what" data-card-what>{% if b.pieces == blank and b.kit != blank %}{{ b.kit | split: '|' | first | strip }}{% endif %}</span>
+            <span class="bf-card-line{% if b.pieces != blank %} is-wink{% endif %}">{{ b.line }}</span>
+            <span class="bf-kit" data-card-kit>{%- if b.kit != blank -%}{%- assign kit = b.kit | split: '|' -%}{%- for k in kit -%}{%- if forloop.index > 1 -%}<i class="is-free">{{ k | strip }}</i>{%- endif -%}{%- endfor -%}{%- endif -%}</span>
+            <span class="bf-card-deal" data-card-deal></span>
+            <span class="bf-card-save" data-card-save>{% if b.save_line != blank %}{{ b.save_line }}{% endif %}</span>
+            <span class="bf-card-pr" data-card-price>{% if b.price != blank %}<b>{{ b.price }}</b>{% endif %}</span>
+            <span class="bf-card-bf" data-card-bf hidden></span>
+            <span class="lg-btn bf-card-btn" data-card-btn>{{ b.btn | default: s.set_btn }}</span>
+            <span class="lg-btn bf-card-btn is-soon" data-card-btn-soon hidden>{{ b.soon_btn | default: 'Tell me when' }}</span>
+          </span>
+        </span>
+      {%- if b.pieces != blank %}</button>{% else %}</a>{% endif -%}
+    {%- endfor -%}
+    {%- if s.next_on -%}
+    <button type="button" class="bf-card is-next" data-card data-next data-bf-show="early mail list live cm">
+      <picture><source media="(min-width:750px)" srcset="{{ 'lg-bf-card-next-d.jpg' | asset_url }}"><img src="{{ 'lg-bf-card-next-m.jpg' | asset_url }}" alt="" loading="lazy" width="942" height="1386"></picture>
+      <span class="bf-card-tx">
+        <span class="bf-card-top"><i class="bf-live is-sm is-soon"><b></b><span>{{ s.next_status }}</span></i></span>
+        <span class="bf-card-bot">
+          <i class="bf-st is-gold">Next</i>
+          <b class="bf-card-name">{{ s.next_title }}</b>
+          <span class="bf-card-line">{{ s.next_line }}</span>
+          <span class="lg-btn bf-card-btn is-soon">{{ s.next_btn }}</span>
+        </span>
+      </span>
+    </button>
+    {%- endif -%}
+  </div>
+  <button type="button" class="bf-arr is-prev" data-cars-prev aria-label="Previous deal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="bf-arr is-next" data-cars-next aria-label="Next deal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="bf-dots" data-cars-dots aria-hidden="true"></div>
+  </div>
+</section>
+
+{%- comment %} Nov 13 (Cole, after Takomo's page): three steps under the sets so nobody wonders about a code. {% endcomment -%}
+<section class="lg-wrap bf-sec bf-how" data-bf-show="off" hidden aria-labelledby="bf-how-h">
+  <div class="bf-hd"><h2 class="bf-h" id="bf-how-h">How it works</h2></div>
+  <ol class="bf-how-l">
+    <li><b>1</b><span><strong>Add 3 clubs</strong>Any mix: wedges, putters, the Stryker.</span></li>
+    <li><b>2</b><span><strong>$100 comes off in your bag</strong>No code. The towel and divot tool go in by themselves.</span></li>
+    <li><b>3</b><span><strong>Ships in 1 to 2 days</strong>Free shipping at 3 clubs. Sixty days to change your mind.</span></li>
+  </ol>
+</section>
+
+{%- comment %} Round 11: what you can't buy yet lives here, not in front of the deals. lg-bfcm.js moves the "coming" cards and the driver card in. {% endcomment -%}
+<section class="lg-wrap bf-sec bf-up" id="upcoming" data-upcoming data-bf-show="retired" hidden aria-labelledby="bf-up-h">
+  <div class="bf-hd">
+    <h2 class="bf-h" id="bf-up-h">{{ s.up_title }}</h2>
+    <p class="bf-l">{{ s.up_line }}</p>
+  </div>
+  <div class="bf-cards bf-cards-up" data-cards-up></div>
+</section>
+{%- endif -%}
+
+{%- if s.life_on -%}
+<section class="bf-life" data-bf-show="over" aria-label="Lucky, on the course and off it">
+  <div class="bf-life-row" data-life>
+    {%- for pass in (1..2) -%}
+    <div class="bf-life-set"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+      {%- for i in (1..18) -%}{%- assign lf = 'lg-bf-strip-' | append: i | append: '.jpg' | asset_url -%}
+      <img src="{{ lf }}" alt="" loading="lazy" height="720">
+      {%- endfor -%}
+    </div>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+{%- comment %} Nov 7 (Cole: "looks crappy, barely shows anything, look at Takomo's"): Takomo's "Loved by golfers".
+  One score across every club (not just the wedge), then a swipe row of real reviews: the golfer's own photo when they sent one
+  (those go first), stars, the words, their name, the club. Reviews come from each club's Judge.me data. {% endcomment -%}
+{%- assign rv_handles = 'lucky-golf-lgw02-gold,limited-edition-mallet-putter,signature-gold-putters,lucky-striker-hybrid-limited-edition' | split: ',' -%}
+{%- assign rv_total = 0 -%}{%- assign rv_sum = 0.0 -%}{%- assign rv_n = 0 -%}
+{%- capture rv_pics -%}{%- endcapture -%}{%- capture rv_text -%}{%- endcapture -%}
+{%- for h in rv_handles -%}
+  {%- assign rp = all_products[h] -%}{%- assign rj = rp.metafields.judgeme.review_widget_data.value -%}
+  {%- if rj -%}
+    {%- assign rc0 = rj.number_of_reviews | default: 0 -%}{%- assign rv_total = rv_total | plus: rc0 -%}
+    {%- assign rv_sum = rj.average_rating | times: rc0 | plus: rv_sum -%}
+    {%- for r in rj.reviews -%}
+      {%- if r.rating >= 5 and r.body.size > 50 -%}
+        {%- assign pic = r.pictures_urls.first.huge | default: r.pictures_urls.first.original | default: r.pictures_urls.first -%}
+        {%- assign rv_n = rv_n | plus: 1 -%}
+        {%- capture card -%}
+        <li class="bf-rv">
+          <span class="bf-rv-ph">{%- if pic != blank -%}<img src="{{ pic }}" alt="{{ r.reviewer_name | escape }}'s {{ r.product_title | escape }}" loading="lazy">{%- else -%}{%- assign ix = rv_n | modulo: 18 | plus: 1 -%}{%- assign lf = 'lg-bf-strip-' | append: ix | append: '.jpg' | asset_url -%}<img src="{{ lf }}" alt="" loading="lazy">{%- endif -%}</span>
+          <span class="bf-rv-tx">
+            <span class="bf-rv-st" aria-label="5 stars">★★★★★</span>
+            <span class="bf-rv-q">{{ r.body | strip_html | strip | truncate: 150 }}</span>
+            <b class="bf-rv-n">{{ r.reviewer_name | default: 'A golfer' }}{% if r.verified_buyer %}<svg viewBox="0 0 24 24" width="14" height="14" aria-label="Verified"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}</b>
+            <small class="bf-rv-p">{{ r.product_title | default: rp.title }}</small>
+          </span>
+        </li>
+        {%- endcapture -%}
+        {%- if pic != blank -%}{%- assign rv_pics = rv_pics | append: card -%}{%- else -%}{%- assign rv_text = rv_text | append: card -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign rv_avg = 4.8 -%}{%- if rv_total > 0 -%}{%- assign rv_avg = rv_sum | divided_by: rv_total | round: 1 -%}{%- endif -%}
+<section class="bf-proof" aria-labelledby="bf-proof-h">
+  <div class="lg-wrap">
+    <h2 class="bf-h bf-proof-h" id="bf-proof-h">{{ s.proof_title }}</h2>
+    {%- if rv_total > 0 -%}<p class="bf-rv-score"><b>{{ rv_avg }}</b><span aria-hidden="true">★</span><i></i>{{ rv_total | plus: 0 }} verified reviews</p>{%- endif -%}
+    <div class="bf-rv-row">
+      <ul class="bf-rv-track" data-rv>{{ rv_pics }}{{ rv_text }}</ul>
+      <button type="button" class="bf-arr is-prev" data-rv-prev aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="bf-arr is-next" data-rv-next aria-label="More"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <div class="lg-trust bf-trust">
+      {%- for t in trust_lines -%}{%- assign ic = trust_icons[forloop.index0] | strip | default: 'badge-check' -%}
+      <span>{% render 'lg-icon', name: ic %}{{ t | strip }}</span>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="lg-wrap bf-sec" id="shop" data-bf-show="over" aria-labelledby="bf-shop-h">
+  <div class="bf-hd">
+    <h2 class="bf-h" id="bf-shop-h"><span data-bf-show="early">{{ s.shop_title_early }}</span><span data-bf-show="mail list live cm over" hidden>{{ s.shop_title }}</span></h2>
+    <p class="bf-l"><span data-bf-show="early">{{ s.shop_line_early }}</span><span data-bf-show="mail list live cm over" hidden>{{ s.shop_line }}</span></p>
+  </div>
+  <div class="bf-tabs" role="tablist" aria-label="What to look at" data-tabs>
+    <button type="button" role="tab" class="bf-tab" data-tab="wedges" aria-selected="true">Wedges</button>
+    <button type="button" role="tab" class="bf-tab" data-tab="putters" aria-selected="false">Putters</button>
+    <button type="button" role="tab" class="bf-tab" data-tab="hybrid" aria-selected="false">Hybrid</button>
+  </div>
+  <div class="tk-shop-deal" data-bf-show="live cm" hidden><ul class="tk-lad" aria-label="The Black Friday deal"><li><b>2 clubs</b><span>${{ settings.sale_bf_t2 | default: 50 }} off + free towel + divot tool + free shipping</span></li><li class="is-top"><b>3 clubs</b><span>${{ settings.sale_bf_t3 | default: 100 }} off + free towel + divot tool + free shipping</span></li></ul>
+    <div class="tk-hand"><span>I play</span><div class="tk-hand-sw" data-hands></div></div>
+  </div>
+  <ol class="bf-meter" data-meter data-bf-show="early mail list over" aria-label="What you get as you add clubs">
+    <li data-m="3"><b>3 clubs</b><strong>A free wedge</strong><span data-m-gift="3">$100 off + gifts + free shipping</span></li>
+    <li data-m="2"><b>2 clubs</b><strong data-m-amt="2">$50 off</strong><span data-m-gift="2">+ free towel + free divot tool</span></li>
+  </ol>
+  <div class="bf-pcs" data-rows="wedges"></div>
+  <div class="bf-pcs" data-rows="putters" hidden></div>
+  <div class="bf-pcs" data-rows="hybrid" hidden></div>
+</section>
+
+
+<section class="tk tk-launch" id="next-clubs" aria-labelledby="tk-launch-h">
+  <div class="lg-wrap tk-in">
+    <p class="tk-k">Coming in January</p>
+    <h2 class="tk-h" id="tk-launch-h">The driver and the irons</h2>
+    <p class="tk-launch-l">Get on the list and you hear first, before they go on sale.</p>
+    <div class="tk-launch-grid">
+      <article class="tk-launch-card">
+        <div class="tk-launch-ph"><img src="{{ 'lg-bf3-havoc.webp' | asset_url }}" alt="Havoc gold driver" loading="lazy" width="1200" height="750"></div>
+        <div class="tk-launch-bd">
+          <p class="tk-launch-when">Jan 6</p>
+          <h3>Havoc driver</h3>
+          <p class="tk-launch-pr">From $349</p>
+          <form class="tk-launch-f" data-launch-form data-list="QSS5Nm" data-src="BF page: Havoc">
+            <input type="email" name="email" required placeholder="Your email" autocomplete="email" aria-label="Email for the Havoc driver list">
+            <button type="submit" class="lg-btn">Get first access</button>
+            <p class="tk-launch-ok" hidden>You're on the Havoc list.</p>
+          </form>
+        </div>
+      </article>
+      <article class="tk-launch-card">
+        <div class="tk-launch-ph"><img src="{{ 'lg-bf3-irons.webp' | asset_url }}" alt="LGI01 gold iron" loading="lazy" width="1200" height="750"></div>
+        <div class="tk-launch-bd">
+          <p class="tk-launch-when">Jan 20</p>
+          <h3>LGI01 irons</h3>
+          <p class="tk-launch-pr">From $579</p>
+          <form class="tk-launch-f" data-launch-form data-list="RLXpxS" data-src="BF page: LGI01">
+            <input type="email" name="email" required placeholder="Your email" autocomplete="email" aria-label="Email for the LGI01 irons list">
+            <button type="submit" class="lg-btn">Get first access</button>
+            <p class="tk-launch-ok" hidden>You're on the irons list.</p>
+          </form>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{%- assign polos = section.blocks | where: "type", "polo" -%}
+{%- capture retired -%}{%- for block in polos -%}{{ block.settings.product.handle }},{%- endfor -%}{%- endcapture -%}
+{%- assign g_tabs = 'polos,hats' | split: ',' -%}
+<section class="lg-wrap bf-sec" id="apparel" aria-labelledby="bf-app-h">
+  <div class="bf-hd">
+    <h2 class="bf-h" id="bf-app-h">{{ s.gear_title }}</h2>
+    <p class="bf-l"><span data-bf-show="early">{{ s.gear_line_early }}</span><span data-bf-show="mail list live cm over" hidden>{{ s.gear_line }}</span></p>
+  </div>
+  <div class="bf-tabs" role="tablist" aria-label="Apparel" hidden>
+    {%- for t in g_tabs -%}{%- assign ck = t | append: '_coll' -%}{%- if s[ck] != blank -%}
+    <button type="button" role="tab" class="bf-tab" data-gtab="{{ t }}" data-gset="app" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ s[ck].title }}</button>
+    {%- endif -%}{%- endfor -%}
+  </div>
+  {%- for t in g_tabs -%}{%- assign ck = t | append: '_coll' -%}{%- assign coll = s[ck] -%}{%- if coll != blank -%}
+  <h3 class="bf-app-h">{{ s[ck].title }}</h3>
+  <div class="bf-row" data-grow="{{ t }}" data-gset="app">
+    <div class="bf-row-track" data-row-track>
+      {%- for p in coll.products -%}{%- if p.available -%}{%- render 'lg-bf-gc', p: p, retired: retired, polo_price: s.polo_price, off: 0, bogo: s.app_bogo, early_off: 0, early_bogo: s.app_bogo_early -%}{%- endif -%}{%- endfor -%}
+    </div>
+    <button type="button" class="bf-arr is-prev" data-row-prev aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="bf-arr is-next" data-row-next aria-label="More"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  {%- endif -%}{%- endfor -%}
+</section>
+
+{%- assign a_tabs = 'acc_1,acc_2,acc_3,acc_4,acc_5' | split: ',' -%}
+{%- assign a_first = '' -%}{%- for t in a_tabs -%}{%- if s[t] != blank and s[t].products_count > 0 and a_first == '' -%}{%- assign a_first = t -%}{%- endif -%}{%- endfor -%}
+{%- if a_first != '' -%}
+{%- render 'lg-bf3', s: s, part: 'bottom' -%}
+<section class="lg-wrap bf-sec" id="accessories" data-bf-show="over" aria-labelledby="bf-acc-h">
+  <div class="bf-hd">
+    <h2 class="bf-h" id="bf-acc-h">{{ s.acc_title }}</h2>
+    <p class="bf-l"><span data-bf-show="early">{{ s.acc_line_early }}</span><span data-bf-show="mail list live cm over" hidden>{{ s.acc_line }}</span></p>
+  </div>
+  <div class="bf-tabs" role="tablist" aria-label="Accessories">
+    {%- for t in a_tabs -%}{%- if s[t] != blank and s[t].products_count > 0 -%}
+    <button type="button" role="tab" class="bf-tab" data-gtab="{{ t }}" data-gset="acc" aria-selected="{% if t == a_first %}true{% else %}false{% endif %}">{{ s[t].title }}</button>
+    {%- endif -%}{%- endfor -%}
+  </div>
+  {%- for t in a_tabs -%}{%- if s[t] != blank and s[t].products_count > 0 -%}
+  <div class="bf-row" data-grow="{{ t }}" data-gset="acc"{% unless t == a_first %} hidden{% endunless %}>
+    <div class="bf-row-track" data-row-track>
+      {%- for p in s[t].products -%}{%- if p.available and p.tags contains 'preorder' -%}{%- render 'lg-bf-gc', p: p, retired: retired, polo_price: s.polo_price, off: s.gear_off, early_off: s.gear_off_early -%}{%- endif -%}{%- endfor -%}
+      {%- for p in s[t].products -%}{%- if p.available -%}{%- unless p.tags contains 'preorder' -%}{%- render 'lg-bf-gc', p: p, retired: retired, polo_price: s.polo_price, off: s.gear_off, early_off: s.gear_off_early -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
+    </div>
+    <button type="button" class="bf-arr is-prev" data-row-prev aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="bf-arr is-next" data-row-next aria-label="More"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  {%- endif -%}{%- endfor -%}
+</section>
+{%- endif -%}
+
+
+
+
+
+
+
+<section class="tk tk-faqs" id="questions-bf" data-bf-show="retired" hidden aria-labelledby="tk-faq-h">
+  <div class="lg-wrap tk-in tk-faq-in">
+    <p class="tk-k">FAQ</p>
+    <h2 class="tk-h" id="tk-faq-h">Questions and answers</h2>
+    <div class="tk-faq">
+      <details><summary>How does the free wedge work?</summary><p>Add any 3 clubs and ${{ settings.sale_bf_t3 | default: 100 }} comes off in your bag. 3 gold Carvers: $197.</p></details>
+      <details><summary>Do I need a code?</summary><p>No. The deal comes off in your bag by itself.</p></details>
+      <details><summary>Does a putter count as a club?</summary><p>Yes. Carver wedges, Eclipse putters and the Stryker all count. Polos, hats and gear have their own deals.</p></details>
+      <details><summary>Can I mix gold and black?</summary><p>Yes. Any mix of clubs counts toward the deal.</p></details>
+      <details><summary>What do I get with 2 clubs?</summary><p>${{ settings.sale_bf_t2 | default: 50 }} off, plus a free towel and divot tool in the box.</p></details>
+      <details><summary>Where's my towel and divot tool?</summary><p>In the box when you buy 2 or more clubs. One set per order, while they last.</p></details>
+      <details><summary>Is shipping free?</summary><p>Yes on any 2 clubs, and on any order from ${{ settings.lg_free_shipping | default: 145 }}.</p></details>
+      <details><summary>Can I pick my lofts?</summary><p>Yes. Every Carver comes in 50&deg; to 60&deg;, and you choose the loft for each one.</p></details>
+      <details><summary>When will it get here?</summary><p>Orders ship in 1 to 2 business days. For Christmas, order by {{ section.settings.xmas_std | default: 'Dec 13' }} with standard shipping.</p></details>
+      <details><summary>Can I send it back?</summary><p>Yes. You have sixty days.</p></details>
+      <details><summary>When does the deal end?</summary><p>Black Friday runs from Nov 26 through Cyber Monday, Nov 30, until midnight Central.</p></details>
+      <details><summary>What about the driver and irons?</summary><p>The Havoc driver lands Jan 6 and the LGI01 gold irons land Jan 20. <a href="#next-clubs">Get on the list</a> to hear first.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="lg-wrap bf-sec bf-faq" id="questions" data-bf-show="early over" aria-labelledby="bf-q-h">
+  <div class="bf-hd"><h2 class="bf-h" id="bf-q-h">{{ s.faq_title }}</h2></div>
+  <div class="lg-faq">
+    {%- for i in (1..6) -%}
+      {%- assign qk = 'q' | append: i -%}{%- assign ak = 'a' | append: i -%}
+      {%- if s[qk] != blank -%}
+      <details class="lg-fq"{% if i == 4 %} data-bf-show="mail list live cm over"{% endif %}><summary>{{ s[qk] }}</summary><div class="lg-fq-a"><p>{% if i == 4 and s.gifts_gone %}{{ s.a4_gone }}{% else %}{{ s[ak] | replace: '[ship]', ship | replace: '[std]', s.xmas_std }}{% endif %}</p></div></details>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+
+
+{%- comment %} Round 11: the list block was removed (Cole, Nov 1). Coming-soon cards open the notify sheet instead. {% endcomment -%}
+
+<div class="tk-toast" data-tk-toast role="status" aria-live="polite" hidden></div>
+<div class="bf-bar" data-bf-bar hidden>
+  <div class="bf-bar-in">
+    <div class="bf-bar-txt"><b data-bar-total></b><span data-bar-sub></span></div>
+    <button type="button" class="lg-btn" data-bar-add>{{ s.bar_btn }}</button>
+  </div>
+  <p class="bf-bar-nudge" data-bar-nudge hidden></p>
+</div>
+
+<div class="bf-sheet" data-sheet hidden>
+  <div class="bf-sheet-bg" data-sheet-close></div>
+  <div class="bf-sheet-in" role="dialog" aria-modal="true" aria-labelledby="bf-sheet-h">
+    <button type="button" class="bf-sheet-x" data-sheet-close aria-label="Close">&times;</button>
+    <p class="bf-stamp" data-sheet-stamp data-set="{{ s.sheet_stamp | escape }}">{{ s.sheet_stamp }}</p>
+    <h3 class="bf-h bf-sheet-h" id="bf-sheet-h" data-sheet-name></h3>
+    <p class="bf-l" data-sheet-line>{{ s.sheet_line }}</p>
+    <div class="bf-sheet-rows" data-sheet-rows></div>
+    <ul class="bf-r-lines" data-sheet-lines></ul>
+    <div class="bf-r-sum" data-sheet-sum></div>
+    <p class="bf-r-total"><span>Today</span><b data-sheet-total></b></p>
+    <button type="button" class="lg-btn lg-btn-block" data-sheet-add>{{ s.set_btn }}</button>
+    <form class="bf-form is-light" data-bf-form data-sheet-form data-source="Driver and irons list" data-list="{{ s.next_list }}" data-list0="{{ s.next_list }}" novalidate hidden>
+      <label class="sr" for="bf-next-email">Email</label>
+      <input id="bf-next-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+      <button type="submit" class="lg-btn" data-form-btn>{{ s.next_btn }}</button>
+      <p class="bf-form-msg" data-bf-form-msg hidden></p>
+    </form>
+  </div>
+</div>
+</div>
+
+<script>
+window.LG_BF = {
+  phases: [['list', {{ s.list_start | json }}], ['live', {{ s.live_start | json }}], ['cm', {{ s.cm_start | json }}], ['over', {{ s.end | json }}]],
+  end: {{ s.end | json }},
+  clockEarly: {{ s.clock_label_early | json }}, notifyBtn: {{ s.cal_notify | default: 'Notify me' | json }},
+  calSay: { active: {{ s.cal_active | default: 'Live now' | json }}, from: {{ s.cal_from | default: 'From' | json }}, soon: {{ s.cal_soon | default: 'Coming soon' | json }}, ended: {{ s.cal_ended | default: 'Ended' | json }},
+    starts: {{ s.cal_starts | default: 'Starts in' | json }}, ends: {{ s.cal_ends | default: 'Ends in' | json }} },
+  clockHours: {{ s.clock_hours | default: 48 }},
+  codes: { mail: {{ s.mail_code | json }}, list: {{ s.list_code | json }} },
+  autoSources: {{ s.auto_sources | json }},
+  giftsGone: {{ s.gifts_gone | json }},
+  ship: {{ ship | times: 100 }},
+  shipCost: {{ s.ship_cost | default: 18 | times: 100 }},
+  lowAt: {{ s.low_at | default: 60 }},
+  worth: { towel: {{ s.towel_worth | default: 0 | times: 100 }}, divot: {{ s.divot_worth | default: 0 | times: 100 }}, cover: {{ s.cover_worth | default: 0 | times: 100 }} },
+  say: { bar: {{ s.bar_btn | json }}, lad1Mail: {{ s.lad_1_mail | json }}, plusMail: {{ s.plus_line_mail | json }},
+    lad2Early: {{ s.early_lad_2 | json }}, lad3Early: {{ s.early_lad_3 | json }}, noteEarly: {{ s.early_note | json }},
+    meter2Early: {{ s.early_meter_2 | json }}, meter3Early: {{ s.early_meter_3 | json }}, sheetEarly: {{ s.early_sheet_line | json }}, accEarly: {{ s.early_acc_line | json }} },
+  tiers: { early: [{{ s.early_t2 | default: 20 | times: 100 }}, {{ s.early_t3 | default: 50 | times: 100 }}], full: [5000, 10000] },
+  listStart: {{ s.list_start | json }},
+  bfLine: {{ s.card_bf_line | json }},
+  klaviyo: { key: {{ settings.lg_klaviyo_public_key | json }}, list: {{ s.klaviyo_list | default: settings.lg_klaviyo_list | json }} },
+  clean: { gold: {{ 'lg-card-carver-gold-clean.webp' | asset_url | json }}, blade: {{ 'lg-card-blade-clean.webp' | asset_url | json }}, mallet: {{ 'lg-card-mallet-clean.webp' | asset_url | json }} },
+  clubs: [
+    {%- for block in section.blocks -%}{%- if block.type == 'club' or block.type == 'drop' -%}{%- assign b = block.settings -%}{%- assign p = b.product -%}
+    {%- if p != blank -%}
+    {%- assign cut = p.metafields.custom.cutout.value -%}
+    {%- if block.type == 'drop' %}{% assign isdrop = true %}{% else %}{% assign isdrop = false %}{% endif -%}
+    {%- assign prc = p.metafields.reviews.rating_count.value | default: 0 -%}{%- assign prv = p.metafields.reviews.rating.value.rating -%}
+    { key: {{ b.key | json }}, drop: {{ isdrop }}, group: {{ b.group | default: 'putters' | json }}, name: {{ b.name | default: p.title | json }}, line: {{ b.line | json }}, desc: {{ p.description | replace: '</p>', ' </p>' | replace: '<br>', ' ' | strip_html | strip_newlines | truncatewords: 45 | json }}, finish: {{ b.finish | json }}, url: {{ p.url | json }},
+      cover: {{ b.cover | default: false }}, stars: {% if prc >= 10 and prv %}{{ prv | round: 1 }}{% else %}0{% endif %},
+      img: {% if b.image != blank %}{{ b.image | image_url: width: 800 | json }}{% elsif cut != blank %}{{ cut | image_url: width: 800 | json }}{% else %}{{ p.featured_image | image_url: width: 800 | json }}{% endif %},
+      imgs: [{%- for im in p.images limit: 6 -%}{{ im | image_url: width: 1000 | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}],
+      img2: {% if p.images.size > 1 %}{{ p.images[1] | image_url: width: 800 | json }}{% else %}""{% endif %},
+      opts: {{ p.options | json }},
+      variants: [{%- for v in p.variants -%}{ id: {{ v.id }}, o: {{ v.options | json }}, a: {{ v.available }}, q: {{ v.inventory_quantity | default: 0 }}, p: {{ v.price }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}] },
+    {%- endif -%}
+    {%- endif -%}{%- endfor -%}
+    null
+  ].filter(Boolean)
+};
+/* Nov 13: club pictures whose shaft runs to the picture edge (lucky-image-framing) */
+(function(){ var g={{ 'lg-bf-c-gold.webp' | asset_url | json }}, k={{ 'lg-bf-c-black.webp' | asset_url | json }},
+  m={ mallet: {{ 'lg-bf-c-mallet.webp' | asset_url | json }}, blade: {{ 'lg-bf-c-blade.webp' | asset_url | json }}, stryker: {{ 'lg-bf-c-stryker.webp' | asset_url | json }} };
+  window.LG_BF.clubs.forEach(function(c){ if (c.key === 'carver') c.img = /black/i.test(c.finish || c.name) ? k : g; else if (m[c.key]) c.img = m[c.key]; }); })();
+</script>
+{{ 'lg-bfcm.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'lg-bfcm.js' | asset_url }}" defer></script>
+{{ 'lg-bf3.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'lg-bf3.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Black Friday page",
+  "tag": "section",
+  "class": "lg-scope",
+  "settings": [
+    { "type": "paragraph", "content": "One page for every phase. Dates are Central time, written like 2026-11-24T00:00:00-06:00. The discount itself is the Lucky Discounts app (Discounts in admin)." },
+    { "type": "header", "content": "Dates" },
+    { "type": "text", "id": "list_start", "label": "List early access starts", "default": "2026-11-24T00:00:00-06:00" },
+    { "type": "text", "id": "live_start", "label": "Black Friday for everyone starts", "default": "2026-11-26T18:00:00-06:00" },
+    { "type": "text", "id": "cm_start", "label": "Cyber Monday starts", "default": "2026-11-30T00:00:00-06:00" },
+    { "type": "text", "id": "end", "label": "Deal ends", "default": "2026-12-01T00:00:00-06:00" },
+    { "type": "range", "id": "clock_hours", "label": "Show the countdown only inside the last (hours)", "min": 0, "max": 120, "step": 12, "default": 48 },
+    { "type": "text", "id": "xmas_std", "label": "Order by (standard) for Christmas", "default": "Dec 13" },
+    { "type": "header", "content": "Codes and gifts" },
+    { "type": "text", "id": "mail_code", "label": "Direct mail code", "default": "LUCKYMAIL" },
+    { "type": "text", "id": "list_code", "label": "List early access code", "info": "Empty: the list phase shows the mail code." },
+    { "type": "text", "id": "auto_sources", "label": "utm_source values that get the code applied for them", "default": "postpilot" },
+    { "type": "checkbox", "id": "gifts_gone", "label": "Towels and divot tools are gone", "default": false, "info": "Tick when stock hits zero: gift copy comes off every phase." },
+    { "type": "text", "id": "gone_deal", "label": "Deal line once gifts are gone", "default": "Gifts are gone. $50 off 2 clubs, $100 off 3 or more still on." },
+    { "type": "number", "id": "towel_worth", "label": "Towel, what it's worth ($)", "default": 0, "info": "Used in 'you save' on the set cards. 0 hides the gift value." },
+    { "type": "number", "id": "divot_worth", "label": "Divot tool, what it's worth ($)", "default": 0 },
+    { "type": "number", "id": "cover_worth", "label": "Putter head cover, what it's worth ($)", "default": 0, "info": "Counted on sets that hold a putter marked 'free cover'." },
+    { "type": "range", "id": "low_at", "label": "Show Running low under this many units", "min": 10, "max": 200, "step": 10, "default": 60 },
+    { "type": "header", "content": "Hero" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero photo", "info": "Empty: the night-shoot Carver (lg-bf-hero-2400.jpg in assets)." },
+    { "type": "text", "id": "hero_alt", "label": "Hero photo alt text", "default": "Gold Carver 02 wedge on wet pavement at night" },
+    { "type": "text", "id": "hero_btn", "label": "Hero button", "default": "See the deals" },
+    { "type": "text", "id": "hero_btn2", "label": "Hero second link", "default": "Or pick your own clubs" },
+    { "type": "text", "id": "ends_line", "label": "Ends line (before the countdown shows)", "default": "No code. Ends Monday at midnight." },
+    { "type": "text", "id": "clock_label", "label": "Countdown label", "default": "Ends in" },
+    { "type": "text", "id": "clock_label_early", "label": "Countdown label, Early Black Friday", "default": "Early Black Friday ends in", "info": "The date is in Theme settings > Carver sets offer." },
+    { "type": "text", "id": "plus_line", "label": "Under the gifts", "default": "at two clubs" },
+    { "type": "text", "id": "plus_line_mail", "label": "Under the gifts, postcard visitors", "default": "with any club" },
+    { "type": "text", "id": "lad_1", "label": "Ladder: 1 club", "default": "Our everyday price. Still under their sale." },
+    { "type": "text", "id": "lad_1_mail", "label": "Ladder: 1 club, postcard visitors", "default": "Everyday price, towel and divot tool on us." },
+    { "type": "text", "id": "lad_2", "label": "Ladder: 2 clubs", "default": "$50 off + free towel + free divot tool." },
+    { "type": "text", "id": "lad_3", "label": "Ladder: 3 or more", "default": "$100 off + the gifts + free shipping." },
+    { "type": "text", "id": "wedge_line", "label": "Line under the ladder", "default": "Three clubs, $100 off. That's near enough a wedge for nothing." },
+    { "type": "header", "content": "Early Black Friday (Nov 1 to the list start)" },
+    { "type": "number", "id": "early_t2", "label": "2 clubs: $ off", "default": 20 },
+    { "type": "number", "id": "early_t3", "label": "3 or more: $ off", "default": 50 },
+    { "type": "text", "id": "early_status", "label": "Status", "default": "Early Black Friday · live now" },
+    { "type": "text", "id": "early_heading", "label": "Line one", "default": "Three clubs." },
+    { "type": "text", "id": "early_heading2", "label": "Big line", "default": "$50 off." },
+    { "type": "text", "id": "early_deal", "label": "Framing line", "default": "$20 off two clubs. $50 off three or more. Through Nov 16." },
+    { "type": "text", "id": "early_lad_2", "label": "Ladder: 2 clubs", "default": "$20 off." },
+    { "type": "text", "id": "early_lad_3", "label": "Ladder: 3 or more", "default": "$50 off, and it ships free." },
+    { "type": "text", "id": "early_note", "label": "Line under the ladder", "default": "Ends Nov 16. The big one lands Black Friday." },
+    { "type": "text", "id": "early_meter_2", "label": "Shop meter: under 2 clubs", "default": "Any two clubs" },
+    { "type": "text", "id": "early_meter_3", "label": "Shop meter: under 3 or more", "default": "+ free shipping" },
+    { "type": "text", "id": "early_sheet_line", "label": "Loft sheet line", "default": "Pick a finish, hand and loft for each one." },
+    { "type": "text", "id": "early_acc_line", "label": "Accessories line", "default": "Head covers, gloves and grips, all 25% off." },
+    { "type": "text", "id": "mail_status", "label": "Mail: status", "default": "Early access · live now" },
+    { "type": "text", "id": "mail_heading", "label": "Mail: line one", "default": "Three clubs." },
+    { "type": "text", "id": "mail_heading2", "label": "Mail: big line", "default": "$100 off." },
+    { "type": "text", "id": "mail_deal", "label": "Mail: framing line", "default": "Our everyday price already beats their Black Friday price. You got the postcard, so you get a month on everyone." },
+    { "type": "text", "id": "list_status", "label": "List: status", "default": "Early access · live now" },
+    { "type": "text", "id": "list_heading", "label": "List: line one", "default": "Three clubs." },
+    { "type": "text", "id": "list_heading2", "label": "List: big line", "default": "$100 off." },
+    { "type": "text", "id": "list_deal", "label": "List: framing line", "default": "Our everyday price already beats their Black Friday price. Once a year we beat our own. You're in two days early." },
+    { "type": "text", "id": "live_status", "label": "Black Friday: status", "default": "Black Friday · live now" },
+    { "type": "text", "id": "live_heading", "label": "Black Friday: line one", "default": "Three clubs." },
+    { "type": "text", "id": "live_heading2", "label": "Black Friday: big line", "default": "$100 off." },
+    { "type": "text", "id": "live_deal", "label": "Black Friday: framing line", "default": "Our everyday price already beats their Black Friday price. Once a year we beat our own. This is the weekend." },
+    { "type": "text", "id": "cm_status", "label": "Cyber Monday: status", "default": "Cyber Monday · last day" },
+    { "type": "text", "id": "cm_heading", "label": "Cyber Monday: line one", "default": "Last call." },
+    { "type": "text", "id": "cm_heading2", "label": "Cyber Monday: big line", "default": "$100 off." },
+    { "type": "text", "id": "cm_deal", "label": "Cyber Monday: framing line", "default": "Same deal, same gifts. Gone at midnight." },
+    { "type": "text", "id": "over_status", "label": "After: status", "default": "Black Friday is over" },
+    { "type": "text", "id": "over_heading", "label": "After: line one", "default": "The set" },
+    { "type": "text", "id": "over_heading2", "label": "After: big line", "default": "under the tree." },
+    { "type": "text", "id": "over_deal", "label": "After: line", "default": "The clubs still ship in time." },
+    { "type": "text", "id": "over_btn", "label": "After: button", "default": "See the clubs" },
+    { "type": "header", "content": "Deals row" },
+    { "type": "text", "id": "deals_title_early", "label": "Heading, early access", "default": "Early access deals" },
+    { "type": "text", "id": "deals_title", "label": "Heading, Black Friday", "default": "Black Friday deals" },
+    { "type": "text", "id": "deals_title_cm", "label": "Heading, Cyber Monday", "default": "Cyber Monday deals" },
+    { "type": "text", "id": "deals_line", "label": "Line", "default": "Pick a set, pick your lofts, done." },
+    { "type": "text", "id": "set_btn", "label": "Set button", "default": "Pick my lofts" },
+    { "type": "text", "id": "sheet_stamp", "label": "Loft sheet stamp", "default": "Your set" },
+    { "type": "text", "id": "sheet_line", "label": "Loft sheet line", "default": "Pick a loft for each one. The gifts ride along." },
+    { "type": "text", "id": "card_bf_line", "label": "On each set card before Black Friday", "default": "Black Friday price: [full] off this set", "info": "[full] becomes the Black Friday amount for that many clubs. Empty hides it." },
+    { "type": "header", "content": "What's coming (the dated tiles)" },
+    { "type": "text", "id": "bf_offer", "label": "The Black Friday offer, one line", "default": "$50 off two clubs, $100 off three or more, a free towel and divot tool. Stryker and Eclipse, $169 each.", "info": "Used by any tile set to show the Black Friday offer." },
+    { "type": "text", "id": "cal_title", "label": "Heading", "default": "What's coming" },
+    { "type": "text", "id": "cal_line", "label": "Line", "default": "Everything below is on right now. This is what's next." },
+    { "type": "text", "id": "cal_list", "label": "Klaviyo list id for Notify me", "info": "Empty: the theme's main list, tagged with the tile." },
+    { "type": "text", "id": "cal_notify", "label": "Notify button", "default": "Notify me" },
+    { "type": "text", "id": "cal_active", "label": "Status, running", "default": "Live now" },
+    { "type": "text", "id": "cal_from", "label": "Status, before (date follows)", "default": "From" },
+    { "type": "text", "id": "cal_soon", "label": "Status, no date yet", "default": "Coming soon" },
+    { "type": "text", "id": "cal_ended", "label": "Status, done", "default": "Ended" },
+    { "type": "text", "id": "cal_starts", "label": "Countdown label, before", "default": "Starts in" },
+    { "type": "text", "id": "cal_ends", "label": "Countdown label, running", "default": "Ends in" },
+    { "type": "header", "content": "Coming up (not on sale yet)" },
+    { "type": "text", "id": "up_title", "label": "Heading", "default": "Coming up" },
+    { "type": "text", "id": "up_line", "label": "Line", "default": "Not on sale yet. Get on the list and you hear first." },
+    { "type": "header", "content": "The shop" },
+    { "type": "text", "id": "shop_title_early", "label": "Heading, Early Black Friday", "default": "Clubs, up to $50 off" },
+    { "type": "text", "id": "shop_line_early", "label": "Line, Early Black Friday", "default": "Pick any clubs. Two gets $20 off. Three gets $50 off and ships free." },
+    { "type": "text", "id": "shop_title", "label": "Heading", "default": "Clubs, up to $100 off" },
+    { "type": "text", "id": "shop_line", "label": "Line", "default": "Add two and $50 comes off. Add three and it's $100, shipping free." },
+    { "type": "text", "id": "bar_btn", "label": "Bar button", "default": "Put them in my bag" },
+    { "type": "header", "content": "Gear (apparel + accessories, its own section)" },
+    { "type": "text", "id": "gear_title", "label": "Heading", "default": "Gear" },
+    { "type": "text", "id": "gear_line_early", "label": "Line, Early Black Friday", "default": "Buy one polo or hat, the second is half off. Mix them however you want." },
+    { "type": "text", "id": "gear_line", "label": "Line, Black Friday", "default": "Every polo, every hat, and the small stuff that lives in the bag." },
+    { "type": "collection", "id": "polos_coll", "label": "Tab 1: polos" },
+    { "type": "collection", "id": "hats_coll", "label": "Tab 2: hats" },
+    { "type": "select", "id": "app_bogo_early", "label": "Apparel, Early Black Friday", "options": [ { "value": "", "label": "No deal" }, { "value": "half", "label": "Buy one, get one 50% off" }, { "value": "free", "label": "Buy one, get one free" } ], "default": "half", "info": "Needs the matching Buy X get Y automatic discount in Shopify." },
+    { "type": "header", "content": "Accessories (its own section)" },
+    { "type": "text", "id": "acc_title", "label": "Heading", "default": "Accessories" },
+    { "type": "text", "id": "acc_line_early", "label": "Line, Early Black Friday", "default": "Head covers, gloves and grips, 15% off. Towels and divot tools join when they land." },
+    { "type": "text", "id": "acc_line", "label": "Line, Black Friday", "default": "Head covers, gloves and grips. Towels and divot tools join them when they land." },
+    { "type": "range", "id": "gear_off_early", "label": "Accessories, Early Black Friday: percent off", "min": 0, "max": 50, "step": 5, "default": 15, "info": "Shown on the page only. The matching automatic discount has to exist in Shopify." },
+    { "type": "collection", "id": "acc_1", "label": "Accessories tab 1" },
+    { "type": "collection", "id": "acc_2", "label": "Accessories tab 2" },
+    { "type": "collection", "id": "acc_3", "label": "Accessories tab 3" },
+    { "type": "collection", "id": "acc_4", "label": "Accessories tab 4", "info": "Towels: make the collection, drop it here. Empty tabs stay hidden." },
+    { "type": "collection", "id": "acc_5", "label": "Accessories tab 5", "info": "Divot tools." },
+    { "type": "checkbox", "id": "app_bogo", "label": "Apparel, Black Friday: buy one, get one free", "default": true, "info": "Polos and hats, mix and match. Needs a Buy X get Y automatic discount in Shopify." },
+    { "type": "range", "id": "gear_off", "label": "Accessories, Black Friday: percent off", "min": 0, "max": 50, "step": 5, "default": 25, "info": "Shown on the page only. The matching automatic discount has to exist in Shopify or the bag charges full price." },
+    { "type": "number", "id": "ship_cost", "label": "What shipping usually costs ($)", "default": 18, "info": "Shown struck through when the order ships free." },
+    { "type": "number", "id": "polo_price", "label": "Retired polo price shown", "default": 39, "info": "The products themselves must be repriced in admin before the page goes live, or the bag charges full price." },
+    { "type": "text", "id": "polo_line", "label": "Retired polo line", "default": "Last run. Gone when the sizes go." },
+    { "type": "header", "content": "Proof" },
+    { "type": "text", "id": "proof_title", "label": "Heading", "default": "Thousands of golfers bag Lucky" },
+    { "type": "textarea", "id": "trust", "label": "Trust lines (one per line)", "default": "Sixty-day returns\nThousands of golfers\n4.8 stars from verified buyers\nShips in 1 to 2 business days" },
+    { "type": "text", "id": "trust_icons", "label": "Icons, comma separated, same order", "default": "rotate-ccw,badge-check,star,truck" },
+    { "type": "header", "content": "Upcoming (driver and irons)" },
+    { "type": "checkbox", "id": "next_on", "label": "Show the driver + irons card in the deals", "default": true },
+    { "type": "text", "id": "next_status", "label": "Status", "default": "Coming Jan 6" },
+    { "type": "text", "id": "next_title", "label": "Heading", "default": "The driver and the irons." },
+    { "type": "text", "id": "next_line", "label": "Line", "default": "Buy anything this Black Friday and $50 comes off them at launch. Get on the list and you hear first." },
+    { "type": "text", "id": "next_btn", "label": "Button", "default": "Tell me first" },
+    { "type": "text", "id": "next_list", "label": "Klaviyo list id for this band", "info": "Empty: the main list, tagged by source." },
+    { "type": "header", "content": "Questions" },
+    { "type": "text", "id": "faq_title", "label": "Heading", "default": "Questions" },
+    { "type": "text", "id": "q1", "label": "Q1", "default": "Does a putter count as a club?" },
+    { "type": "textarea", "id": "a1", "label": "A1", "default": "Yes. Wedges, putters, the Stryker. Hats and gloves don't." },
+    { "type": "text", "id": "q2", "label": "Q2", "default": "Can I mix Gold and Black?" },
+    { "type": "textarea", "id": "a2", "label": "A2", "default": "Mix anything. The ladder only counts clubs." },
+    { "type": "text", "id": "q3", "label": "Q3", "default": "Do I need a code?" },
+    { "type": "textarea", "id": "a3", "label": "A3", "default": "No. It comes off in your bag. If you scanned the postcard, LUCKYMAIL is already on." },
+    { "type": "text", "id": "q4", "label": "Q4", "default": "Where's my towel and divot tool?" },
+    { "type": "textarea", "id": "a4", "label": "A4", "default": "In the box, at two clubs. Postcard orders get them with any club. One set per order, while they last." },
+    { "type": "textarea", "id": "a4_gone", "label": "A4 once gifts are gone", "default": "They're all gone. The $50 and $100 off are still on." },
+    { "type": "text", "id": "q5", "label": "Q5", "default": "When does it land?" },
+    { "type": "textarea", "id": "a5", "label": "A5", "default": "Packed in Denver in a day or two, at your door in about a week. Free shipping from $[ship], so three clubs ship free. Order by [std] for Christmas." },
+    { "type": "text", "id": "q6", "label": "Q6", "default": "What about the driver and irons?" },
+    { "type": "textarea", "id": "a6", "label": "A6", "default": "Jan 6. Anything you buy this Black Friday gets you $50 off them at launch. We'll email the code." },
+    { "type": "header", "content": "Join the list (shows to people without a code)" },
+    { "type": "text", "id": "klaviyo_list", "label": "Klaviyo list id", "info": "Empty: the theme's main list." },
+    { "type": "text", "id": "list_stamp", "label": "Stamp", "default": "Not on the list?" },
+    { "type": "text", "id": "list_title_before", "label": "Heading before Nov 24", "default": "Get it two days early." },
+    { "type": "text", "id": "list_line_before", "label": "Line before Nov 24", "default": "The list gets the price on Nov 24 and first pick of the black Eclipse." },
+    { "type": "text", "id": "list_title_after", "label": "Heading from Nov 24", "default": "There's $10 in it." },
+    { "type": "text", "id": "list_line_after", "label": "Line from Nov 24", "default": "Join and a $10 credit lands for Cyber Monday." },
+    { "type": "text", "id": "list_clock_label", "label": "Countdown label (to the list start)", "default": "The list opens in" },
+    { "type": "text", "id": "list_btn", "label": "Button", "default": "Put me on it" },
+    { "type": "checkbox", "id": "sets_port", "label": "Sets: tall cards, three across on desktop", "default": true },
+    { "type": "checkbox", "id": "chips_on", "label": "Price chips in the hero", "default": false },
+    { "type": "checkbox", "id": "life_on", "label": "Photo strip above the clubs", "default": false },
+    { "type": "header", "content": "Every deal (under the hero)" },
+    { "type": "text", "id": "dg_title", "label": "Heading", "default": "Every deal, live now" },
+    { "type": "text", "id": "dg_line", "label": "Line" },
+    { "type": "header", "content": "Hybrid and putter bands" },
+    { "type": "checkbox", "id": "bands_on", "label": "Show the bands", "default": true },
+    { "type": "text", "id": "band_status", "label": "Status", "default": "On sale now" },
+    { "type": "text", "id": "band_h_product", "label": "Hybrid product handle", "default": "lucky-striker-hybrid-limited-edition" },
+    { "type": "image_picker", "id": "band_h_img", "label": "Hybrid picture (optional)" },
+    { "type": "text", "id": "band_h_title", "label": "Hybrid heading", "default": "The Stryker" },
+    { "type": "textarea", "id": "band_h_line", "label": "Hybrid line" },
+    { "type": "text", "id": "band_h_btn", "label": "Hybrid button", "default": "Shop the Stryker" },
+    { "type": "image_picker", "id": "band_p_img", "label": "Blade picture (optional)" },
+    { "type": "image_picker", "id": "band_p_img2", "label": "Mallet picture (optional)" },
+    { "type": "text", "id": "band_p_title", "label": "Putter heading", "default": "The Eclipse" },
+    { "type": "textarea", "id": "band_p_line", "label": "Putter line" },
+    { "type": "text", "id": "band_p_btn1", "label": "Button 1 (Blade)", "default": "Shop the Blade" },
+    { "type": "text", "id": "band_p_btn2", "label": "Button 2 (Mallet)", "default": "Shop the Mallet" }
+  ],
+  "blocks": [
+    {
+      "type": "deal",
+      "name": "Grid card (old, unused)",
+      "settings": [
+        { "type": "paragraph", "content": "One card in the Every deal grid. Kind sets the badge and price: hybrid and putter read Theme settings > Black Friday club prices, clubs reads the club tiers, wedge shows From the lowest price." },
+        { "type": "select", "id": "kind", "label": "Kind", "options": [ { "value": "hybrid", "label": "Hybrid sale" }, { "value": "putter", "label": "Putter sale" }, { "value": "clubs", "label": "Club deal" }, { "value": "wedge", "label": "Wedge" }, { "value": "other", "label": "Other (type the badge)" } ], "default": "other" },
+        { "type": "text", "id": "label", "label": "Small line" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "tag", "label": "Badge (Other and Wedge)", "info": "Early Black Friday, e.g. 2nd one 50% off" },
+        { "type": "text", "id": "tag_bf", "label": "Badge, Black Friday (optional)", "info": "e.g. Buy 1, get 1 free. Empty = same as above." },
+        { "type": "text", "id": "line_bf", "label": "Line, Black Friday (optional)" },
+        { "type": "text", "id": "price", "label": "Price line (Other and Club deal)" },
+        { "type": "text", "id": "line", "label": "Line" },
+        { "type": "product", "id": "product", "label": "Product (picture and link)" },
+        { "type": "text", "id": "pieces", "label": "Club deal pictures (product handles)", "info": "Comma list; their cutouts sit side by side. Club deal only." },
+        { "type": "image_picker", "id": "image", "label": "Picture (optional)" },
+        { "type": "text", "id": "link", "label": "Link (optional)" },
+        { "type": "text", "id": "btn", "label": "Button", "default": "Shop the deal" }
+      ]
+    },
+    {
+      "type": "day",
+      "name": "Deal tile",
+      "settings": [
+        { "type": "paragraph", "content": "Dates are Eastern, like 2026-11-26T00:00:00-05:00. Empty start: Coming soon. Status and countdown fill themselves. Delete a tile to drop it." },
+        { "type": "text", "id": "label", "label": "Small line", "info": "e.g. Black Friday" },
+        { "type": "text", "id": "when", "label": "Date as people read it", "info": "e.g. Nov 26" },
+        { "type": "text", "id": "start", "label": "Starts" },
+        { "type": "text", "id": "until", "label": "Ends (optional)" },
+        { "type": "select", "id": "count", "label": "Countdown", "options": [ { "value": "auto", "label": "To the start, then to the end" }, { "value": "until", "label": "Always to the end" }, { "value": "none", "label": "None" } ], "default": "auto" },
+        { "type": "text", "id": "clk", "label": "Countdown label (optional)", "info": "e.g. Ends in" },
+        { "type": "text", "id": "big", "label": "The deal, big (optional)", "info": "e.g. Save $50" },
+        { "type": "text", "id": "big_bf", "label": "The deal, big, Black Friday (optional)" },
+        { "type": "text", "id": "title", "label": "Heading" },
+        { "type": "text", "id": "title_bf", "label": "Heading, Black Friday (optional)" },
+        { "type": "text", "id": "line", "label": "Line" },
+        { "type": "text", "id": "line_bf", "label": "Line, Black Friday (optional)" },
+        { "type": "checkbox", "id": "light", "label": "Picture is a render on white", "default": false },
+        { "type": "checkbox", "id": "tease", "label": "Teaser: cut-out product, big and half hidden, on dark", "default": false, "info": "For drops that aren't out yet. Use a PNG with a see-through background." },
+        { "type": "text", "id": "tf", "label": "Teaser: how the club sits (optional)", "info": "e.g. scale(1.2) translate(12%,8%) rotate(-6deg)" },
+        { "type": "text", "id": "pos", "label": "Picture focus, desktop", "info": "e.g. 70% 50%" },
+        { "type": "text", "id": "pos_m", "label": "Picture focus, phone" },
+        { "type": "checkbox", "id": "use_bf_offer", "label": "Line = the Black Friday offer", "default": false, "info": "Uses the section's Black Friday offer line." },
+        { "type": "product", "id": "product", "label": "Product (its cutout is the picture)" },
+        { "type": "image_picker", "id": "image", "label": "Picture (optional)" },
+        { "type": "text", "id": "asset", "label": "Picture from theme assets (optional)", "info": "e.g. lg-bf-hero-1200.jpg" },
+        { "type": "text", "id": "word", "label": "Big word when there's no picture" },
+        { "type": "checkbox", "id": "dark", "label": "Dark tile", "default": false },
+        { "type": "text", "id": "link", "label": "Link once it's on" },
+        { "type": "text", "id": "btn", "label": "Button once it's on", "default": "Shop it" },
+        { "type": "text", "id": "list", "label": "Klaviyo list id (optional)" }
+      ]
+    },
+    {
+      "type": "highlight",
+      "name": "Ready-made set",
+      "settings": [
+        { "type": "paragraph", "content": "Pictures come from assets: lg-bf-card-KEY-m.jpg (phones) and lg-bf-card-KEY-d.jpg (desktop), rendered in the ad build. The words sit on the picture." },
+        { "type": "text", "id": "key", "label": "Picture key", "info": "eclipse, gapper, updown, blackout, nightshift" },
+        { "type": "text", "id": "status", "label": "Status (green dot)", "default": "Live now" },
+        { "type": "text", "id": "chip", "label": "Chip" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "line", "label": "One line" },
+        { "type": "text", "id": "pieces", "label": "Set pieces", "info": "club key[:loft[:finish]], ... e.g. carver:50K:Gold,carver:54K:Gold,carver:58K:Gold or carver::Black,carver::Black,mallet. Empty loft = the golfer picks. Price, saving and button fill themselves." },
+        { "type": "text", "id": "save_line", "label": "Saving line (when there are no pieces)" },
+        { "type": "text", "id": "kit", "label": "What's in it (when there are no pieces)", "info": "Chips split by |, e.g. Mallet or Blade, in black|Free head cover" },
+        { "type": "text", "id": "price", "label": "Price text (when there are no pieces)" },
+        { "type": "text", "id": "link", "label": "Link (when there are no pieces)", "default": "#shop" },
+        { "type": "text", "id": "btn", "label": "Button label" },
+        { "type": "text", "id": "phases", "label": "Show in phases", "default": "early mail list live cm" },
+        { "type": "text", "id": "soon_phases", "label": "Phases where it is only coming (status flips, button becomes notify)", "info": "e.g. mail. Empty: never." },
+        { "type": "text", "id": "soon_status", "label": "Coming status", "default": "Coming Nov 24" },
+        { "type": "checkbox", "id": "text_right", "label": "Words on the right of the picture", "default": false },
+        { "type": "text", "id": "soon_btn", "label": "Coming button", "default": "Tell me when" }
+      ]
+    },
+    {
+      "type": "club",
+      "name": "Club",
+      "settings": [
+        { "type": "text", "id": "key", "label": "Key (used in set pieces)", "info": "e.g. carver, mallet" },
+        { "type": "select", "id": "group", "label": "Tab", "options": [ { "value": "wedges", "label": "Wedges" }, { "value": "putters", "label": "Putters" }, { "value": "hybrid", "label": "Hybrid" } ], "default": "wedges" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "finish", "label": "Only this finish (optional)", "info": "Gold or Black: the card shows only that finish." },
+        { "type": "text", "id": "name", "label": "Name (optional)" },
+        { "type": "text", "id": "line", "label": "Line" },
+        { "type": "checkbox", "id": "cover", "label": "Free head cover comes with it", "default": false },
+        { "type": "image_picker", "id": "image", "label": "Photo (optional)" }
+      ]
+    },
+    {
+      "type": "drop",
+      "name": "Drop product",
+      "settings": [
+        { "type": "paragraph", "content": "Shows in the Putters tab from the list phase on. Add these the day the black putters exist in Shopify." },
+        { "type": "text", "id": "key", "label": "Key (used in set pieces)", "info": "e.g. blackmallet" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "name", "label": "Name (optional)" },
+        { "type": "text", "id": "line", "label": "Line" },
+        { "type": "checkbox", "id": "cover", "label": "Free head cover comes with it", "default": true },
+        { "type": "image_picker", "id": "image", "label": "Photo (optional)" }
+      ]
+    },
+    {
+      "type": "polo",
+      "name": "Retired polo",
+      "settings": [ { "type": "product", "id": "product", "label": "Polo" } ]
+    }
+  ],
+  "presets": [ { "name": "Black Friday page" } ]
+}
+{% endschema %}
