@@ -1,0 +1,165 @@
+<title>Lucky BF Bag Built</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* layout: one reading column, mock screens break out into a wrapping row */
+:root{--bg:#F6F4EE;--card:#FFFFFF;--fg:#17201B;--mut:#5C665F;--line:#DDD8CB;--green:#0F3D2A;--gold:#A9801C;--ok:#1B7A46;--no:#A6402B;
+  --m-black:#0E0E0C;--m-gold:#E6C767;--m-gold2:#C39A2E;--m-cream:#F4F3F0;--m-grey:#F1EFEA;--m-ink:#15140F;--m-mut:#77736A;--m-green:#0F2E22;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121613;--card:#1B211D;--fg:#EEF0EA;--mut:#A3ADA5;--line:#2F3832;--green:#7FCBA3;--gold:#E0BD5C;--ok:#63C38D;--no:#EE8E78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121613;--card:#1B211D;--fg:#EEF0EA;--mut:#A3ADA5;--line:#2F3832;--green:#7FCBA3;--gold:#E0BD5C;--ok:#63C38D;--no:#EE8E78;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--f);padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:760px;margin:0 auto;display:grid;gap:18px}
+.wide{max-width:1080px;margin:0 auto}
+.eye{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font:900 clamp(34px,7vw,58px)/1 var(--f);font-variation-settings:"wdth" 70;text-transform:uppercase;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font:800 26px/1.1 var(--f);font-variation-settings:"wdth" 75;text-transform:uppercase;margin:34px 0 0;text-wrap:balance}
+h3{font:700 15px/1.3 var(--f);margin:0}
+p{margin:0;max-width:66ch}
+.lead{font-size:19px;line-height:1.45}
+.mut{color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px}
+.rows{display:grid;gap:0}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row b{font-weight:700}
+.row>*{min-width:0}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:3px}}
+.pay{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid currentColor}
+.tag.y{color:var(--ok)}.tag.n{color:var(--no)}.tag.g{color:var(--gold)}
+ol,ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:66ch}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:14px 0}
+details>div{padding:0 0 16px;display:grid;gap:10px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+
+.shots{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:14px}
+figure{margin:0;display:grid;gap:8px;align-content:start}
+figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.14)}
+figcaption{font-size:13px;color:var(--mut);text-align:center}
+figure.ph{width:250px;max-width:100%;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+figure.dk{width:100%;max-width:1080px}
+</style>
+<div class="w">
+  <div class="eye">Lucky Golf · Black Friday · preview v7.5 · Nov 20, round 10 · not published</div>
+  <h1>Audited, <em>top to bottom.</em></h1>
+  <p class="lead">I put 13 different bags together on the preview (wedges, a putter, the Stryker, a black wedge, a hat) and read back the exact words on the wedge page, the putter page, the Stryker page and in the bag. Every line below is what the site says now.</p>
+
+  <h2>Under a club's price: it changes with the bag</h2>
+  <div class="box">
+    <div class="rows">
+      <div class="row"><b>Empty bag, or only gear</b><span>Buy 2 clubs to unlock <em>your free wedge</em></span></div>
+      <div class="row"><b>1 club in the bag, on the wedge page</b><span>Add this wedge to unlock <em>your free wedge</em></span></div>
+      <div class="row"><b>1 club in the bag, on the putter or Stryker page</b><span>Add this club to unlock <em>your free wedge</em></span></div>
+      <div class="row"><b>2 clubs in the bag, on the wedge page</b><span>Add this wedge, <em>it is free with your 2 clubs</em></span></div>
+      <div class="row"><b>2 clubs in the bag, on the putter or Stryker page</b><span>Add this club for <em>$100 off your 3 clubs</em></span></div>
+      <div class="row"><b>3 clubs in the bag</b><span>$100 off unlocked, <em>your clubs ship free</em></span></div>
+    </div>
+    <p class="mut">First part is white, second part is gold foil, then the gold Learn more. Same shape as Takomo's "Add this item to unlock your free wood".</p>
+  </div>
+
+  <h2>Pick one, in the bag at 2 clubs: yes, it is their own numbers</h2>
+  <div class="box">
+    <div class="rows pay">
+      <div class="row"><b>2 wedges</b><span>Free wedge: $197, ships free. Stop at 2: $148.</span></div>
+      <div class="row"><b>Wedge + putter</b><span>Free wedge: $307. Stop at 2: $258.</span></div>
+      <div class="row"><b>Putter + Stryker</b><span>Free wedge: $377. Stop at 2: $328.</span></div>
+      <div class="row"><b>2 wedges + a hat</b><span>Free wedge: $226, ships free. Stop at 2: $177.</span></div>
+    </div>
+    <p>The middle line, "Or add any other club, Putter or the Stryker, you get $100 off", is the same for everyone. It is true for every bag, and I cannot show a total until they pick which club.</p>
+  </div>
+
+  <h2>What the audit found wrong, now fixed</h2>
+  <div class="box">
+    <div class="rows">
+      <div class="row"><b>Free wedge with no wedge</b><span>2 putters and a Stryker said "Free wedge unlocked". It now says "$100 off unlocked. 3 clubs in your bag." on the pages, the bar and in the bag.</span></div>
+      <div class="row"><b>The box under the price</b><span>It said the same thing on every club page. Now it says wedge on the wedge page and club on the others, and changes at 0, 1, 2 and 3 clubs.</span></div>
+      <div class="row"><b>Glow in the bag</b><span>The gold glow sat behind Pick one and read as if it was on top of the words. Gone. Plain black behind the picker.</span></div>
+      <div class="row"><b>Glow on the deal cards</b><span>My mistake last round: I blended the photo into a gold card, so the card's glow showed through the club. The cards are plain black now.</span></div>
+      <div class="row"><b>Gold behind the black Carver</b><span>No. All the relit shots sit on pure black, like the driver and the irons.</span></div>
+      <div class="row"><b>Black wedge price in the bag</b><span>The "add a wedge" card showed black at $119. It shows $99 now, like everywhere else.</span></div>
+      <div class="row"><b>Free shipping strip</b><span>It said "$96 from free shipping. Free over $195." twice over. Now it says it once.</span></div>
+    </div>
+  </div>
+
+  <h2>Still not right, and why</h2>
+  <div class="box">
+    <div class="rows">
+      <div class="row"><b>Black Carver is really $119 today</b><span>The preview shows it as $99 and free. The wedge page finish button still says "+$20". Both come right the moment the price is changed in Shopify. Your yes.</span></div>
+      <div class="row"><b>Checkout</b><span>Shows $100 off split across 3 clubs, not a $0 wedge. Same total.</span></div>
+      <div class="row"><b>Ready-made sets on the Black Friday page</b><span>Still list black at $119.</span></div>
+      <div class="row"><b>Computer view</b><span>Not re-shot this round. The site's bot check blocks my wide screenshots. Phone is checked.</span></div>
+    </div>
+  </div>
+</div>
+<div class="wide"><div class="shots"><figure class="ph"><a href="img/audit-1-wedge.webp"><img src="img/audit-1-wedge.webp" alt="Bag · 1 wedge" loading="lazy"></a><figcaption>Bag · 1 wedge</figcaption></figure><figure class="ph"><a href="img/audit-1-putter.webp"><img src="img/audit-1-putter.webp" alt="Bag · 1 putter" loading="lazy"></a><figcaption>Bag · 1 putter</figcaption></figure><figure class="ph"><a href="img/audit-2-wedges.webp"><img src="img/audit-2-wedges.webp" alt="Bag · 2 wedges" loading="lazy"></a><figcaption>Bag · 2 wedges</figcaption></figure><figure class="ph"><a href="img/audit-wedge-and-putter.webp"><img src="img/audit-wedge-and-putter.webp" alt="Bag · wedge + putter" loading="lazy"></a><figcaption>Bag · wedge + putter</figcaption></figure><figure class="ph"><a href="img/audit-3-wedges.webp"><img src="img/audit-3-wedges.webp" alt="Bag · 3 wedges" loading="lazy"></a><figcaption>Bag · 3 wedges</figcaption></figure><figure class="ph"><a href="img/audit-2-putters-and-Stryker.webp"><img src="img/audit-2-putters-and-Stryker.webp" alt="Bag · 2 putters + Stryker" loading="lazy"></a><figcaption>Bag · 2 putters + Stryker</figcaption></figure></div></div>
+<div class="w">
+  <h2>Where free shipping is</h2>
+  <div class="box">
+    <p>It was only two small words. Now it is in three places: on step 2 of the bar ("+ free shipping"), on the free wedge line in Pick one, and in the strip under the bar, which counts down: "$47 from free shipping. Your free wedge gets you there."</p>
+  </div>
+
+  <h2>The bag, on a phone</h2>
+  <p>Relit photos, free shipping on the bar and in the strip under it. At 2 clubs, Pick one shows their own totals.</p>
+</div>
+<div class="wide"><div class="shots"><figure class="ph"><a href="img/audit-1-wedge.webp"><img src="img/audit-1-wedge.webp" alt="1 club" loading="lazy"></a><figcaption>1 club</figcaption></figure><figure class="ph"><a href="img/audit-2-wedges.webp"><img src="img/audit-2-wedges.webp" alt="2 clubs: gold or black, free" loading="lazy"></a><figcaption>2 clubs: gold or black, free</figcaption></figure><figure class="ph"><a href="img/v7-375-sheet-black.webp"><img src="img/v7-375-sheet-black.webp" alt="Black picked: Free" loading="lazy"></a><figcaption>Black picked: Free</figcaption></figure><figure class="ph"><a href="img/audit-3-wedges.webp"><img src="img/audit-3-wedges.webp" alt="Wedge in. Gear and apparel below" loading="lazy"></a><figcaption>Wedge in. Gear and apparel below</figcaption></figure></div></div>
+<div class="w">
+  <h2>Club page, Learn more, and Takomo</h2>
+  <p>Learn more is now two boxes, 2 clubs and 3 clubs, not a 1-2-3-4 list. You were right that Takomo's is cleaner: one line and Learn more in the box under the price, and no extra line in the top band. Ours now does the same.</p>
+</div>
+<div class="wide"><div class="shots"><figure class="ph"><a href="img/v7-375-club-page-1clubs.webp"><img src="img/v7-375-club-page-1clubs.webp" alt="Lucky · club page" loading="lazy"></a><figcaption>Lucky · club page</figcaption></figure><figure class="ph"><a href="img/takomo-375-pdp-1under.webp"><img src="img/takomo-375-pdp-1under.webp" alt="Takomo · club page" loading="lazy"></a><figcaption>Takomo · club page</figcaption></figure><figure class="ph"><a href="img/v7-375-how.webp"><img src="img/v7-375-how.webp" alt="Learn more" loading="lazy"></a><figcaption>Learn more</figcaption></figure><figure class="ph"><a href="img/v7-375-club-price-0clubs.webp"><img src="img/v7-375-club-price-0clubs.webp" alt="Lucky · under the price" loading="lazy"></a><figcaption>Lucky · under the price</figcaption></figure><figure class="ph"><a href="img/takomo-375-pdp-1under-scrolled.webp"><img src="img/takomo-375-pdp-1under-scrolled.webp" alt="Takomo · under the price" loading="lazy"></a><figcaption>Takomo · under the price</figcaption></figure><figure class="ph"><a href="img/v6-375-bag-2clubs-putter.webp"><img src="img/v6-375-bag-2clubs-putter.webp" alt="Wedge + putter (before the black change)" loading="lazy"></a><figcaption>Wedge + putter (before the black change)</figcaption></figure><figure class="ph"><a href="img/v6-375-bf-unlock.webp"><img src="img/v6-375-bf-unlock.webp" alt="Black Friday page" loading="lazy"></a><figcaption>Black Friday page</figcaption></figure></div></div>
+<div class="w">
+  <h2>How Takomo opens the bag</h2>
+  <p>On a computer it slides in from the right side and the page stays behind it. On a phone it fills the whole screen. Ours already does the same, so I would not change it. A bottom sheet is for small choices, and we use one for the loft picker.</p>
+</div>
+<div class="wide"><div class="shots"><figure class="ph"><a href="img/takomo-375-cart-2wedge.webp"><img src="img/takomo-375-cart-2wedge.webp" alt="Takomo · phone, full screen" loading="lazy"></a><figcaption>Takomo · phone, full screen</figcaption></figure><figure class="ph"><a href="img/audit-2-wedges.webp"><img src="img/audit-2-wedges.webp" alt="Lucky · phone, full screen" loading="lazy"></a><figcaption>Lucky · phone, full screen</figcaption></figure><figure class="dk"><a href="img/takomo-1280-cart-2wedge.webp"><img src="img/takomo-1280-cart-2wedge.webp" alt="Takomo · computer, from the right" loading="lazy"></a><figcaption>Takomo · computer, from the right</figcaption></figure><figure class="dk"><a href="img/v6-1280-bag-2clubs.webp"><img src="img/v6-1280-bag-2clubs.webp" alt="Lucky · computer, from the right" loading="lazy"></a><figcaption>Lucky · computer, from the right</figcaption></figure></div></div>
+<div class="w">
+  <h2>Every club photo is the relit one</h2>
+  <div class="box">
+    <p>The first relit set had an orange fog, so all five were redone to match the driver and the irons: pure black, crisp gold, marks checked against the real club. Those are what is on the preview now, in the bag, the loft picker, the shop cards and the combo rows.</p>
+    <p>The last two old photos were the wedges on the Black Friday deal cards. Those are relit now too. The grass and course photos stay as they are; they are real photos, not studio shots.</p>
+  </div>
+</div>
+<div class="wide"><div class="shots"><figure class="ph"><a href="img/v8-bf-tiers.webp"><img src="img/v8-bf-tiers.webp" alt="Black Friday page · deal cards and tiles" loading="lazy"></a><figcaption>Black Friday page · deal cards and tiles</figcaption></figure><figure class="ph"><a href="img/audit-2-wedges.webp"><img src="img/audit-2-wedges.webp" alt="Bag" loading="lazy"></a><figcaption>Bag</figcaption></figure><figure class="ph"><a href="img/v7-375-sheet-black.webp"><img src="img/v7-375-sheet-black.webp" alt="Loft picker" loading="lazy"></a><figcaption>Loft picker</figcaption></figure></div></div>
+<div class="w">
+  <h2>Shipping by weight</h2>
+  <div class="box">
+    <p>You were right, 1 club and 2 clubs was a count, not weight. Here it is by real weight, read off the store today. Two shipping profiles, each with weight bands. A mixed cart pays both, like Takomo.</p>
+    <p><b>What each thing weighs in Shopify now</b></p>
+    <div class="rows pay">
+      <div class="row"><b>Carver 02 wedge</b><span>1.2 lb</span></div>
+      <div class="row"><b>Stryker</b><span>1.0 lb</span></div>
+      <div class="row"><b>Putters</b><span>2.0 lb. The gold mallet says 1.0 lb. That one is wrong.</span></div>
+      <div class="row"><b>Polos</b><span>0 lb. No weight typed in. They need 0.5 lb.</span></div>
+      <div class="row"><b>Hats, towels, covers, gloves</b><span>0.1 to 0.5 lb each.</span></div>
+    </div>
+    <p><b>Profile 1: Clubs</b></p>
+    <div class="rows pay">
+      <div class="row"><b>Up to 2.5 lb</b><span>$12. One wedge, one Stryker, one putter, or 2 wedges.</span></div>
+      <div class="row"><b>2.5 to 6 lb</b><span>$16. Wedge + putter, 2 putters, 3 or 4 wedges.</span></div>
+      <div class="row"><b>Over 6 lb</b><span>$22. Five clubs or more.</span></div>
+    </div>
+    <p><b>Profile 2: Apparel and gear</b></p>
+    <div class="rows pay">
+      <div class="row"><b>Up to 1 lb</b><span>$6. A polo, a hat or two, a towel, a cover.</span></div>
+      <div class="row"><b>Over 1 lb</b><span>$9. Any bigger apparel order.</span></div>
+    </div>
+    <p><b>On top:</b> any order $195 or more ships free. So in practice most 2 club carts and every 3 club cart pay nothing. One wedge is $12. Two wedges are $12 ($160 shipped). A wedge and a polo are $18. A hat alone is $6. Today it is $8 flat on everything under $145.</p>
+    <p><b>Takomo for comparison:</b> apparel $10, 1 or 2 wedges $19, putter or 3 to 6 wedges $25, iron set $29, all stacking, nothing free.</p>
+    <p class="mut">To build it: fix the two weights, make the two profiles, add the bands, add the free shipping rule at $195, then run a test checkout to see the $195 counts after the deal comes off. All of that is in the live Shopify admin, so it waits for your yes. The Shopify connection in this chat is also signed out and needs a reconnect first.</p>
+  </div>
+
+  <details><summary>Still open, and what needs your yes</summary><div>
+    <ul>
+      <li><b>Black Carver at $99:</b> the preview shows it free. The real price change in Shopify ($119 to $99) happens at go-live, on your yes. The ready-made set cards on the Black Friday page still say $119.</li>
+      <li><b>Shipping:</b> the two weight profiles above, free at $195. Or your numbers.</li>
+      <li><b>Publish v7.5</b> and take the free-gift tag off 7 towel and divot products. Still waiting on your typed yes.</li>
+      <li><b>"Usually $18" shipping</b> shown struck through on the Black Friday page is not the real rate. It should be the new rate once you pick one.</li>
+      <li><b>Checkout</b> still shows the $100 split across the 3 clubs, not a $0 wedge. Same total.</li>
+      <li><b>Early Bird view</b> of the Black Friday page is untouched. It ends tonight.</li>
+    </ul>
+  </div></details>
+</div>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky Gifts, shop by golfer</title>
+<meta name="claude:search" content="A mockup of the Lucky Golf Christmas gift page, organized by the kind of golfer you are buying for: the bold one who plays gold, the quiet one who plays black, the one who fears long irons, and the one who has everything. White page, real club photos, one dark green band. Also called a gift guide or holiday landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a golfer who knows clubs, helping a friend pick a gift. Calm, sure, one dry line per section.
+   IDEA: the gift page asks one question, "who are you buying for?", and the finish brothers answer it.
+   PICTURE: real Lucky photos, a big scene per golfer, 4K studio clubs on warm grey tiles.
+   COLOUR and TYPE: white, ink, warm grey tiles, deep green for the one quiet band, gold only on buttons. Archivo.
+   LAYOUT: photo hero with four golfer tiles, then one section per golfer, order-by strip, sign-off. */
+:root{--ink:#14140f;--mut:#5d5b55;--tile:#f4f2ee;--line:#e6e2da;--green:#0b2e1f;--gold:#8a6a1c;--foil:linear-gradient(135deg,#f6e3a1,#d4a83c 45%,#b88a24 70%,#f1d78a);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.mock{background:#fffbe8;border-bottom:1px solid #eadfb0;font-size:13px;color:#6b5a1a;text-align:center;padding:8px 16px}
+.bar{background:var(--green);color:#f3efe6;text-align:center;font-size:14px;font-weight:600;padding:10px 16px}
+.bar b{color:#fff}
+.disp{font-family:Archivo;font-stretch:72%;font-weight:850;text-transform:uppercase;line-height:.95;letter-spacing:-.005em;margin:0;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:700;font-size:15px;text-decoration:none;border:0;background:var(--ink);color:#fff;white-space:nowrap}
+.btn.foil{background:var(--foil);color:var(--ink)}
+.btn.line{background:transparent;border:1px solid currentColor;color:inherit}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:0;min-height:560px}
+.hero-ph{position:relative;overflow:hidden}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:40% 40%}
+.hero-tx{padding:clamp(28px,4vw,64px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hero-tx h1{font-size:clamp(48px,6.4vw,92px)}
+.hero-tx p{margin:0;font-size:18px;color:var(--mut);max-width:34ch}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.pick a{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:#fff;transition:border-color .15s}
+.pick a:hover{border-color:var(--ink)}
+.pick img{width:64px;height:64px;object-fit:cover;border-radius:6px;background:var(--tile)}
+.pick b{display:block;font-size:15px;line-height:1.2}
+.pick span{font-size:13px;color:var(--mut)}
+/* golfer sections */
+.sec{padding:clamp(48px,7vw,96px) 0}
+.who{font-size:15px;font-weight:700;color:var(--gold);margin:0 0 10px}
+.sec-hd{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;align-items:end;margin-bottom:28px}
+.sec-hd h2{font-size:clamp(40px,5.4vw,76px)}
+.sec-hd p{margin:0;font-size:18px;color:var(--mut);max-width:40ch}
+.scene{border-radius:8px;overflow:hidden;aspect-ratio:21/8;margin-bottom:16px;background:var(--tile)}
+.scene img{width:100%;height:100%;object-fit:cover}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:var(--tile);text-decoration:none}
+.card .ph{aspect-ratio:1/1;position:relative;background:var(--tile)}
+.card .ph img{width:100%;height:100%;object-fit:contain}
+.tag{position:absolute;top:12px;left:12px;background:#fff;font-size:12px;font-weight:700;padding:6px 9px;border-radius:6px}
+.tag.deal{background:var(--green);color:#fff}
+.card .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px}
+.card h3{font-size:24px;margin:0;font-stretch:80%;font-weight:800;text-transform:uppercase;line-height:1}
+.card .pr{font-size:20px;font-weight:800}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card .go{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+/* quiet band */
+.quiet{background:var(--green);color:#f3efe6}
+.quiet .who{color:#e9dcb4}
+.quiet .sec-hd p{color:rgba(243,239,230,.75)}
+.quiet .split{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+.quiet .split>.big{border-radius:8px;overflow:hidden;background:#000}
+.quiet .split>.big img{width:100%;height:100%;object-fit:cover}
+.quiet .cards{grid-template-columns:minmax(0,1fr)}
+.quiet .card{flex-direction:row;background:#fff;color:var(--ink)}
+.quiet .card .ph{width:42%;flex:none;aspect-ratio:auto;min-height:180px;background:var(--tile)}
+.quiet .card .tx{border:0;border-radius:0;justify-content:center}
+/* stryker feature */
+.feat{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:stretch}
+.feat .scene{aspect-ratio:auto;margin:0;min-height:420px}
+.feat .card .ph{aspect-ratio:4/3}
+/* small stuff */
+.small{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.small .card .ph{background:#fff}
+.small .card .ph img{object-fit:contain;padding:10%}
+.small .card .tx{padding:12px 14px 14px;gap:2px}
+.small .card h3{font-size:18px}
+.small .card .pr{font-size:17px}
+/* strip + sign off */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap}
+.strip h2{font-size:clamp(28px,3.4vw,44px)}
+.strip p{margin:4px 0 0;color:var(--mut)}
+.strip .gc{font-size:15px;color:var(--mut)}
+.strip .gc a{font-weight:700;color:var(--ink)}
+.sign{text-align:center;padding:64px 16px 80px}
+.sign .disp{font-size:clamp(36px,5vw,64px)}
+.sign p{color:var(--mut);margin:10px 0 0}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.hero-ph{aspect-ratio:3/2}.sec-hd{grid-template-columns:1fr}.small{grid-template-columns:repeat(3,minmax(0,1fr))}.quiet .split,.feat{grid-template-columns:1fr}.quiet .split>.big{aspect-ratio:1/1}}
+@media (max-width:640px){.pick{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards .card:first-child{grid-column:1/-1}.card h3{font-size:19px}.card .tx{padding:12px}.small{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{aspect-ratio:3/2}.quiet .card .ph{width:38%;min-height:150px}.feat .scene{min-height:260px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mock">Mockup of the new Gifts page. Real photos and live prices from Dec 9. Nothing here is on the site yet.</div>
+<div class="bar"><b>Order by Dec 17</b> for Christmas. Wedges: 2 for $179. 3 for $249.</div>
+
+<header class="hero">
+  <div class="hero-ph"><img src="img/hero.webp" alt="A golfer in a white Lucky hat at sunset"></div>
+  <div class="hero-tx">
+    <h1 class="disp">Who are you buying for?</h1>
+    <p>The bold one plays gold. The quiet one plays black. Everybody needs a towel.</p>
+    <nav class="pick" aria-label="Pick a golfer">
+      <a href="#bold"><img src="img/carver-gold.webp" alt=""><span><b>The bold one</b><span>Gold, from $99</span></span></a>
+      <a href="#quiet"><img src="img/carver-black.webp" alt=""><span><b>The quiet one</b><span>Black, from $99</span></span></a>
+      <a href="#long-irons"><img src="img/stryker.webp" alt=""><span><b>The one who fears their 4-iron</b><span>Stryker, $219</span></span></a>
+      <a href="#everything"><img src="img/towel.webp" alt=""><span><b>The one who has everything</b><span>From $12</span></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="bold"><div class="in">
+  <div class="sec-hd">
+    <div><p class="who">The bold one</p><h2 class="disp">Did we mention it's gold?</h2></div>
+    <p>Forged, and finished in gold. Make their buddies jealous.</p>
+  </div>
+  <div class="scene"><img src="img/gold-scene.webp" alt="Two gold Carver 02 wedges on the green"></div>
+  <div class="cards">
+    <a class="card" href="#"><div class="ph"><img src="img/carver-gold.webp" alt="Carver 02 Gold wedge"><span class="tag deal">2 for $179. 3 for $249.</span></div>
+      <div class="tx"><span class="pr">$99</span><h3>Carver 02 Gold</h3><p>Soft off the face, nasty on the spin. Any loft from 50 to 60.</p><span class="go">Build a wedge set</span></div></a>
+    <a class="card" href="#"><div class="ph"><img src="img/blade-gold.webp" alt="Eclipse Blade putter in gold"></div>
+      <div class="tx"><span class="pr">$209</span><h3>Eclipse Blade</h3><p>Clean face, classic look. It's hard to feel unlucky standing over this.</p><span class="go">Shop the blade</span></div></a>
+    <a class="card" href="#"><div class="ph"><img src="img/mallet-gold.webp" alt="Eclipse Mallet putter in gold"></div>
+      <div class="tx"><span class="pr">$209</span><h3>Eclipse Mallet</h3><p>Forgiving on the miss and easy to keep square.</p><span class="go">Shop the mallet</span></div></a>
+  </div>
+</div></section>
+
+<section class="sec quiet" id="quiet"><div class="in">
+  <div class="sec-hd">
+    <div><p class="who">The quiet one</p><h2 class="disp">They know who they are.</h2></div>
+    <p>Forged for golfers who know good gear when they see it. Same quality as the gold, in black.</p>
+  </div>
+  <div class="split">
+    <div class="big"><img src="img/black-scene.webp" alt="Carver 02 Black wedge"></div>
+    <div class="cards">
+      <a class="card" href="#"><div class="ph"><img src="img/carver-black.webp" alt="Carver 02 Black wedge"></div>
+        <div class="tx"><span class="pr">$99</span><h3>Carver 02 Black</h3><p>Not made for everyone. And that's exactly the point.</p><span class="go">Shop black wedges</span></div></a>
+      <a class="card" href="#"><div class="ph"><img src="img/blade-black.webp" alt="Eclipse Blade Black putter"></div>
+        <div class="tx"><span class="pr">$199</span><h3>Eclipse Blade Black</h3><p>You don't need your putter to be loud. You need it to roll true.</p><span class="go">Shop the blade</span></div></a>
+      <a class="card" href="#"><div class="ph"><img src="img/mallet-black.webp" alt="Eclipse Mallet Black putter"></div>
+        <div class="tx"><span class="pr">$199</span><h3>Eclipse Mallet Black</h3><p>The forgiving shape, in black.</p><span class="go">Shop the mallet</span></div></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="long-irons"><div class="in">
+  <div class="sec-hd">
+    <div><p class="who">The one who fears their 4-iron</p><h2 class="disp">Long irons are the hardest clubs in the bag.</h2></div>
+    <p>The Stryker is designed to make that shot easier to trust. Easy launch and more forgiveness, in right or left hand.</p>
+  </div>
+  <div class="feat">
+    <div class="scene"><img src="img/stryker-scene.webp" alt="A golfer holding the gold Stryker hybrid"></div>
+    <div class="cards" style="grid-template-columns:1fr">
+      <a class="card" href="#"><div class="ph"><img src="img/stryker.webp" alt="Stryker hybrid"></div>
+        <div class="tx"><span class="pr">$219</span><h3>Stryker hybrid</h3><p>Replaces the long iron they've been avoiding.</p><span class="go">Shop Stryker</span></div></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="everything" style="padding-top:0"><div class="in">
+  <div class="sec-hd">
+    <div><p class="who">The one who has everything</p><h2 class="disp">Not in gold, they don't.</h2></div>
+    <p>The small stuff that gets used every round. All under $50.</p>
+  </div>
+  <div class="small">
+    <a class="card" href="#"><div class="ph"><img src="img/towel.webp" alt="Gold golf towel"></div><div class="tx"><span class="pr">$25</span><h3>Gold towel</h3></div></a>
+    <a class="card" href="#"><div class="ph"><img src="img/divot.webp" alt="Gold divot tool"></div><div class="tx"><span class="pr">$12</span><h3>Divot tool</h3></div></a>
+    <a class="card" href="#"><div class="ph"><img src="img/hat.webp" alt="White and gold hat"></div><div class="tx"><span class="pr">$29</span><h3>White hat</h3></div></a>
+    <a class="card" href="#"><div class="ph"><img src="img/mcover.webp" alt="Black and gold mallet cover"></div><div class="tx"><span class="pr">$30</span><h3>Mallet cover</h3></div></a>
+    <a class="card" href="#"><div class="ph"><img src="img/dcover.webp" alt="Gold and white driver cover"></div><div class="tx"><span class="pr">$40</span><h3>Driver cover</h3></div></a>
+  </div>
+</div></section>
+</main>
+
+<section class="strip"><div class="in">
+  <div><h2 class="disp">Order by Thursday, Dec 17.</h2><p>It's there for Christmas. Free shipping on $145 or more.</p></div>
+  <div class="gc">Still stuck? <a href="#">A gift card</a> lands in their inbox.</div>
+</div></section>
+
+<footer class="sign">
+  <p class="disp">It's better to be lucky.</p>
+</footer>
+</body>
+</html>

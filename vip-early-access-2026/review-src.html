@@ -1,0 +1,433 @@
+<title>Lucky VIP Early Access</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one dark "eclipse" world. Centered hero under a gold corona, then a left-aligned deal sheet, the covered Black Eclipse, three steps, a closing form. Gate view = full-screen lock over the BF page. */
+:root{
+  --ink:#07090a; --ink2:#0e1312; --line:rgba(232,214,160,.16); --fg:#f3efe4; --mute:#a8a492;
+  --gold:#d9b25c; --gold2:#f4dc95; --green:#3fbf5a;
+  --foil:linear-gradient(100deg,#b8862e 0%,#f6e3a1 28%,#c9973c 52%,#fff1c2 70%,#b07f2a 100%);
+  --disp:"Archivo Narrow","Archivo",system-ui,sans-serif; --body:"Archivo",system-ui,-apple-system,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--ink);color:var(--fg)}
+body{font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* review switch (not part of the real page) */
+.rv{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:4px;background:rgba(20,22,22,.92);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(8px);max-width:calc(100% - 24px)}
+.rv button{border:0;background:transparent;color:var(--mute);padding:9px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.rv button[aria-pressed=true]{background:var(--fg);color:var(--ink)}
+.rv small{display:block;font-weight:400;font-size:10px;opacity:.75}
+
+/* top bar */
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:14px;gap:12px}
+.logo{font-family:var(--disp);font-weight:700;letter-spacing:.24em;font-size:15px}
+.live{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(63,191,90,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(63,191,90,.55)}70%{box-shadow:0 0 0 9px rgba(63,191,90,0)}100%{box-shadow:0 0 0 0 rgba(63,191,90,0)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding-block:72px 150px}
+.corona{position:absolute;left:50%;bottom:-62vw;width:150vw;max-width:1900px;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#030404;
+  box-shadow:0 -2px 0 rgba(255,236,180,.9),0 -10px 40px rgba(244,220,149,.55),0 -40px 140px rgba(217,178,92,.35),0 -120px 260px rgba(217,178,92,.18);pointer-events:none}
+@media (min-width:1270px){.corona{bottom:-1500px}}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 78% 14%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 64% 38%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 30% 52%,rgba(255,255,255,.25),transparent),radial-gradient(1px 1px at 88% 58%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 6% 70%,rgba(255,255,255,.25),transparent);pointer-events:none}
+.hero .wrap{position:relative}
+.stamp{display:inline-flex;gap:10px;align-items:center;border:1px solid rgba(244,220,149,.35);border-radius:999px;padding:7px 14px;color:var(--gold2)}
+h1{font-family:var(--body);font-weight:800;font-size:clamp(46px,8.4vw,96px);line-height:.95;letter-spacing:-.035em;margin:22px auto 0;max-width:12ch;text-wrap:balance}
+.h1-3{display:block}
+.h1-3 span{display:block}
+.h1-3 .l3{font-size:.52em;letter-spacing:-.01em;margin-top:.28em;font-weight:700}
+/* password teaser in the form */
+.pass{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px dashed rgba(244,220,149,.35);border-radius:4px;padding:12px 14px;background:rgba(217,178,92,.05)}
+.pass .dots{font-family:var(--mono);letter-spacing:.4em;font-size:18px;color:var(--gold2)}
+.pass .when{color:var(--mute);text-align:right}
+.pass.on .dots{animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+/* sticky phone CTA */
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(7,9,10,0),rgba(7,9,10,.96) 35%);transform:translateY(110%);transition:transform .25s}
+.stick.show{transform:none}
+.stick .btn{box-shadow:0 8px 30px rgba(217,178,92,.25)}
+@media (min-width:821px){.stick{display:none}}
+.lede{max-width:52ch;margin:22px auto 0;color:#d6d1c2;font-size:18px;text-wrap:pretty}
+.lede b{color:var(--fg)}
+
+/* form */
+.form{max-width:520px;margin:32px auto 0;display:grid;gap:10px;text-align:left}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.in{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:var(--fg);padding:15px 16px;border-radius:4px;font-size:16px}
+.in::placeholder{color:#8d8a7d}
+.in:focus{border-color:var(--gold);outline:none;background:rgba(255,255,255,.08)}
+.btn{border:0;cursor:pointer;background:var(--foil);color:#1b1408;font-weight:800;font-size:16px;letter-spacing:.04em;text-transform:uppercase;padding:17px 20px;border-radius:4px;width:100%;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.99)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,.22)}
+.fine{font-size:11px;color:#7f7c70;line-height:1.45}
+.err{color:#ff9b8a;font-size:13px;min-height:1em}
+.clock{display:flex;justify-content:center;gap:18px;margin-top:34px}
+.clock div{min-width:62px}
+.clock b{display:block;font-family:var(--disp);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.clock span{color:var(--mute)}
+.clock-l{color:var(--mute);margin-top:30px}
+.done{max-width:520px;margin:32px auto 0;border:1px solid rgba(244,220,149,.35);background:rgba(217,178,92,.07);border-radius:6px;padding:24px;text-align:left}
+.done h3{font-family:var(--body);font-weight:800;letter-spacing:-.02em;font-size:30px;margin:0 0 6px;line-height:1}
+.done p{margin:0 0 16px;color:#d6d1c2}
+.cal{display:flex;gap:10px;flex-wrap:wrap}
+.cal-btn{display:inline-block;text-decoration:none;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--fg);padding:11px 14px;border-radius:4px;font-size:14px;font-weight:600;cursor:pointer}
+.cal-btn.main{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.share{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.share p{margin:0 0 10px}
+/* first 100 bonus */
+.bonus{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:28px;border:1px solid rgba(244,220,149,.4);border-radius:6px;padding:22px 24px;background:linear-gradient(110deg,rgba(217,178,92,.12),rgba(217,178,92,.02) 60%)}
+.bonus .big{font-family:var(--body);font-weight:900;font-size:clamp(54px,9vw,88px);line-height:.85;letter-spacing:-.04em}
+.bonus h3{margin:0 0 6px;font-size:22px;letter-spacing:-.01em}
+.bonus p{margin:0;color:#d6d1c2}
+@media (max-width:560px){.bonus{grid-template-columns:1fr;gap:10px}}
+
+/* sections */
+.sec{padding-block:84px;border-top:1px solid var(--line)}
+.eyebrow{color:var(--gold)}
+h2{font-family:var(--body);font-weight:800;letter-spacing:-.03em;font-size:clamp(32px,5vw,56px);line-height:1;margin:12px 0 0;text-wrap:balance;max-width:16ch}
+.sub{color:var(--mute);max-width:56ch;margin-top:14px}
+
+.deal{display:grid;grid-template-columns:1.25fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+@media (max-width:820px){.deal{grid-template-columns:1fr}}
+.deal>div{background:var(--ink);padding:28px;min-width:0}
+.ladder{display:grid;gap:0}
+.step{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:baseline;padding-block:18px;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:0}
+.step .n{font-family:var(--mono);color:var(--mute);font-size:13px}
+.step .m{font-family:var(--disp);font-weight:700;font-size:clamp(38px,6vw,64px);line-height:.9;text-transform:uppercase}
+.step .x{color:#d6d1c2;margin-top:6px;font-size:15px}
+.extras{display:grid;gap:18px;align-content:start}
+.ex{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px}
+.ex:last-child{border-bottom:0}
+.ex b{font-weight:700}
+.ex span{font-family:var(--mono);font-size:13px;color:var(--gold2);white-space:nowrap}
+.ex s{color:#7f7c70;margin-right:6px}
+
+/* black eclipse */
+.be{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media (max-width:820px){.be{grid-template-columns:1fr}}
+/* the eclipse: gold mallet, a black disc slides across and it turns black. Shaft runs off the top edge on purpose. */
+.be-art{position:relative;aspect-ratio:4/5;max-width:500px;width:100%;margin:0 auto;overflow:hidden;border-radius:6px;background:radial-gradient(120% 80% at 50% 78%,#151816 0%,#07090a 62%);border:1px solid var(--line)}
+.be-ring{position:absolute;left:50%;top:70%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#020303;box-shadow:0 0 0 1.5px rgba(255,238,190,.85),0 0 34px 6px rgba(244,220,149,.5),0 0 120px 34px rgba(217,178,92,.2)}
+.be-club{position:absolute;left:50%;top:-14%;width:118%;transform:translateX(-46%)}
+.be-club img{display:block;width:100%}
+.be-club .blk{position:absolute;inset:0;width:100%;filter:brightness(.06) saturate(0) drop-shadow(1px -1px 0 rgba(244,220,149,.75)) drop-shadow(0 0 16px rgba(217,178,92,.35));clip-path:circle(150% at 0% 50%)}
+.be-art.go .blk{animation:eclipse 2.4s cubic-bezier(.6,0,.3,1) .3s both}
+@keyframes eclipse{from{clip-path:circle(0% at -10% 60%)}to{clip-path:circle(150% at -10% 60%)}}
+.be-tag{position:absolute;left:14px;bottom:14px;border:1px solid rgba(244,220,149,.4);background:rgba(7,9,10,.8);color:var(--gold2);padding:6px 10px;border-radius:3px}
+.be-replay{position:absolute;right:12px;bottom:12px;background:rgba(7,9,10,.8);border:1px solid var(--line);color:var(--mute);border-radius:3px;padding:6px 10px;cursor:pointer}
+.count{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.count b{font-family:var(--disp);font-size:56px;line-height:1;display:block}
+.count span{color:var(--mute)}
+
+/* steps */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+@media (max-width:820px){.how{grid-template-columns:1fr}}
+.how>div{background:var(--ink);padding:26px}
+.how .k{color:var(--gold)}
+.how h4{font-family:var(--body);font-weight:800;letter-spacing:-.02em;font-size:24px;margin:10px 0 6px;line-height:1}
+.how p{margin:0;color:var(--mute)}
+
+.close{text-align:center}
+.close h2{margin-inline:auto}
+.faq{max-width:720px;margin:48px auto 0;text-align:left}
+.faq details{border-bottom:1px solid var(--line);padding-block:16px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--gold)}
+.faq details[open] summary::after{content:"-"}
+.faq p{color:var(--mute);margin:10px 0 0}
+.foot{border-top:1px solid var(--line);padding-block:30px 110px;color:#7f7c70;font-size:13px}
+
+/* ===== gate view ===== */
+.gate{position:relative;min-height:100vh;overflow:hidden;display:grid;place-items:center;text-align:center;padding-block:60px 140px}
+.gate-box{position:relative;max-width:460px;width:100%;margin:0 auto}
+.lock{width:54px;height:54px;margin:0 auto 18px;border-radius:50%;border:1px solid rgba(244,220,149,.45);display:grid;place-items:center;color:var(--gold2)}
+.gate h1{font-size:clamp(40px,8vw,76px);max-width:11ch}
+.gate .lede{font-size:16px}
+.pw{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:26px}
+.pw .in{text-transform:uppercase;letter-spacing:.3em;font-family:var(--mono);text-align:center;font-size:18px}
+.pw .in::placeholder{letter-spacing:.14em}
+.pw .btn{width:auto;padding-inline:22px}
+@media (max-width:420px){.pw{grid-template-columns:1fr}.pw .btn{width:100%}}
+.shake{animation:shake .38s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.q{margin-top:22px;color:var(--mute);font-size:15px}
+.link{background:none;border:0;color:var(--gold2);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0;font-weight:600}
+.panel{margin-top:26px;text-align:left;border-top:1px solid var(--line);padding-top:24px;display:grid;gap:10px}
+.check{margin-top:26px;display:grid;gap:14px;justify-items:center}
+.meter{width:100%;height:3px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--foil);transition:width 1.6s cubic-bezier(.3,.7,.3,1)}
+.reveal{display:flex;justify-content:center;gap:6px;margin:6px 0 4px}
+.reveal span{width:44px;height:58px;border:1px solid rgba(244,220,149,.45);border-radius:4px;display:grid;place-items:center;font-family:var(--disp);font-size:34px;font-weight:700;background:rgba(217,178,92,.06);font-variant-numeric:tabular-nums}
+@media (max-width:420px){.reveal span{width:38px;height:52px;font-size:28px}}
+.copy{font-size:13px}
+
+/* unlocked BF mock */
+.vipbar{background:var(--foil);color:#1b1408;text-align:center;font-weight:700;font-size:13px;padding:9px 16px;letter-spacing:.04em}
+.bf-hero{position:relative;min-height:520px;display:grid;align-items:end;background:#111 center/cover no-repeat}
+.bf-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,10,.1) 30%,rgba(7,9,10,.92))}
+.bf-hero .wrap{position:relative;z-index:1;padding-block:40px;width:100%}
+.bf-hero h1{text-align:left;margin:12px 0 0;max-width:13ch;font-size:clamp(40px,7vw,80px)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;max-width:760px}
+@media (max-width:620px){.tiles{grid-template-columns:1fr}}
+.tiles div{border:1px solid rgba(255,255,255,.2);background:rgba(7,9,10,.55);backdrop-filter:blur(6px);padding:14px 16px;border-radius:4px}
+.tiles b{font-family:var(--disp);font-size:30px;display:block;line-height:1}
+.tiles span{color:#d6d1c2;font-size:14px}
+.note{border:1px dashed rgba(244,220,149,.35);border-radius:6px;padding:18px 20px;color:var(--mute);margin-block:40px 120px;font-size:14px}
+.note b{color:var(--fg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="v-sign">
+  <header class="bar"><div class="wrap"><span class="logo">LUCKY GOLF</span><span class="live mono"><i class="dot"></i>List open · closes Mon Nov 23</span></div></header>
+
+  <section class="hero">
+    <div class="stars"></div><div class="corona"></div>
+    <div class="wrap">
+      <span class="stamp mono">VIP early access · Nov 24 + 25</span>
+      <h1 class="h1-3"><span>Black Friday,</span><span class="foil">two days early.</span><span class="l3">For the list only.</span></h1>
+      <p class="lede">Join by <b>Monday, Nov 23</b>. We text you a password <b>Tuesday at 8am CT</b>. You shop the whole sale <b>48 hours before everyone else</b>, and the first 100 orders get a free polo.</p>
+
+      <form class="form" data-form novalidate>
+        <div class="pass on"><span class="dots" aria-label="Password hidden">•••••••</span><span class="when mono">Your password<br>Tue Nov 24 · 8am CT</span></div>
+        <div class="row">
+          <input class="in" id="em1" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+          <input class="in" id="ph1" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone (for the password text)" aria-label="Phone">
+        </div>
+        <button class="btn" type="submit">Get on the list</button>
+        <p class="err" data-err></p>
+        <p class="fine">Free to join. The password goes out by text and email. By entering your phone you agree to get marketing texts from Lucky Golf. Msg and data rates may apply. Reply STOP to stop.</p>
+      </form>
+      <div class="done" data-done hidden>
+        <span class="mono eyebrow">VIP pass · Lucky Golf</span>
+        <h3>You're in.</h3>
+        <div class="pass" style="margin:14px 0"><span class="dots">L••••••</span><span class="when mono">Here's the first letter.<br>The rest lands Tue 8am CT</span></div>
+        <p>The password comes by text and email on <b>Tuesday, Nov 24 at 8am CT</b>. Put it on your calendar so you're shopping in the first hour, when the first 100 orders get a free polo.</p>
+        <div class="cal" data-cal>
+          <a class="cal-btn" data-cal-apple href="/assets/lucky-vip-early-access.ics">Add to Apple Calendar</a>
+          <a class="cal-btn" data-cal-google target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Lucky%20Golf%20VIP%20early%20access%20opens&dates=20261124T140000Z/20261124T143000Z&details=Your%20password%20lands%20at%208am%20CT%20by%20text%20and%20email.%20First%20100%20orders%20with%202%2B%20clubs%20get%20a%20free%20polo.%20Shop%3A%20luckygolf.com/pages/black-friday&location=luckygolf.com/pages/black-friday">Add to Google Calendar</a>
+          <a class="cal-btn" target="_blank" rel="noopener" href="https://outlook.live.com/calendar/0/deeplink/compose?subject=Lucky%20Golf%20VIP%20early%20access%20opens&startdt=2026-11-24T14:00:00Z&enddt=2026-11-24T14:30:00Z&body=Your%20password%20lands%20at%208am%20CT.%20luckygolf.com/pages/black-friday">Outlook</a>
+        </div>
+        <div class="share">
+          <p><b>Bring your foursome.</b> Send them the link. If they're not on the list Tuesday, they're shopping Thursday.</p>
+          <button class="cal-btn" type="button" data-share>Copy the link</button> <span class="mono" data-share-ok hidden style="color:var(--gold2)">Copied</span>
+        </div>
+      </div>
+
+      <p class="clock-l mono">Password drops in</p>
+      <div class="clock" data-clock><div><b data-d>00</b><span class="mono">days</span></div><div><b data-h>00</b><span class="mono">hrs</span></div><div><b data-m>00</b><span class="mono">min</span></div><div><b data-s>00</b><span class="mono">sec</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="wrap">
+    <span class="eyebrow mono">What the password unlocks</span>
+    <h2>Same Black Friday deal. You just get there first.</h2>
+    <p class="sub">Tuesday, every loft and every putter is on the shelf. Thursday, everyone else shows up.</p>
+    <div class="deal">
+      <div class="ladder">
+        <div class="step"><span class="n">1 club</span><div><div class="m">Everyday price</div><div class="x">Already under the big names' Black Friday price.</div></div></div>
+        <div class="step"><span class="n">2 clubs</span><div><div class="m foil">$50 off</div><div class="x">+ free towel + free divot tool</div></div></div>
+        <div class="step"><span class="n">3+ clubs</span><div><div class="m foil">$100 off</div><div class="x">+ free towel + free divot tool + free shipping. That's basically a free wedge.</div></div></div>
+      </div>
+      <div class="extras">
+        <div class="ex"><b>Eclipse putters</b><span><s>$229</s>$169</span></div>
+        <div class="ex"><b>Stryker hybrid</b><span><s>$219</s>$169</span></div>
+        <div class="ex"><b>Polos + hats</b><span>Buy one, get one free</span></div>
+        <div class="ex"><b>Head covers, gloves, grips</b><span>25% off</span></div>
+        <div class="ex"><b>New Lucky towel + divot tool</b><span>Free at 2 clubs</span></div>
+        <div class="ex"><b>Putters and the hybrid count as clubs</b><span>Stack the ladder</span></div>
+      </div>
+    </div>
+    <div class="bonus">
+      <div class="big foil">100</div>
+      <div><span class="mono eyebrow">List only · first 100 orders</span><h3>The first 100 orders with 2+ clubs get a free polo.</h3><p>Any Lucky polo, your size, on top of the $50 or $100 off and the free towel and divot tool. Once 100 orders are in, it's gone. Thursday shoppers never see it.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap be">
+    <div class="be-art" data-eclipse><div class="be-ring"></div><div class="be-club"><img src="__MALLET__" alt="" aria-hidden="true"><img class="blk" src="__MALLET__" alt="The Eclipse mallet in black"></div><span class="be-tag mono">List first</span><button class="be-replay mono" type="button" data-replay>Replay</button></div>
+    <div>
+      <span class="eyebrow mono">New · The Black Eclipse</span>
+      <h2>The Eclipse, blacked out. Only 50.</h2>
+      <p class="sub">Same fully milled mallet, same stupid soft roll, now in black. It shows up for the first time Tuesday, behind the password. Fifty of them. When they're gone, they're gone.</p>
+      <div class="count"><div><b class="foil">50</b><span class="mono">Made</span></div><div><b>Tue</b><span class="mono">First look</span></div><div><b>List</b><span class="mono">Gets first pick</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <span class="eyebrow mono">How it works</span>
+    <h2>Three steps. The last one's the fun one.</h2>
+    <div class="how">
+      <div><span class="k mono">By Mon, Nov 23</span><h4>Get on the list</h4><p>Email and phone. Ten seconds. The list closes Monday night.</p></div>
+      <div><span class="k mono">Tue, Nov 24 · 8am CT</span><h4>Get the password</h4><p>We text and email it to you. It opens the Black Friday page.</p></div>
+      <div><span class="k mono">Tue + Wed</span><h4>Shop first</h4><p>Two days with the whole sale, the 50 black Eclipses and the free polo for the first 100 orders. Everyone else gets in Thursday.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec close"><div class="wrap">
+    <span class="eyebrow mono">List closes Monday, Nov 23</span>
+    <h2>Thursday is for everyone else.</h2>
+    <form class="form" data-form id="close-form" novalidate>
+      <div class="row">
+        <input class="in" id="em2" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+        <input class="in" id="ph2" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone (for the password text)" aria-label="Phone">
+      </div>
+      <button class="btn" type="submit">Get on the list</button>
+      <p class="err" data-err></p>
+    </form>
+    <div class="faq">
+      <details><summary>Is it a better deal than Black Friday?</summary><p>Same deal, two days sooner. What you get is first pick of every loft, every putter and the black Eclipse before anyone else can buy them.</p></details>
+      <details><summary>How does the free polo work?</summary><p>The first 100 orders with 2 or more clubs during early access get a free polo. Pick it in your bag before checkout. When 100 orders are in, it's gone.</p></details>
+      <details><summary>What if I'm already on the Lucky email list?</summary><p>You still need to join this one. The password only goes to the VIP list.</p></details>
+      <details><summary>What if I lose the password?</summary><p>Head to luckygolf.com/pages/black-friday on Nov 24 and tap "Check if you're on the list". Enter the same email and we'll show it to you.</p></details>
+      <details><summary>Do putters and the hybrid count toward $50 and $100 off?</summary><p>Yes. Every club counts: wedges, putters and the Stryker hybrid.</p></details>
+    </div>
+  </div></section>
+  <footer class="foot"><div class="wrap">Lucky Golf · Free shipping on orders over $195</div></footer>
+  <div class="stick" data-stick><button class="btn" type="button" data-jump>Get on the list · password Tue 8am CT</button></div>
+</div>
+
+<!-- ===== the BF page during Nov 24-25 ===== -->
+<div id="v-gate" hidden>
+  <section class="gate" data-gate>
+    <div class="stars"></div><div class="corona"></div>
+    <div class="wrap" style="width:100%">
+      <div class="gate-box">
+        <div class="lock" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22" fill="none"><rect x="1.5" y="9.5" width="17" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.5V6a4.5 4.5 0 0 1 9 0v3.5" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <span class="stamp mono"><i class="dot"></i>VIP early access is live</span>
+        <h1>The store is <span class="foil">locked</span> for 48 hours.</h1>
+        <p class="lede">Black Friday is open to the VIP list only until Wednesday at 11:59pm CT. Enter your password to shop.</p>
+
+        <form class="pw" data-pw novalidate>
+          <input class="in" id="pw" name="pw" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Password" aria-label="Password">
+          <button class="btn" type="submit">Unlock</button>
+        </form>
+        <p class="err" data-pw-err style="margin-top:10px"></p>
+
+        <p class="q" data-q>No password? <button class="link" type="button" data-open-q>Check if you're on the list</button></p>
+
+        <form class="panel" data-qform hidden novalidate>
+          <span class="mono eyebrow">Check the VIP list</span>
+          <input class="in" id="em3" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+          <input class="in" id="ph3" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone" aria-label="Phone">
+          <button class="btn" type="submit">Check if I qualify</button>
+          <p class="err" data-q-err></p>
+          <p class="fine">By entering your phone you agree to get marketing texts from Lucky Golf. Msg and data rates may apply. Reply STOP to stop.</p>
+        </form>
+
+        <div class="check" data-check hidden>
+          <span class="mono" data-check-l style="color:var(--mute)">Checking the list…</span>
+          <div class="meter"><i data-meter></i></div>
+        </div>
+
+        <div class="check" data-yes hidden>
+          <span class="stamp mono">You're in</span>
+          <p class="lede" style="margin:4px 0 0">Here's your password. We texted it to you too.</p>
+          <div class="reveal" data-reveal aria-label="Password LUCKY26"></div>
+          <button class="btn" type="button" data-go style="max-width:320px">Unlock the store</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-store hidden>
+    <div class="vipbar">VIP EARLY ACCESS · YOU'RE SHOPPING 2 DAYS EARLY · ENDS WED 11:59PM CT</div>
+    <section class="bf-hero" style="background-image:url('__HERO__')"><div class="wrap">
+      <span class="stamp mono" style="background:rgba(7,9,10,.6)"><i class="dot"></i>Live for the list</span>
+      <h1>Black Friday. <span class="foil">You're early.</span></h1>
+      <div class="tiles"><div><b class="foil">$50 off</b><span>2 clubs + towel + divot tool</span></div><div><b class="foil">$100 off</b><span>3+ clubs + gifts + free shipping</span></div><div><b>50 black Eclipses</b><span>First look. List only.</span></div></div><p class="mono" style="color:var(--gold2);margin-top:14px">First 100 orders with 2+ clubs: free polo</p>
+    </div></section>
+    <div class="wrap"><p class="note"><b>Review note:</b> from here down this is the real Black Friday page as it is live now (deals, sets, shop grid). The lock only sits on top of it from Tue Nov 24 8am CT to Thu Nov 26 12am CT. Once someone unlocks, their browser remembers it, so they never see the lock again. <button class="link" type="button" data-relock>Lock it again</button></p></div>
+  </div>
+</div>
+
+<nav class="rv" aria-label="Review view">
+  <button type="button" data-view="sign" aria-pressed="true">VIP signup page<small>Now to Nov 23</small></button>
+  <button type="button" data-view="gate" aria-pressed="false">Black Friday lock<small>Nov 24 + 25</small></button>
+</nav>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var PASS='LUCKY26';
+  /* review switch */
+  $$('[data-view]').forEach(function(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-view');
+    $$('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    $('#v-sign').hidden=v!=='sign'; $('#v-gate').hidden=v!=='gate'; window.scrollTo(0,0);
+  })});
+  /* countdown to Nov 24 8am CT */
+  var T=Date.parse('2026-11-24T08:00:00-06:00'), c=$('[data-clock]');
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){var l=Math.max(0,T-Date.now()),s=Math.floor(l/1000);
+    $('[data-d]',c).textContent=pad(Math.floor(s/86400));$('[data-h]',c).textContent=pad(Math.floor(s%86400/3600));
+    $('[data-m]',c).textContent=pad(Math.floor(s%3600/60));$('[data-s]',c).textContent=pad(s%60);}
+  tick(); setInterval(tick,1000);
+  var okEmail=function(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())};
+  /* signup forms (review: no real submit) */
+  $$('[data-form]').forEach(function(f){f.addEventListener('submit',function(e){
+    e.preventDefault(); var em=f.querySelector('[name=email]'), er=$('[data-err]',f);
+    if(!okEmail(em.value)){er.textContent='That email looks off. Try it again?';em.focus();return;}
+    er.textContent=''; $$('[data-form]').forEach(function(x){x.hidden=true});
+    var d=$('[data-done]'); d.hidden=false; d.scrollIntoView({behavior:'smooth',block:'center'});
+  })});
+  /* gate */
+  var gate=$('[data-gate]'), store=$('[data-store]');
+  function unlock(){gate.hidden=true;store.hidden=false;window.scrollTo(0,0)}
+  function relock(){gate.hidden=false;store.hidden=true;$('#pw').value='';$('[data-pw-err]').textContent='';
+    $('[data-qform]').hidden=true;$('[data-check]').hidden=true;$('[data-yes]').hidden=true;$('[data-q]').hidden=false;$('[data-pw]').hidden=false;window.scrollTo(0,0)}
+  $('[data-pw]').addEventListener('submit',function(e){e.preventDefault();
+    var v=$('#pw').value.replace(/\s+/g,'').toUpperCase(), box=$('.gate-box');
+    if(v===PASS){unlock();return;}
+    $('[data-pw-err]').textContent=v?"That's not it. Check your texts, or check if you're on the list below.":'Type your password first.';
+    box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');
+  });
+  $('[data-open-q]').addEventListener('click',function(){$('[data-q]').hidden=true;$('[data-qform]').hidden=false;$('#em3').focus()});
+  $('[data-qform]').addEventListener('submit',function(e){e.preventDefault();
+    var em=$('#em3'); if(!okEmail(em.value)){$('[data-q-err]').textContent='That email looks off. Try it again?';em.focus();return;}
+    $('[data-qform]').hidden=true;$('[data-pw]').hidden=true;$('[data-pw-err]').textContent='';$('[data-check]').hidden=false;
+    var m=$('[data-meter]'), l=$('[data-check-l]'); m.style.width='0';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){m.style.width='100%'})});
+    setTimeout(function(){l.textContent='Found a spot for you…'},900);
+    setTimeout(function(){$('[data-check]').hidden=true;$('[data-yes]').hidden=false;spin()},1750);
+  });
+  function spin(){var box=$('[data-reveal]'),ch='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';box.innerHTML='';
+    PASS.split('').forEach(function(letter,i){var s=document.createElement('span');box.appendChild(s);var n=0,stop=8+i*4;
+      var t=setInterval(function(){n++;if(n>=stop){clearInterval(t);s.textContent=letter;s.style.color='var(--gold2)';return;}s.textContent=ch[Math.floor(Math.random()*ch.length)]},45)});
+  }
+  $('[data-go]').addEventListener('click',unlock);
+  /* calendar: the button for this device goes first and is filled (iPhone/iPad/Mac = Apple, everything else = Google) */
+  var ua=navigator.userAgent, apple=/iPhone|iPad|iPod|Macintosh/.test(ua), cal=$('[data-cal]');
+  var first=apple?$('[data-cal-apple]'):$('[data-cal-google]'); first.classList.add('main'); cal.insertBefore(first,cal.firstChild);
+  /* review build: the .ics file only exists once the page is on the store */
+  $('[data-cal-apple]').addEventListener('click',function(e){if(location.hostname.indexOf('luckygolf')<0){e.preventDefault();this.textContent='Works on the live page';}});
+  $('[data-share]').addEventListener('click',function(){var u='https://luckygolf.com/pages/early-access',ok=$('[data-share-ok]');
+    try{navigator.clipboard.writeText(u).then(function(){ok.hidden=false},function(){ok.textContent=u;ok.hidden=false})}catch(x){ok.textContent=u;ok.hidden=false}});
+  /* eclipse plays when it scrolls into view */
+  var ec=$('[data-eclipse]');
+  function play(){ec.classList.remove('go');void ec.offsetWidth;ec.classList.add('go')}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){play();o.disconnect()}})},{threshold:.45}).observe(ec)}
+  $('[data-replay]').addEventListener('click',play);
+  /* phone sticky button: shows once the top form is out of view, hides near the closing form or after signup */
+  var stick=$('[data-stick]'),topForm=$('[data-form]'),closeF=$('#close-form'),seen={top:true,close:false};
+  function upd(){stick.classList.toggle('show',!seen.top&&!seen.close&&!topForm.hidden)}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target===closeF?'close':'top']=e.isIntersecting});upd()}).observe(topForm);
+    new IntersectionObserver(function(es){es.forEach(function(e){seen.close=e.isIntersecting});upd()}).observe(closeF);
+  }
+  $('[data-jump]').addEventListener('click',function(){topForm.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('#em1').focus({preventScroll:true})},500)});
+  $('[data-relock]').addEventListener('click',relock);
+})();
+</script>

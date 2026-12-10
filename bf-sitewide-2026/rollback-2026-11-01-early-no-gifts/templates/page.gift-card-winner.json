@@ -1,0 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "image_with_text_yR67E4": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_rPbyix": {
+          "type": "heading",
+          "settings": {
+            "heading": "ALEC M. is the Lucky Winner!",
+            "heading_size": "h1"
+          }
+        },
+        "text_nDJJkT": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Congrats to our winner from Baker National Golf Course in Minnesota! Thank you everyone for participating, and good luck next time!</p>",
+            "text_style": "body"
+          }
+        },
+        "button_fPcxrV": {
+          "type": "button",
+          "settings": {
+            "button_label": "BACK TO HOME",
+            "button_link": "https://luckygolf.com"
+          }
+        }
+      },
+      "block_order": [
+        "heading_rPbyix",
+        "text_nDJJkT",
+        "button_fPcxrV"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Baker_National_GC.webp",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "color_scheme": "background-1",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_yR67E4"
+  ],
+  "layout": "theme.legacy"
+}

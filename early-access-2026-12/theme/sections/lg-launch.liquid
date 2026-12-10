@@ -1,0 +1,79 @@
+{%- comment -%}
+  Launch pages (Havoc, LGI01 irons, irons vs big names), Nov 2026. One section, the page picks its snippet.
+  Phase: tease = sign-up (Launches Jan 6 / Jan 20, Get on the list), live = buy. Built by v9/launch/theme/make_theme.py.
+{%- endcomment -%}
+{%- assign phase = section.settings.phase | default: 'tease' -%}
+{%- comment -%} Dec 2026: early = the buy page behind the early access password (snippets/lg-early-gate). {%- endcomment -%}
+{%- assign early = false -%}
+{%- if phase == 'early' -%}{%- assign early = true -%}{%- assign phase = 'live' -%}{%- endif -%}
+{%- assign list = section.settings.list | default: settings.lg_klaviyo_list -%}
+{{ 'll-tk-family.css' | asset_url | stylesheet_tag }}
+<style>.lg-t-page main#main{padding:0}.ll-page .tk-join .lg-input{background:#fff;color:#0B1911}.ll-page .tk-join .lg-input::placeholder{color:rgba(11,25,17,.45)}.ll-page .tk-hero:not(.ir-hero-day) .lg-btn-line{color:#F4F3F0;border-color:rgba(244,243,240,.6)}</style>
+<script>
+window.LLJoin = function (f) {
+  var cfg = document.querySelector('[data-ll-list]'), key = {{ settings.lg_klaviyo_public_key | json }};
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = f.querySelector('input[type=email]'), email = (em.value || '').trim(), btn = f.querySelector('[type=submit]');
+    var note = f.parentNode.querySelector('.tk-join-note');
+    var say = function (t) { if (note) note.textContent = t; };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('That email looks off. Try it again?'); em.focus(); return; }
+    var list = cfg && cfg.getAttribute('data-ll-list');
+    if (!key || !list) { say('That did not go through. Try once more?'); return; }
+    btn.disabled = true;
+    fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + encodeURIComponent(key), {
+      method: 'POST', headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2025-07-15' },
+      body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: cfg.getAttribute('data-ll-source'),
+        profile: { data: { type: 'profile', attributes: { email: email, subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } } } } },
+        relationships: { list: { data: { type: 'list', id: list } } } } })
+    }).then(function (r) { if (!r.ok && r.status !== 202) throw r;
+      f.innerHTML = '<p class="tk-join-note" style="margin:0">You\'re on the list. Don\'t tell your driver.</p>';
+      try { if (window.fbq) fbq('track', 'Lead'); } catch (x) {} })
+      .catch(function () { say('That didn\'t go through. Try once more?'); btn.disabled = false; });
+  });
+};
+</script>
+{%- if early -%}
+  {%- if section.settings.page == 'irons' -%}{%- assign ea_handle = 'lgi01-irons' -%}{%- else -%}{%- assign ea_handle = 'havoc-driver' -%}{%- endif -%}
+  {% render 'lg-early-gate', club: section.settings.page %}
+  {%- assign ea_p = all_products[ea_handle] -%}
+  <script>
+  /* buy right on the page: the chooser names the options, this finds the variant and adds it */
+  window.LGEarlyBuy = (function () {
+    var V = [{%- for v in ea_p.variants -%}{"id":{{ v.id }},"o":[{{ v.option1 | json }},{{ v.option2 | json }},{{ v.option3 | json }}],"ok":{{ v.available | json }},"p":{{ v.price | divided_by: 100 }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}];
+    var find = function (want) { for (var i = 0; i < V.length; i++) { var o = V[i].o, hit = true;
+      for (var j = 0; j < want.length; j++) { if (!want[j]) continue; var have = (o[j] || '').toLowerCase(), w = want[j].toLowerCase(); if (j ? have !== w : have.indexOf(w) < 0) hit = false; }
+      if (hit && (!o[2] || /standard/i.test(o[2]) || want[2])) return V[i]; } return null; };
+    var paint = function (btn, want, label) { var v = find(want);
+      if (!V.length) { btn.disabled = true; btn.textContent = 'Opening soon'; return null; }
+      if (!v || !v.ok) { btn.disabled = true; btn.textContent = 'Sold out'; return null; }
+      btn.disabled = false; btn.textContent = (label || 'Add to cart') + ' \u00b7 $' + v.p; return v; };
+    var add = function (btn, want) { var v = find(want); if (!v || !v.ok) return;
+      btn.disabled = true; btn.textContent = 'Adding...';
+      var d = null; try { d = localStorage.getItem('lg_early'); } catch (e) {}
+      fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: v.id, quantity: 1 }] }) })
+        .then(function (r) { if (!r.ok) throw r; return d ? fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attributes: { 'Early access': d } }) }) : null; })
+        .then(function () { try { if (window.fbq) fbq('track', 'AddToCart', { content_ids: [String(v.id)], value: v.p, currency: 'USD' }); } catch (x) {} location.href = '/cart'; })
+        .catch(function () { btn.disabled = false; btn.textContent = 'Try again'; }); };
+    return { paint: paint, add: add };
+  })();
+  </script>
+{%- endif -%}
+{%- case section.settings.page -%}
+  {%- when 'havoc' -%}{% render 'll-havoc', phase: phase, list: list, early: early %}
+  {%- when 'irons' -%}{% render 'll-irons', phase: phase, list: list, early: early %}
+  {%- when 'big-names' -%}{% render 'll-big-names', phase: phase, list: list %}
+{%- endcase -%}
+<script src="{{ 'll-tk-film.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Launch page",
+  "settings": [
+    {"type": "select", "id": "page", "label": "Page", "default": "havoc",
+     "options": [{"value": "havoc", "label": "Havoc driver"}, {"value": "irons", "label": "LGI01 irons"}, {"value": "big-names", "label": "Irons vs big names"}]},
+    {"type": "select", "id": "phase", "label": "Phase", "default": "tease",
+     "options": [{"value": "tease", "label": "Before launch: sign-up"}, {"value": "live", "label": "Launch day: buy"}, {"value": "early", "label": "Early access: buy behind the password"}]},
+    {"type": "text", "id": "list", "label": "Klaviyo list ID (blank = the theme's default list)"}
+  ]
+}
+{% endschema %}

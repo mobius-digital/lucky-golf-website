@@ -1,0 +1,48 @@
+/* Black Friday early access (sections/lg-early-access.liquid). Built on lg-bfcm.css: the hero, the status pill and the
+   picture tiles are the Black Friday page's own. Only the layout bits that page doesn't have live here. */
+.ea-page [hidden]{display:none !important}
+.ea-page{padding-bottom:88px}
+.ea-when b{color:var(--lg-gold-hi);font-size:15px;letter-spacing:.04em}
+.ea-when{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+
+/* how it works: three numbered steps, before the page opens */
+.ea-steps-l{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:none}
+.ea-steps-l li{padding:26px 26px 28px;border-radius:var(--lg-r-card);background:var(--lg-tile)}
+.ea-steps-l h3{margin:14px 0 0;font-family:var(--lg-font,'Archivo'),sans-serif;font-variation-settings:'wdth' 62;font-weight:800;font-size:24px;line-height:1;text-transform:uppercase}
+.ea-steps-l p{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--lg-ink-70)}
+.ea-n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lg-ink);color:var(--lg-page);font-size:15px;font-weight:800}
+
+/* the deals: a two-up grid on desktop, one per row on phones (no carousel: there are only six) */
+.ea-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:30px}
+.ea-grid .bf-vt{flex:none;width:100%;aspect-ratio:auto;min-height:340px}
+.ea-grid .bf-vt-tx{height:auto;min-height:100%;padding:30px 32px}
+.ea-go{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px}
+.ea-btn2{background:transparent;color:var(--lg-on-dark);box-shadow:inset 0 0 0 1.5px rgba(244,243,240,.6)}
+.ea-btn2:hover{background:var(--lg-on-dark);color:var(--lg-dark)}
+.ea-note{margin:22px 0 0;text-align:center;font-size:14px;font-weight:600;color:var(--lg-ink-70)}
+
+@media (max-width:749px){
+  .ea-page{padding-bottom:56px}
+  .ea-steps-l{grid-template-columns:1fr;gap:10px;margin-top:22px}
+  .ea-steps-l li{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:18px}
+  .ea-steps-l h3{margin:4px 0 0;font-size:21px}
+  .ea-steps-l p{grid-column:2;margin-top:4px}
+  .ea-grid{grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .ea-grid .bf-vt{min-height:0;aspect-ratio:4/5}
+  .ea-grid .bf-vt-tx{min-height:100%;padding:18px 18px 20px}
+  .ea-note{text-align:left}
+}
+
+/* Nov 20: the sign-up form in the hero, before the page opens (no pop-up) */
+.ea-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ea-form{display:flex;flex-wrap:wrap;gap:10px;width:100%;max-width:520px}
+.ea-in{flex:1 1 220px;min-width:0;min-height:56px;padding:0 18px;border:0;border-radius:var(--lg-r-btn,999px);background:#fff;color:#0B1911;font:inherit;font-size:16px}
+.ea-in::placeholder{color:rgba(11,25,17,.5)}
+.ea-in:focus-visible{outline:2px solid var(--lg-gold-hi,#E8C873);outline-offset:2px}
+.ea-form .lg-btn{flex:0 0 auto;width:auto}
+.ea-msg{flex:1 0 100%;margin:0;font-size:14px;font-weight:600;color:var(--lg-on-dark)}
+.ea-done{margin:0;font-size:18px;font-weight:700;line-height:1.3;color:var(--lg-gold-hi,#E8C873)}
+@media (max-width:749px){
+  .ea-form{display:grid;grid-template-columns:1fr;max-width:none}
+  .ea-form .lg-btn{width:100%}
+}

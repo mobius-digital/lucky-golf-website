@@ -1,0 +1,127 @@
+<title>Club Pages Without Tiles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* Layout: one narrow reading column for the call, then wide before/after pairs per club */
+:root{
+  --bg:#FBFAF6; --fg:#16181A; --muted:#5E625F; --rule:#E3E0D6; --card:#FFFFFF; --gold:#A8812A; --yes:#1F6B3A;
+  --display:'Archivo',system-ui,sans-serif; --body:'Archivo',system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121413;--fg:#EDEBE4;--muted:#A3A69F;--rule:#2B2E2C;--card:#1A1D1B;--gold:#D3AA4E;--yes:#5DBB7D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121413;--fg:#EDEBE4;--muted:#A3A69F;--rule:#2B2E2C;--card:#1A1D1B;--gold:#D3AA4E;--yes:#5DBB7D;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);font-stretch:70%;font-weight:850;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,56px)}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:20px}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.head{display:flex;flex-direction:column;gap:14px;max-width:68ch}
+.call{display:flex;flex-direction:column;gap:8px;font-size:18px}
+.call b{font-weight:800}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:760px}
+.box ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.box li::marker{color:var(--gold);font-weight:800}
+a{color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-block;padding:8px 12px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--fg);font-size:14px;font-weight:600;background:var(--card)}
+.links a:hover,.links a:focus-visible{border-color:var(--gold);outline:none}
+.seen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.seen div{border-top:2px solid var(--fg);padding-top:10px;font-size:15px;color:var(--muted);min-width:0}
+.seen b{display:block;color:var(--fg);font-size:15px;margin-bottom:4px}
+.club{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--rule);padding-top:28px}
+.club .sub{color:var(--muted);font-size:15px;max-width:70ch}
+.tabs{display:flex;gap:6px}
+.tabs button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--fg);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pair figcaption{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.pair figcaption.after{color:var(--yes)}
+.scroller{max-height:760px;overflow:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}
+.scroller img{display:block;width:100%;height:auto}
+.phone .scroller{max-width:390px}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:640px){.pair{grid-template-columns:1fr 1fr;gap:8px}.scroller{max-height:520px}}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <p class="eyebrow">Club pages · Nov 21 · preview only</p>
+    <h1>Drop the tiles. Put one real photo next to the copy.</h1>
+    <div class="call">
+      <p><b>Drop the 3 tiles from product pages.</b> Takomo, L.A.B., Evnroll, Sub 70 and Stix have no tile row under the buy box.</p>
+      <p><b>Copy the Takomo order:</b> buy box, the copy with one real photo beside it, specs, creator clips, reviews.</p>
+      <p><b>Keep tiles for landing pages only</b> (Havoc and LGI01 sign-up pages, the all clubs page). Every approved word stays the same.</p>
+    </div>
+  </header>
+
+  <section class="box" aria-labelledby="yes">
+    <h2 id="yes">What Cole says yes to</h2>
+    <ol>
+      <li>Tiles off on the Eclipse Blade, Eclipse Mallet, both black putters and the Havoc page. Their words stay saved in the theme, just hidden.</li>
+      <li>One real on-course photo beside the copy on Blade, Mallet, Carver 02 and Stryker (the product's own photo, whole head in frame, WebP). The black putters use their studio shot.</li>
+      <li>Going live copies these 8 theme files into the live theme. Nothing else on the site changes.</li>
+    </ol>
+    <p class="note">Nothing is live. Preview theme: Lucky v7.6 PDP layout preview (172324749589).</p>
+    <div class="links">
+      <a href="https://lucky-wedges.myshopify.com/products/signature-gold-putters?preview_theme_id=172324749589">Blade preview</a>
+      <a href="https://lucky-wedges.myshopify.com/products/limited-edition-mallet-putter?preview_theme_id=172324749589">Mallet preview</a>
+      <a href="https://lucky-wedges.myshopify.com/products/lucky-golf-lgw02-gold?preview_theme_id=172324749589">Carver 02 preview</a>
+      <a href="https://lucky-wedges.myshopify.com/products/lucky-striker-hybrid-limited-edition?preview_theme_id=172324749589">Stryker preview</a>
+      <a href="https://lucky-wedges.myshopify.com/products/eclipse-blade-black?preview_theme_id=172324749589">Blade Black preview</a>
+      <a href="https://lucky-wedges.myshopify.com/products/eclipse-mallet-black?preview_theme_id=172324749589">Mallet Black preview</a>
+    </div>
+  </section>
+
+  <section class="club" aria-labelledby="seen">
+    <h2 id="seen">What sits between the buy box and reviews</h2>
+    <div class="seen">
+      <div><b>Takomo</b>Copy block with a video beside it, creator clips, spec table with a product photo. No tiles.</div>
+      <div><b>Stix</b>Spec table, press quotes, then big product photos one per row.</div>
+      <div><b>Sub 70</b>Long copy, three real photos in a row, specs, videos.</div>
+      <div><b>Evnroll</b>Reviews straight after the photos. Tech band comes after reviews.</div>
+      <div><b>L.A.B.</b>Nothing. Buy box, then footer.</div>
+      <div><b>Lucky today</b>Three text tiles, copy with a fact list, specs. The only one with tiles.</div>
+    </div>
+  </section>
+
+  <div id="clubs"></div>
+
+  <section class="club" aria-labelledby="tk">
+    <h2 id="tk">Takomo, same stretch of page</h2>
+    <p class="sub">From "Others also viewed" down to reviews. The copy and the video sit side by side.</p>
+    <div class="ref">
+      <figure style="margin:0"><figcaption style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800">LUMO B1 putter</figcaption><div class="scroller"><img src="takomo-lumo-b1-1440.webp" alt="Takomo LUMO B1 page below the buy box" loading="lazy"></div></figure>
+      <figure style="margin:0"><figcaption style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800">IGNIS D2 driver</figcaption><div class="scroller"><img src="takomo-ignis-driver-1440.webp" alt="Takomo IGNIS driver page below the buy box" loading="lazy"></div></figure>
+      <figure style="margin:0"><figcaption style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800">SF002 wedge</figcaption><div class="scroller"><img src="takomo-skyforger-wedge-1440.webp" alt="Takomo SF002 wedge page below the buy box" loading="lazy"></div></figure>
+    </div>
+  </section>
+</div>
+
+<script>
+const CLUBS=[
+ ['blade','Eclipse Blade','Tiles off. Photo: on the green behind the ball (product photo 2).'],
+ ['mallet','Eclipse Mallet','Tiles off. Photo: on the green with the flag (product photo 11).'],
+ ['carver','Carver 02','Never had tiles. Photo added: at address in the grass (product photo 1).'],
+ ['stryker','Stryker','Never had tiles. Photo added: behind the ball in the rough (product photo 1).'],
+ ['blade-black','Eclipse Blade Black','Tiles off. Studio photo (product photo 1): no on-course shot of the black putters yet.'],
+ ['mallet-black','Eclipse Mallet Black','Tiles off. Studio photo at address (product photo 1).']
+];
+const host=document.getElementById('clubs');
+host.style.display='flex';host.style.flexDirection='column';host.style.gap='40px';
+CLUBS.forEach(([k,name,sub])=>{
+  const s=document.createElement('section');s.className='club';s.setAttribute('aria-label',name);
+  s.innerHTML=`<h2>${name}</h2><p class="sub">${sub}</p>
+  <div class="tabs" role="group" aria-label="View"><button type="button" id="ph-${k}" aria-pressed="true">Phone</button><button type="button" id="dt-${k}" aria-pressed="false">Desktop</button></div>
+  <div class="pair phone"><figure><figcaption>Before (live)</figcaption><div class="scroller"><img loading="lazy" alt="${name} live, below the buy box"></div></figure>
+  <figure><figcaption class="after">After (preview)</figcaption><div class="scroller"><img loading="lazy" alt="${name} preview, below the buy box"></div></figure></div>`;
+  host.appendChild(s);
+  const imgs=s.querySelectorAll('img'),pair=s.querySelector('.pair'),b1=s.querySelector('#ph-'+k),b2=s.querySelector('#dt-'+k);
+  const set=w=>{imgs[0].src=`before-${k}-${w}.webp`;imgs[1].src=`after-${k}-${w}.webp`;pair.classList.toggle('phone',w===390);b1.setAttribute('aria-pressed',w===390);b2.setAttribute('aria-pressed',w===1440);};
+  b1.onclick=()=>set(390);b2.onclick=()=>set(1440);set(390);
+});
+</script>

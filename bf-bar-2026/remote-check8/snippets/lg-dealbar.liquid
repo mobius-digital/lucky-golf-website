@@ -1,0 +1,261 @@
+{%- comment -%}
+  Black Friday deal bar (Nov 18 2026, option A). Takomo-style progress bar for the club deal, shown in the bag, on club
+  pages, on the Black Friday page and on the early access page. Round 5 (Nov 19): one sentence everywhere, "Buy 2 clubs,
+  get a free wedge. Or take $50 off instead." One goal on the bar (2 clubs). 2 clubs = $50 off, 3 clubs = $100 off (the free wedge). The money comes off in checkout through the existing discounts (LUCKYMAIL for VIP
+  early access, the automatic Black Friday discount for everyone); this is display only.
+  When it runs: VIP early access Tue Nov 24 8am CT (LUCKYMAIL visitors only), everyone from Thu Nov 26 6pm CT, until
+  Mon Nov 30 11:59pm CT. Gear 25% off from Thu 6pm CT. Gear never counts toward the club tiers.
+  Preview on an unpublished theme: ?deal=on (everyone stage), ?deal=vip (early access as a VIP), ?deal=off, ?deal=live.
+  lg-dealbar.js draws every [data-dealbar] mount and the bag add-ons (#cd-deal-ups).
+{%- endcomment -%}
+{%- liquid
+  assign t2 = settings.sale_bf_t2 | default: 50
+  assign t3 = settings.sale_bf_t3 | default: 100
+  assign carver = all_products['lucky-golf-lgw02-gold']
+  assign gear_handles = 'gold-golf-towel,poker-golf-towel,splash-ink-golf-towel,gold-divot-tool,poker-divot-tool' | split: ','
+-%}
+<script>
+(function(){
+  var D = window.LG_DEAL = {
+    vipFrom: Date.parse('2026-11-24T14:00:00Z'), allFrom: Date.parse('2026-11-27T00:00:00Z'), end: Date.parse('2026-12-01T05:59:00Z'),
+    gearOff: 25, blackBF: 9900, t2: {{ t2 | times: 100 }}, t3: {{ t3 | times: 100 }}, ship: {{ settings.lg_free_shipping | default: 145 | times: 100 }},
+    code: 'LUCKYMAIL', types: ['Wedges', 'Wedge', 'Putter', 'Putters', 'Hybrids', 'Hybrid'],
+    carver: {{ carver.handle | default: 'lucky-golf-lgw02-gold' | json }},
+    gear: [{%- for h in gear_handles -%}{%- assign p = all_products[h] -%}{%- if p != blank -%}{ "kind": {% if h contains 'towel' %}"towel"{% else %}"divot"{% endif %}, "pid": {{ p.id }}, "id": {{ p.selected_or_first_available_variant.id }}, "name": {{ p.title | json }}, "colour": {{ p.selected_or_first_available_variant.title | json }}, "price": {{ p.price }}, "ok": {{ p.available }}, "img": {{ p.featured_image | image_url: width: 200 | json }} }{%- unless forloop.last -%},{%- endunless -%}{%- endif -%}{%- endfor -%}]
+  };
+  var main = !(window.Shopify && Shopify.theme && Shopify.theme.role && Shopify.theme.role !== 'main'), force = '';
+  try {
+    var q = location.search.match(/[?&]deal=(on|vip|off|live)\b/);
+    if (!main){ if (q) sessionStorage.setItem('lg-deal', q[1]); force = sessionStorage.getItem('lg-deal') || ''; }
+    if (force === 'live') force = '';
+    var c = new URLSearchParams(location.search).get('code');
+    if (c && c.toUpperCase() === D.code) sessionStorage.setItem('lg_vip', '1');
+  } catch (e) {}
+  /* relit studio shots for clubs in the bag and the free wedge card: head at the top, shaft running out of the bottom edge */
+  D.shots = { gold: {{ 'lg-bf3-gold.webp' | asset_url | json }}, black: {{ 'lg-bf3-black.webp' | asset_url | json }}, mallet: {{ 'lg-bf3-mallet.webp' | asset_url | json }},
+    blade: {{ 'lg-bf3-blade.webp' | asset_url | json }}, stryker: {{ 'lg-bf3-stryker.webp' | asset_url | json }} };
+  D.shot = function(l){
+    var h = l.handle || '', t = String(l.variant_title || l.title || '');
+    if (l.properties && l.properties._lucky_gift) return '';
+    if (h === D.carver) return /black/i.test(t) ? D.shots.black : D.shots.gold;
+    if (h === 'limited-edition-mallet-putter') return D.shots.mallet;
+    if (h === 'signature-gold-putters') return D.shots.blade;
+    if (h === 'lucky-striker-hybrid-limited-edition') return D.shots.stryker;
+    return '';
+  };
+  try { var N = (window.LG_CS = window.LG_CS || {}).names = (window.LG_CS.names || {}); N.LUCKYMAIL = 'Black Friday early access'; N['Black Friday: $50 off 2 clubs, $100 off 3+'] = 'Black Friday deal'; } catch (e) {}
+  D.preview = force;
+  /* VIP = came through LUCKYMAIL: the postcard, an email link with the code, the early access page, or the code on the cart */
+  D.vip = function(cart){
+    if (force === 'vip' || force === 'on') return true;
+    try {
+      if (localStorage.getItem('lg_mail') === '1' || sessionStorage.getItem('lg_vip') === '1' || String(sessionStorage.getItem('lg_bf_code') || '').toUpperCase() === D.code) return true;
+    } catch (e) {}
+    var m = document.cookie.match(/(?:^|;\s*)discount_code=([^;]*)/);
+    if (m && decodeURIComponent(m[1]).toUpperCase().split(',').indexOf(D.code) > -1) return true;
+    return !!(cart && (cart.discount_codes || []).some(function(d){ return String(d.code).toUpperCase() === D.code; }));
+  };
+  /* 'all' (everyone), 'vip' (early access, this visitor is in) or '' (no bar) */
+  D.stage = function(cart){
+    if (force === 'off') return '';
+    if (force === 'on') return 'all';
+    var t = Date.now();
+    if (force === 'vip') return t >= D.allFrom ? 'all' : 'vip';
+    if (t >= D.end || t < D.vipFrom) return '';
+    if (t >= D.allFrom) return 'all';
+    return D.vip(cart) ? 'vip' : '';
+  };
+  D.gearSale = function(){ var t = Date.now(); return force === 'on' || (t >= D.allFrom && t < D.end); };
+  D.mark = function(cart){ var s = D.stage(cart); document.documentElement.setAttribute('data-deal', s ? 'on' : 'off'); return s; };
+  D.mark();
+})();
+</script>
+<style>
+  /* the band (round 4, Nov 18 night): black with a gold glow (Takomo has the orange one), one bar, three gold checkpoints.
+     Bag: top of the drawer, SELECT cards + pick sheet at 2 clubs, one line at 3. Club pages, BF + early access: full width
+     under the header (one row on iPad and desktop), plus a black box under each club's price. */
+  html:not([data-deal="on"]) [data-dealbar],html:not([data-deal="on"]) #cd-deal-ups,html:not([data-deal="on"]) .dbx-strip{display:none!important}
+  html[data-deal="on"] .cd-ship,html[data-deal="on"] #cd-ups,html[data-deal="on"] .bf-deal.cs-pdp,html[data-deal="on"] .cs-swap,html[data-deal="on"] .bf-ptag,html[data-deal="on"] [data-cs-set]{display:none!important}
+  /* the top strip (round 5): ONE line, the ads' sentence, with Learn more like Takomo's; replaces the ticker while the deal runs */
+  html[data-deal="on"] .lg-tick{display:none!important}
+  .dbx-strip{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 14px;padding:9px 16px 10px;background:#0e0f0e;color:#F4F3F0;text-align:center;font-family:Archivo,system-ui,sans-serif;line-height:1.2}
+  .dbx-strip a{color:inherit;text-decoration:none}
+  .dbx-strip b{display:block;font-variation-settings:"wdth" 70;font-size:16px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .dbx-strip b i{font-style:normal;color:#EDD27C}
+  .dbx-how{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0;border:0;background:none;color:#EDD27C;font:inherit;font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none;cursor:pointer}
+  .dbx-how svg{width:15px;height:15px;flex:none}
+  .dbx-how span{text-decoration:underline;text-underline-offset:3px}
+  .dbx-how.is-inline{min-height:0;font-size:inherit;vertical-align:-2px}
+  @media (min-width:768px){ .dbx-strip{padding:11px 24px 12px} .dbx-strip b{font-size:20px} .dbx-strip .dbx-how{font-size:14px} }
+  .dbx{--dk:#0e0f0e;--dg:#EDD27C;--dm:rgba(244,243,240,.66);display:grid;gap:10px;padding:16px 16px 12px;color:#F4F3F0;font-variant-numeric:tabular-nums;
+    background:radial-gradient(70% 160% at 78% 130%,rgba(225,189,92,.42),rgba(225,189,92,0) 60%),radial-gradient(40% 120% at 0% 0%,rgba(225,189,92,.10),rgba(225,189,92,0) 60%),linear-gradient(90deg,#0b0c0b,#16130b)}
+  .dbx-tx{display:grid;gap:4px;min-width:0}
+  .dbx-k{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dg)}
+  .dbx-t{margin:0;font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-size:22px;font-weight:800;line-height:1.08;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+  .dbx-t b{color:var(--dg);font-weight:900}
+  .dbx-or{margin:2px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:14px;color:rgba(244,243,240,.82)}
+  .dbx-bar{display:grid;gap:8px;padding:8px 2px 0}
+  .dbx-trk{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.14)}
+  .dbx-trk i,.dbx-trk em{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .dbx-trk i{background-image:var(--lg-foil,linear-gradient(90deg,#C29A2B,#EDD27C))}
+  .dbx-trk em{background:repeating-linear-gradient(135deg,rgba(237,210,124,.5) 0 5px,rgba(237,210,124,.22) 5px 10px)}
+  .dbx-trk u{position:absolute;top:-2px;bottom:-2px;left:var(--at);width:2px;margin-left:-1px;background:#0e0f0e}
+  .dbx-pill{position:absolute;top:50%;left:var(--at);transform:translate(-100%,-50%);padding:4px 9px;border-radius:5px;background-image:var(--lg-foil,linear-gradient(90deg,#C29A2B,#EDD27C));
+    color:#0B1911;font-size:11px;font-weight:800;line-height:1.2;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 0 2px #0e0f0e}
+  .dbx-pill[style*="33.3%"]{transform:translate(-50%,-50%)}
+  .dbx-cp[style*="66.6%"]{transform:translateX(-50%)}
+  .dbx--cart .dbx-cps{display:flex;justify-content:flex-end;gap:22px;height:auto}
+  .dbx--cart .dbx-cp,.dbx--cart .dbx-cp[style*="66.6%"]{position:static;transform:none}
+  @media (max-width:767px){ .dbx .dbx-cps{display:flex!important;justify-content:flex-end;gap:22px;height:auto!important} .dbx .dbx-cps .dbx-cp{position:static!important;transform:none!important} }
+  .dbx-cps{position:relative;height:34px}
+  .dbx--cart .dbx-cps{height:32px}
+  .dbx-cp{position:absolute;top:0;left:var(--at);transform:translateX(-100%);padding-right:2px;display:grid;grid-template-columns:auto auto;column-gap:5px;align-items:center;font-size:11px;line-height:1.2;white-space:nowrap}
+  .dbx-cp svg{grid-row:span 2;width:13px;height:13px;color:var(--dm)}
+  .dbx-cp b{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--dg)}
+  .dbx-cp small{font-size:11px;color:var(--dm)}
+  .dbx-cp.is-on svg{color:var(--dg)}
+  .dbx-cp:not(.is-on):not(.is-pv) b{opacity:.78}
+  .dbx-cp.is-mid{transform:translateX(-50%);display:block;padding:0}
+  .dbx-open{justify-self:start;min-height:44px;padding:0 20px;border:0;border-radius:8px;background-image:var(--lg-foil,linear-gradient(90deg,#C29A2B,#EDD27C));background-origin:border-box;color:#0B1911;font:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .dbx-keep{margin:2px 0 0;font-size:13px;line-height:1.5;color:rgba(244,243,240,.8)}
+  .dbx-keep b{color:#fff;font-weight:700}
+  .dbx-del{display:flex;align-items:center;gap:8px;margin:0;padding:10px 22px;background:#fff;border-bottom:1px solid rgba(23,20,15,.08);font-size:13px;color:rgba(11,25,17,.72)}
+  .dbx-del svg{width:15px;height:15px;flex:none;color:#1d6b3e}
+  .dbx-del b{color:#1d6b3e;font-weight:700}
+  .dbx.is-fold{padding:13px 16px}
+  .dbx.is-fold .dbx-t{display:flex;align-items:center;gap:10px;font-family:inherit;font-stretch:100%;font-size:14px;font-weight:500;text-transform:none;letter-spacing:0}
+  .dbx.is-fold .dbx-t > svg{flex:none;width:20px;height:20px;color:var(--dg)}
+  /* SELECT cards (Takomo's unlocked row) */
+  .dbx-pickrow{display:grid;gap:8px;margin-top:4px}
+  .dbx-sels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .dbx-sel{display:grid;grid-template-rows:auto auto auto;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:10px;overflow:hidden;background:#151614;color:#fff;font:inherit;text-align:left;cursor:pointer}
+  .dbx-sel-ph{display:block;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(70% 70% at 50% 25%,rgba(225,189,92,.3),rgba(225,189,92,0) 70%),#1b1c1a}
+  .dbx-sel-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+  .dbx-sel-tx{display:grid;gap:1px;padding:8px 10px 6px}
+  .dbx-sel-tx b{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-size:14px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+  .dbx-sel-tx small{font-size:12px;font-weight:700;color:var(--dg)}
+  .dbx-sel-go{margin:4px 8px 8px;padding:9px 0;border-radius:6px;background-image:var(--lg-foil,linear-gradient(90deg,#C29A2B,#EDD27C));color:#0B1911;text-align:center;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+  .dbx-sel:hover{border-color:rgba(237,210,124,.7)}
+  /* the pick sheet: slides over the bag, like Takomo's "Pick your free club" */
+  .dbx-sheet{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(14,15,14,.5)}
+  .dbx-sheet[hidden]{display:none}
+  .dbx-sheet-in{max-height:100%;overflow:auto;background:#fff;color:#0B1911;border-radius:14px 14px 0 0;animation:dbxUp .28s cubic-bezier(.2,.8,.2,1)}
+  @keyframes dbxUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.dbx-sheet-in{animation:none}}
+  .dbx-sheet-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+  .dbx-sheet-hd b{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-size:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .dbx-x{width:40px;height:40px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:inherit}
+  .dbx-sheet-ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(60% 70% at 50% 25%,rgba(225,189,92,.32),rgba(225,189,92,0) 70%),#121312}
+  .dbx-sheet-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+  .dbx-sheet-ph i{position:absolute;right:12px;top:12px;padding:5px 9px;border-radius:5px;background:#0e0f0e;color:#EDD27C;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .dbx-sheet-bd{display:grid;gap:8px;padding:16px 18px 20px}
+  .dbx-sheet-t{margin:0;font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-size:22px;font-weight:800;text-transform:uppercase}
+  .dbx-sheet-pr{margin:0;font-size:14px;color:#5d665f}
+  .dbx-sheet-pr b{color:#1d6b3e;font-size:16px;text-transform:uppercase}
+  .dbx-sheet-pr s{margin:0 4px}
+  .dbx-lab{margin:8px 0 0;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5d665f}
+  .dbx-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .dbx-chips button{min-width:64px;min-height:42px;padding:0 14px;border:1px solid #d6d3ca;border-radius:8px;background:#fff;color:#0B1911;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .dbx-chips button[aria-pressed="true"]{border-color:#0B1911;background:#0B1911;color:#fff}
+  .dbx-chips button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+  .dbx-add{margin-top:12px;min-height:50px;border:0;border-radius:8px;background-image:var(--lg-foil,linear-gradient(90deg,#C29A2B,#EDD27C));background-origin:border-box;color:#0B1911;
+    font:inherit;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .dbx-add:disabled{background:#e9e6de;color:#8f958f;cursor:default}
+  .dbx-add[aria-busy="true"]{opacity:.6;pointer-events:none}
+  .dbx-note{margin:2px 0 0;font-size:12px;color:#6b726c;text-align:center}
+  .dbx-mini{display:grid;gap:3px;margin:14px 0 0;padding:13px 14px;border-radius:8px;text-align:center;color:#F4F3F0;
+    background:radial-gradient(80% 180% at 80% 140%,rgba(225,189,92,.38),rgba(225,189,92,0) 60%),#0e0f0e}
+  .dbx-mini b{text-wrap:balance;font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-size:17px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#EDD27C}
+  .dbx-mini small{font-size:12.5px;color:rgba(244,243,240,.78)}
+  /* where it sits */
+  .dbx-top .dbx{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .dbx-cartwrap{margin-top:10px}.dbx-cartwrap .dbx{padding-left:22px;padding-right:22px}
+  @media (min-width:768px){
+    .dbx.is-wide{grid-template-columns:minmax(0,auto) minmax(260px,400px);justify-content:center;align-items:center;column-gap:56px;padding-top:16px;padding-bottom:12px}
+    .dbx-top .dbx.is-wide{padding-left:24px;padding-right:24px}
+    .dbx.is-wide .dbx-t{font-size:26px}
+    .dbx.is-wide .dbx-bar{padding-top:14px}
+    .dbx.is-wide .dbx-open{grid-column:1 / -1;justify-self:center}
+  }
+  @media (max-width:380px){ .dbx-t{font-size:19px} .dbx-cp b{font-size:12.5px} }
+  /* bag lines: clubs on the BF page's dark studio field, cropped from the top so the shaft leaves the tile; gear on the warm tile */
+  .cd-line .ph{background:#ECE9E2}
+  .cd-line .ph.is-club{background:radial-gradient(70% 60% at 50% 30%,rgba(225,189,92,.24),rgba(225,189,92,0) 70%),#121312}
+  .cd-line .ph.is-club img{object-fit:cover;object-position:50% 0;padding:0;mix-blend-mode:normal}
+  /* bag lines as cards on a soft floor (Takomo's are white cards with a shadow), only while the deal runs */
+  html[data-deal="on"] #cd .cd-body{background:#F1EFEA;padding:12px 12px 6px}
+  html[data-deal="on"] #cd .cd-line{margin:0 0 8px;padding:10px 12px 10px 10px;border:0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(23,20,15,.06),0 8px 18px rgba(23,20,15,.07)}
+  html[data-deal="on"] #cd .cd-line .ph{border-radius:8px}
+  #cd .cd-line.is-freew{box-shadow:0 0 0 1.5px #C29A2B,0 8px 18px rgba(194,154,43,.18)}
+  .freew-tag{display:inline-block;margin:0 0 4px;padding:3px 7px;border-radius:4px;background-image:var(--lg-foil,linear-gradient(90deg,#C29A2B,#EDD27C));color:#0B1911;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .freew-ch{display:block;margin-top:4px;padding:4px 0;border:0;background:none;color:rgba(11,25,17,.7);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+  .cd-line.is-freew .pr em{display:block;font-style:normal;font-weight:800;color:#1d6b3e;text-transform:uppercase}
+  .cd-disc{display:flex;justify-content:space-between;margin:0 0 4px;font-size:14px;font-weight:600;color:#1d6b3e}
+  .cd-disc[hidden],html:not([data-deal="on"]) .cd-disc{display:none}
+  html[data-deal="on"] #cd .cd-save{display:none}
+  .dbx-howp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(14,15,14,.6)}
+  .dbx-howp[hidden]{display:none}
+  .dbx-howp-in{position:relative;width:100%;max-width:460px;max-height:92vh;overflow:auto;padding:26px 22px 22px;border-radius:16px 16px 0 0;color:#F4F3F0;
+    background:radial-gradient(80% 60% at 85% 110%,rgba(225,189,92,.34),rgba(225,189,92,0) 60%),#0e0f0e;animation:dbxUp .28s cubic-bezier(.2,.8,.2,1)}
+  @media (prefers-reduced-motion:reduce){.dbx-howp-in{animation:none}}
+  @media (min-width:768px){ .dbx-howp{align-items:center} .dbx-howp-in{border-radius:16px;padding:32px 30px 28px} }
+  .dbx-howp-in .dbx-x{position:absolute;right:8px;top:8px;color:#F4F3F0}
+  .dbx-howp-in .dbx-k{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#EDD27C}
+  .dbx-howp-in h2{margin:8px 0 18px;font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-size:34px;font-weight:800;line-height:1;text-transform:uppercase;color:#fff}
+  .dbx-howp-in h2 b{color:#EDD27C;font-weight:900}
+  .dbx-howp-in ol{display:grid;gap:14px;margin:0 0 18px;padding:0;list-style:none}
+  .dbx-howp-in li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:14px;line-height:1.45;color:rgba(244,243,240,.8)}
+  .dbx-howp-in li > b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid #EDD27C;color:#EDD27C;font-size:14px}
+  .dbx-howp-in li strong{display:block;color:#fff;font-size:15px}
+  .dbx-howp-eg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+  .dbx-howp-eg span{display:grid;gap:2px;padding:12px;border-radius:10px;background:rgba(255,255,255,.07);font-variant-numeric:tabular-nums}
+  .dbx-howp-eg small{font-size:12px;color:rgba(244,243,240,.7)}
+  .dbx-howp-eg b{font-size:24px;font-weight:800;color:#EDD27C}
+  .dbx-howp-eg s{font-size:12px;color:rgba(244,243,240,.5)}
+  .dbx-howp-fine{margin:0 0 4px;font-size:12.5px;line-height:1.5;color:rgba(244,243,240,.66)}
+  .dbx-howp-in .dbx-add{display:grid;place-items:center;width:100%;text-decoration:none}
+  /* bag add-ons */
+  #cd-deal-ups{display:grid;gap:8px;margin:14px 0 4px}
+  .dbu-hd{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(11,25,17,.6)}
+  .dbu{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--lg-rule,#E3E0D8);border-radius:8px;background:#fff}
+  .dbu.is-3rd{border-color:var(--lg-gold,#C29A2B);background:linear-gradient(0deg,rgba(194,154,43,.07),rgba(194,154,43,.07)),#fff}
+  .dbu img{width:52px;height:52px;object-fit:contain;border-radius:6px;background:var(--lg-tile,#F4F2EE)}
+  .dbu img.is-club{object-fit:cover;object-position:50% 0;background:#121312}
+  html[data-deal="on"] #cd .dbu{border:0;border-radius:12px;box-shadow:0 1px 2px rgba(23,20,15,.06),0 8px 18px rgba(23,20,15,.07)}
+  html[data-deal="on"] #cd .dbu.is-3rd{box-shadow:0 0 0 1.5px #C29A2B,0 8px 18px rgba(194,154,43,.16)}
+  .dbu.is-3rd .dbu-add{min-width:92px}
+  .dbu-bd{display:grid;gap:2px;min-width:0;font-size:13px;line-height:1.3}
+  .dbu-bd b{font-weight:700}
+  .dbu-bd span{color:rgba(11,25,17,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dbu-bd .dbu-pr{color:var(--lg-ink,#0B1911);font-weight:700}
+  .dbu-bd .dbu-pr s{margin-left:5px;color:rgba(11,25,17,.4);font-weight:500}
+  .dbu-bd .dbu-tag{color:var(--lg-gold-tx,#8A6A1C);font-weight:700}
+  .dbu-sw{display:flex;gap:6px;margin-top:3px}
+  .dbu-sw button{width:20px;height:20px;padding:0;border-radius:50%;border:1.5px solid transparent;box-shadow:inset 0 0 0 2px #fff;cursor:pointer;background-size:cover;background-position:center}
+  .dbu-sw button[aria-pressed="true"]{border-color:var(--lg-ink,#0B1911)}
+  .dbu-add{display:grid;place-items:center;min-width:64px;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--lg-ink,#0B1911);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .dbu.is-3rd .dbu-add{background-image:var(--lg-foil,linear-gradient(90deg,#C29A2B,#EDD27C));background-origin:border-box;border:0;color:var(--lg-ink,#0B1911)}
+  .dbu-add[aria-busy="true"]{opacity:.6;pointer-events:none}
+  .dbu-alt{display:block;padding:4px 2px 0;font-size:13px;font-weight:600;color:var(--lg-ink,#0B1911);text-decoration:underline;text-underline-offset:3px}
+  .dbx-keep-h{margin:14px 0 6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E6C767}
+  .dbx .dbx-keep{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;font-size:14px;line-height:1.3;color:rgba(244,243,240,.72)}
+  .dbx .dbx-keep li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid rgba(255,255,255,.1)}
+  .dbx .dbx-keep li:first-child{border-top:0;background:rgba(230,199,103,.1)}
+  .dbx .dbx-keep span{display:grid;gap:1px;min-width:0}
+  .dbx .dbx-keep b{color:#F4F3F0;font-weight:700}
+  .dbx .dbx-keep a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  .dbx .dbx-keep em{font-style:normal;text-align:right;white-space:nowrap;font-size:11px;letter-spacing:.04em;color:rgba(244,243,240,.6);display:grid}
+  .dbx .dbx-keep em strong{font-size:18px;font-weight:800;color:#E6C767;letter-spacing:0}
+  .dbu-go{grid-template-columns:minmax(0,1fr) auto;text-decoration:none;color:inherit}
+  .dbx-lad{display:grid;gap:10px;margin:0 0 16px}
+  .dbx-lad-r{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:12px;background:rgba(255,255,255,.07);font-size:14px;line-height:1.45;color:rgba(244,243,240,.8)}
+  .dbx-lad-r.is-top{background:rgba(230,199,103,.14);box-shadow:inset 0 0 0 1.5px #C29A2B}
+  .dbx-lad-r > b{display:grid;justify-items:center;font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-size:40px;font-weight:900;line-height:.9;color:#EDD27C}
+  .dbx-lad-r > b small{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-variation-settings:"wdth" 100}
+  .dbx-lad-r strong{display:block;color:#fff;font-size:17px}
+  .dbx-k .dbx-how.is-k{margin-left:8px;vertical-align:middle;letter-spacing:0;text-transform:none;font-weight:600}
+  .dbx-k .dbx-how.is-k span{font-size:12px}
+  .dbu-ch{color:inherit;font-size:12px;text-decoration:underline}
+  @media (max-width:380px){ .db-lab small{font-size:10.5px} .db-t{font-size:14px} }
+</style>
+<script src="{{ 'lg-dealbar.js' | asset_url }}" defer></script>

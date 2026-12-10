@@ -1,0 +1,164 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "theme.legacy",
+  "order": [
+    "zp-product-header-content",
+    "main",
+    "product-recommendations",
+    "newsletter",
+    "zp-product-footer-content"
+  ],
+  "sections": {
+    "main": {
+      "block_order": [
+        "vendor",
+        "title",
+        "caption",
+        "product-rating",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "share",
+        "judge_me_reviews_preview_badge_EintYY"
+      ],
+      "blocks": {
+        "buy_buttons": {
+          "settings": {
+            "show_dynamic_checkout": true
+          },
+          "type": "buy_buttons"
+        },
+        "caption": {
+          "settings": {
+            "text": "{{ product.metafields.descriptors.subtitle.value }}",
+            "text_style": "subtitle"
+          },
+          "type": "text"
+        },
+        "description": {
+          "settings": {},
+          "type": "description"
+        },
+        "judge_me_reviews_preview_badge_EintYY": {
+          "settings": {},
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8"
+        },
+        "price": {
+          "settings": {},
+          "type": "price"
+        },
+        "product-rating": {
+          "settings": {},
+          "type": "rating"
+        },
+        "quantity_selector": {
+          "settings": {},
+          "type": "quantity_selector"
+        },
+        "share": {
+          "settings": {
+            "share_label": "Share"
+          },
+          "type": "share"
+        },
+        "title": {
+          "settings": {},
+          "type": "title"
+        },
+        "variant_picker": {
+          "settings": {
+            "picker_type": "button"
+          },
+          "type": "variant_picker"
+        },
+        "vendor": {
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          },
+          "type": "text"
+        }
+      },
+      "settings": {
+        "enable_sticky_info": true,
+        "enable_video_looping": false,
+        "gallery_layout": "thumbnail",
+        "hide_variants": false,
+        "media_position": "left",
+        "media_size": "medium",
+        "mobile_thumbnails": "hide",
+        "padding_bottom": 12,
+        "padding_top": 36
+      },
+      "type": "main-product"
+    },
+    "newsletter": {
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email-form"
+      ],
+      "blocks": {
+        "email-form": {
+          "settings": {},
+          "type": "email_form"
+        },
+        "heading": {
+          "settings": {
+            "heading": "SUBSCRIBE TO OUR EMAILS",
+            "heading_size": "h1"
+          },
+          "type": "heading"
+        },
+        "paragraph": {
+          "settings": {
+            "text": "<p>Be the first to know about new collections and exclusive offers.</p>"
+          },
+          "type": "paragraph"
+        }
+      },
+      "settings": {
+        "color_scheme": "accent-1",
+        "full_width": true,
+        "padding_bottom": 40,
+        "padding_top": 40
+      },
+      "type": "newsletter"
+    },
+    "product-recommendations": {
+      "settings": {
+        "color_scheme": "background-1",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "heading": "YOU MAY ALSO LIKE",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "padding_bottom": 0,
+        "padding_top": 0,
+        "products_to_show": 4,
+        "show_rating": false,
+        "show_secondary_image": true,
+        "show_vendor": false
+      },
+      "type": "product-recommendations"
+    },
+    "zp-product-footer-content": {
+      "settings": {},
+      "type": "product-footer-content-zipifypages"
+    },
+    "zp-product-header-content": {
+      "settings": {},
+      "type": "product-header-content-zipifypages"
+    }
+  }
+}

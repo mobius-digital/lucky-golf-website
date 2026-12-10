@@ -1,0 +1,78 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "order": [
+    "banner",
+    "product-grid",
+    "newsletter"
+  ],
+  "sections": {
+    "banner": {
+      "settings": {
+        "color_scheme": "background-1",
+        "show_collection_description": true,
+        "show_collection_image": false
+      },
+      "type": "main-collection-banner"
+    },
+    "newsletter": {
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email-form"
+      ],
+      "blocks": {
+        "email-form": {
+          "settings": {},
+          "type": "email_form"
+        },
+        "heading": {
+          "settings": {
+            "heading": "SUBSCRIBE TO OUR EMAILS",
+            "heading_size": "h1"
+          },
+          "type": "heading"
+        },
+        "paragraph": {
+          "settings": {
+            "text": "<p>Be the first to know about new collections and exclusive offers.</p>"
+          },
+          "type": "paragraph"
+        }
+      },
+      "settings": {
+        "color_scheme": "accent-1",
+        "full_width": true,
+        "padding_bottom": 40,
+        "padding_top": 40
+      },
+      "type": "newsletter"
+    },
+    "product-grid": {
+      "settings": {
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "enable_filtering": false,
+        "enable_quick_add": false,
+        "enable_sorting": true,
+        "filter_type": "drawer",
+        "image_ratio": "adapt",
+        "padding_bottom": 0,
+        "padding_top": 0,
+        "products_per_page": 16,
+        "show_rating": true,
+        "show_secondary_image": true,
+        "show_vendor": false
+      },
+      "type": "main-collection-product-grid"
+    }
+  },
+  "layout": "theme.legacy"
+}

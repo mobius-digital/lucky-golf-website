@@ -1,0 +1,25 @@
+ok lk-blade 390 9
+ok tk-blade 390 12
+ok s70-blade 390 0
+ok x-blade 390 13
+ok lk-mallet 390 9
+ok tk-mallet 390 12
+ok s70-mallet 390 0
+ok x-mallet 390 4
+ok lk-carver 390 10
+ERR tk-carver 390 Page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  -
+ok s70-carver 390 0
+ok x-carver 390 6
+ok lk-stryker 390 9
+ok tk-stryker 390 11
+ok s70-stryker 390 0
+ok x-stryker 390 5
+ok lk-havoc 390 3
+ok tk-havoc 390 12
+ok s70-havoc 390 0
+ok x-havoc 390 5
+ok lk-irons 390 3

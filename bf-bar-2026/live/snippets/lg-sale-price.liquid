@@ -1,0 +1,33 @@
+{%- comment -%} A card's price with the club sale on it: "$169 <s>$219</s>" in the stage that has one, the usual price otherwise.
+  {% render 'lg-sale-price', product: p, price: price %} (price = the card's own price html). Stryker and Eclipse only. {%- endcomment -%}
+{%- liquid
+  assign t = product.type | downcase
+  assign k = ''
+  if settings.sale_on and settings.cs_on
+    if t contains 'hybrid'
+      assign k = 'hybrid'
+    elsif t contains 'putter'
+      assign k = 'putter'
+    endif
+  endif
+-%}
+{%- if k == '' -%}{{ price }}{%- else -%}
+  {%- liquid
+    assign kw = 'sale_' | append: k | append: '_was'
+    assign ke = 'sale_' | append: k | append: '_eb'
+    assign kb = 'sale_' | append: k | append: '_bf'
+    assign was = settings[kw] | times: 100
+    assign e_c = settings[ke] | times: 100
+    assign b_c = settings[kb] | times: 100
+    if product.price > was
+      assign was = product.price
+    endif
+    if e_c > product.price
+      assign e_c = product.price
+    endif
+    if b_c > product.price
+      assign b_c = product.price
+    endif
+  -%}
+  <span class="lg-sale" data-sale-show="eb">{{ e_c | money_without_trailing_zeros }}<s>{{ was | money_without_trailing_zeros }}</s></span><span class="lg-sale" data-sale-show="bf">{{ b_c | money_without_trailing_zeros }}<s>{{ was | money_without_trailing_zeros }}</s></span><span data-sale-show="off">{{ price }}</span>
+{%- endif -%}

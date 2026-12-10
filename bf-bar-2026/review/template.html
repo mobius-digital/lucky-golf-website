@@ -1,0 +1,163 @@
+<title>Lucky BF Deal Bar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* Layout: one column. Answers first (the side-by-side verdict), then Takomo | Lucky pairs per width, then the free wedge maths, then every rebuilt state. */
+:root{--bg:#F5F4F0;--paper:#FFFFFF;--ink:#0B1911;--mute:#5D6660;--line:#E1DED6;--gold:#8A6A1C;--goldhi:#C29A2B;--tk:#E8590C;--band:#0e0f0e;--good:#2E6B3F;--bad:#A3361F;
+  --disp:"Archivo","Arial Narrow",Arial,sans-serif;--body:"Archivo",system-ui,-apple-system,Segoe UI,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0D110E;--paper:#161C18;--ink:#ECEAE3;--mute:#A2A99F;--line:#2A322C;--gold:#E2C066;--goldhi:#E2C066;--tk:#FF8A4C;--good:#8FC3A0;--bad:#E58A74;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D110E;--paper:#161C18;--ink:#ECEAE3;--mute:#A2A99F;--line:#2A322C;--gold:#E2C066;--goldhi:#E2C066;--tk:#FF8A4C;--good:#8FC3A0;--bad:#E58A74;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:34px}
+h1,h2{font-family:var(--disp);font-stretch:62%;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,8vw,60px);font-weight:900}
+h2{font-size:30px;font-weight:850}
+h3{margin:0 0 12px;font-size:17px;font-weight:700;text-wrap:balance}
+.eye{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+p{margin:0;max-width:70ch}
+.sec{display:grid;gap:14px}
+.test{background:var(--band);color:#F3EEDC;border-radius:14px;padding:18px;display:grid;gap:8px}
+.test a{color:#EDD27C;word-break:break-all;font-weight:700}
+.test small{color:#CFC8B2}
+.qa{display:grid;gap:10px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.q > b{grid-column:1/-1;font-size:16px}
+.q div{min-width:0;font-size:14.5px}
+.q div i{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.q .t i{color:var(--tk)} .q .o i{color:var(--mute)} .q .n i{color:var(--gold)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+td.y{color:var(--good);font-weight:800;white-space:nowrap} td.no{color:var(--bad);font-weight:800;white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs a{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.w{display:grid;gap:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;align-content:start;min-width:0}
+figure.is-tk{border-top:4px solid var(--tk)} figure.is-us{border-top:4px solid var(--goldhi)}
+figure img{display:block;width:100%;max-height:520px;object-fit:cover;object-position:top}
+.grid figure img{height:340px}
+figure.miss{min-height:140px;place-items:center;color:var(--mute);text-align:center}
+figcaption{font-size:12.5px;padding:7px 9px;color:var(--mute)}
+.n{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:999px;background:var(--goldhi);color:#0B1911;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px}
+.copy{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px}
+.copy .ln{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:14.5px}
+.copy .ln span:first-child{color:var(--mute);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+a:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.g3{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+<header style="display:grid;gap:10px">
+  <div class="eye">Lucky Golf · Black Friday site · preview v7.5 · round 4, Nov 18 · not published</div>
+  <h1>One deal, said one way</h1>
+  <p>Everything now says the same thing: free wedge with 3 clubs ($100 off), $50 off 2 clubs, ships free over $145. One black band with a gold glow sits at the top of the bag and under the header on club pages, the Black Friday page and the early access page.</p>
+  <ul style="margin:0;padding-left:20px;display:grid;gap:4px;max-width:70ch">
+    <li><b>Top strip</b>: bigger and two lines, like Takomo's. "Black Friday · Free wedge with 3 clubs", then "Ships free over $145 · $50 off 2 clubs · Free wedge 3 clubs ($100 off)". The phone drops the shipping part so it stays two lines.</li>
+    <li><b>Three tiers on one bar</b>: Ships free ($145), $50 off (2 clubs), Free wedge (3 clubs), all gold. Free shipping is the first step because a $99 wedge alone doesn't reach $145, and any 2 clubs do. It isn't a new deal. It's the rule we already run, now on the bar.</li>
+    <li><b>Free wedge, Takomo's way</b>: at 2 clubs the bag shows "Pick your free wedge ($100 off at 3 clubs)" with two SELECT cards (Gold: free, Black: +$20). SELECT opens a sheet where they pick finish, hand and loft and grind, then "Add free wedge". Nothing is picked for them.</li>
+    <li><b>Gold glow</b> behind the band, the box under the price and the bag band, like Takomo's orange one on desktop.</li>
+    <li>Still in from round 3: relit club shots with the shaft running out of the frame, dark polos, hats and accessories on one warm tile, and plain deal names in the bag.</li>
+  </ul>
+</header>
+
+<section class="test">
+  <div class="eye" style="color:#EDD27C">Test it on your phone</div>
+  <a href="https://lucky-wedges.myshopify.com/products/lucky-golf-lgw02-gold?preview_theme_id=172264259861&amp;deal=on">lucky-wedges.myshopify.com/products/lucky-golf-lgw02-gold?preview_theme_id=172264259861&amp;deal=on</a>
+  <small>"deal=on" switches the bar on early (preview only). For the real Black Friday money in the cart, open luckygolf.com/discount/LUCKYMAIL first: that code is live and takes the same $50 / $100. Without it the cart takes Early Black Friday's $20 / $50 until Nov 20.</small>
+</section>
+
+<section class="sec">
+  <h2>Takomo vs ours, answered</h2>
+  <div class="qa">
+    <div class="q"><b>One bar or three?</b>
+      <div class="t"><i>Takomo</i>One bar. Checkpoints at $777, $888 and $999, a pill riding the end of the fill with the cart total, and "One free gift: wedge or putter or wood" under it with locks.</div>
+      <div class="o"><i>Our first build</i>Three separate short bars (shipping, $50, $100). Reads as three things.</div>
+      <div class="n"><i>Rebuilt</i>One bar, three checkpoints: ships free ($145), $50 off (2 clubs), free wedge (3 clubs). Gold labels, a gold pill with the club count.</div></div>
+    <div class="q"><b>Where does it sit?</b>
+      <div class="t"><i>Takomo</i>Cart: a black band at the very top. Product page: a full-width black band under the header, above the photos (one row on iPad and desktop), plus a black "Add this item to unlock your free wood" box under the price. Not sticky: only the header stays.</div>
+      <div class="o"><i>Our first build</i>A white card inside the buy box above Add to bag, and under the shipping line in the bag.</div>
+      <div class="n"><i>Rebuilt</i>Same places as Takomo: top of the bag, full width under the header on club pages, a black box under the price. Not sticky, like theirs.</div></div>
+    <div class="q"><b>White or black on top?</b>
+      <div class="t"><i>Takomo</i>Black announcement strip, white logo header, black deal band, orange accents.</div>
+      <div class="o"><i>Ours</i>Green strip and green header (Lucky's brand, kept), black band, gold accents. During VIP early access the top strip now shows the Black Friday deal too.</div>
+      <div class="n"><i>Call</i>Keep the green header. The black band with gold does the same job as Takomo's black with orange.</div></div>
+    <div class="q"><b>Spacing and type</b>
+      <div class="t"><i>Takomo</i>Condensed italic caps, tight band (about 110px on a phone), 14px side margins, big orange pill.</div>
+      <div class="o"><i>Our first build</i>Sentence case, 15px, a lot of grey, no weight. Looked like a form, not a deal.</div>
+      <div class="n"><i>Rebuilt</i>Archivo condensed caps (Lucky's brand font), gold on black, about 120px tall on a phone, the pill and locks in the same spots as theirs.</div></div>
+    <div class="q"><b>What's better on theirs</b>
+      <div class="t"><i>Takomo</i>The free club shows as its own FREE line in the cart, because their discount sets that item to $0. Once you're unlocked, a row of SELECT and LOCKED cards shows what the next tier gets you.</div>
+      <div class="o"><i>Us</i>Our discount spreads the $100 across the 3 clubs ($65.66 / $65.67 / $65.67), in the bag and in checkout. A $0 wedge line needs a discount change, so not this Black Friday.</div>
+      <div class="n"><i>Fix later</i>Build the $0 free-wedge line for the Dec 3-14 free-wedge test (option B). That one needs the function change anyway.</div></div>
+    <div class="q"><b>What's better on ours</b>
+      <div class="t"><i>Takomo</i>Dollar targets ($777) make you do maths. No shipping nudge, no add-ons.</div>
+      <div class="o"><i>Ours</i>Counts clubs, which is how people buy ours ($99 to $249 a club). Free shipping is on the bar. Towel and divot tool cards push small bags to $145.</div>
+      <div class="n"><i>Keep</i>All of it. The pick sheet now works like theirs.</div></div>
+  </div>
+  <div class="tabs"><a href="#w375">Phone 375</a><a href="#w768">iPad 768</a><a href="#w1280">Desktop 1280</a><a href="#wedge">Free wedge</a><a href="#deals">Other deals</a><a href="#rebuilt">Every state</a></div>
+</section>
+
+<section class="sec">
+  <h2>Side by side</h2>
+  <p>Orange top edge = Takomo today (their Black Friday is live). Gold = our rebuild on the preview. Takomo's cart is in dollars, so their states are by cart value; ours are by clubs.</p>
+  {{SIDES}}
+  <h3>Takomo, Nov 17 (the pick sheet and the after-pick fold)</h3>
+  <div class="grid g3">{{OLD}}</div>
+</section>
+
+<section class="sec" id="wedge">
+  <h2>The free wedge, honestly</h2>
+  <p>At 2 clubs the top of the bag shows two SELECT cards, like Takomo's unlocked row. SELECT opens "Pick your free wedge": finish, hand, loft and grind, then Add free wedge. The $100 for 3 clubs then replaces the $50 for 2.</p>
+  <div class="copy">
+    <div class="ln"><span>Band</span><span>$50 off ✓ Add a 3rd club: free wedge.</span></div>
+    <div class="ln"><span>Row title</span><span>Pick your free wedge ($100 off at 3 clubs)</span></div>
+    <div class="ln"><span>Cards</span><span>Carver 02 Gold · Free · Select / Carver 02 Black · +$20 · Select</span></div>
+    <div class="ln"><span>Sheet</span><span>Carver 02 Gold · Free <s>$99</s> $100 off at 3 clubs · Finish · Hand · Loft &amp; grind · Add free wedge</span></div>
+    <div class="ln"><span>After</span><span>Your free wedge ✓ $100 off your 3 clubs. Ships free.</span></div>
+  </div>
+  <p>Why it's true: the $100 off at 3 clubs is a whole $99 Carver, which is what the BF page already calls the free wedge. The black one is $119, so it shows +$20, not free. The bag total shows what they pay: 2 Carvers $148, 3 Carvers $197.</p>
+  <p>Why not a $0 line like Takomo's: the discount splits the $100 across all 3 clubs, and checkout shows the same split. A bag line reading $0 would disagree with checkout. That needs a discount change, and the deal is locked.</p>
+  {{MATH}}
+</section>
+
+<section class="sec" id="deals">
+  <h2>Other things Takomo runs</h2>
+  <div class="tbl"><table>
+    <tr><th>Takomo</th><th>Copy it?</th><th>Why</th></tr>
+    <tr><td>Higher tiers: free putter at $888, free wood at $999</td><td class="no">No</td><td>Only 1.3% of our club orders have 4+ clubs. The 3rd club is the step that matters.</td></tr>
+    <tr><td>Black strip on every page stating the deal</td><td class="y">Yes, done</td><td>Ours shows it from Thu 6pm. Now VIPs also see it Tue to Thu.</td></tr>
+    <tr><td>"Add this item to unlock your free ..." box under the price</td><td class="y">Yes, done</td><td>Changes per bag: "Add this club to unlock $50 off" up to "Add this one: it's your free wedge".</td></tr>
+    <tr><td>SELECT / LOCKED cards in the cart</td><td class="y">Yes, as one card</td><td>We have one free item (the wedge), so one "Get your free wedge" card. LOCKED cards would only tease tiers we don't run.</td></tr>
+    <tr><td>Band folds to one line after the pick</td><td class="y">Yes, done</td><td>At 3 clubs: "Your free wedge ✓ $100 off 3 clubs."</td></tr>
+    <tr><td>Free club as its own $0 line</td><td class="no">Not for BF</td><td>Needs a discount change. Do it for the Dec 3-14 free-wedge test.</td></tr>
+    <tr><td>Countdown in the BF hero ("11 days 16 hours")</td><td class="y">Already</td><td>Our BF page and the top strip count down to Monday.</td></tr>
+    <tr><td>Combos "we did the math" that hit each tier</td><td class="y">Already</td><td>"Combos most golfers buy" on our BF page.</td></tr>
+    <tr><td>FAQ: gift cards and tax don't count toward the tier</td><td class="y">Yes, small</td><td>Add one line: "Only clubs count. Gear, gift cards and shipping don't." For the BF page session to place.</td></tr>
+    <tr><td>Pick sheet for the free club (hand, loft)</td><td class="no">No</td><td>Ours is one tap with smart defaults and a Change link. Fewer taps.</td></tr>
+    <tr><td>0% APR line under the price</td><td class="no">No</td><td>At $99 to $249 a club, monthly payments aren't the blocker. Shop Pay offers them at checkout anyway.</td></tr>
+  </table></div>
+</section>
+
+<section class="sec" id="rebuilt">
+  <h2>Every state, rebuilt</h2>
+  {{REBUILT}}
+  <h3>Under the price, and the early access page</h3>
+  {{PRICE}}
+</section>
+
+<section class="sec">
+  <h2>Mon Nov 23 night (unchanged)</h2>
+  <ol style="margin:0;padding-left:20px;display:grid;gap:6px;max-width:70ch">
+    <li>Copy any live-theme edits made since Nov 18 into v7.5.</li>
+    <li>Take the bf-gift tag off the 7 towel and divot products, the same night as the publish.</li>
+    <li>You publish v7.5 (the black putters need it too).</li>
+    <li>Phone checks: the postcard link still gets the towel and divot free. 2 Carvers on early access = $50 off and no free towel. Select, pick a loft, Add free wedge = 3 clubs and $100 off in checkout.</li>
+  </ol>
+  <p style="color:var(--mute);font-size:14px">The bar turns itself on: VIPs Tue 8am CT, everyone Thu 6pm CT, off Nov 30 11:59pm CT. No discount was touched.</p>
+</section>
+
+<details class="sec"><summary style="cursor:pointer;font-weight:700">The first build, for reference</summary>{{V1}}</details>
+</div>

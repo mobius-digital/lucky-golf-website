@@ -1,0 +1,80 @@
+<title>Lucky BF Deal Bar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* Layout: one column; test link + checklist up top, then the four bar states as rows of shots, then the two pages. */
+:root{--bg:#F5F4F0;--paper:#FFFFFF;--ink:#0B1911;--mute:#5D6660;--line:#E1DED6;--gold:#8A6A1C;--goldhi:#C29A2B;--green:#0E2A1B;
+  --disp:"Archivo","Arial Narrow",Arial,sans-serif;--body:"Archivo",system-ui,-apple-system,Segoe UI,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0D110E;--paper:#161C18;--ink:#ECEAE3;--mute:#A2A99F;--line:#2A322C;--gold:#E2C066;--goldhi:#E2C066;--green:#0E2A1B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D110E;--paper:#161C18;--ink:#ECEAE3;--mute:#A2A99F;--line:#2A322C;--gold:#E2C066;--goldhi:#E2C066;--green:#0E2A1B;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:30px}
+h1,h2{font-family:var(--disp);font-stretch:62%;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,8vw,60px);font-weight:900}
+h2{font-size:28px;font-weight:850}
+h3{margin:0 0 12px;font-size:17px;font-weight:700;text-wrap:balance}
+.eye{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+p{margin:0;max-width:68ch}
+.test{background:var(--green);color:#F3EEDC;border-radius:14px;padding:18px;display:grid;gap:10px}
+.test a{color:#EDD27C;word-break:break-all;font-weight:700}
+.test small{color:#CFC8B2}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.box ul,.box ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.n{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:999px;background:var(--goldhi);color:#0B1911;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px}
+.st{display:grid}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;align-content:start;min-width:0}
+figure img{display:block;width:100%;height:340px;object-fit:cover;object-position:top}
+figure.miss{min-height:120px;place-items:center;color:var(--mute)}
+figcaption{font-size:12px;padding:7px 9px;color:var(--mute)}
+a:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+<header style="display:grid;gap:10px">
+  <div class="eye">Lucky Golf · Black Friday site · preview theme v7.5 · not published</div>
+  <h1>The deal bar is built</h1>
+  <p>$50 off 2 clubs, $100 off 3, free shipping at $145. It sits in the bag, on every club page, on the Black Friday page and on the early access page. No free towel or divot tool with clubs anywhere; they're one-tap add-ons in the bag now.</p>
+</header>
+
+<section class="test">
+  <div class="eye" style="color:#EDD27C">Test it on your phone</div>
+  <a href="https://lucky-wedges.myshopify.com/products/lucky-golf-lgw02-gold?preview_theme_id=172264259861&amp;deal=on">lucky-wedges.myshopify.com/products/lucky-golf-lgw02-gold?preview_theme_id=172264259861&amp;deal=on</a>
+  <small>"deal=on" switches the bar on early, preview only. Till Nov 20 the cart still takes off the live Early Black Friday money ($20 / $50), so the cart total won't match the bar yet. Then try the bag, the BF page and /pages/early-access?ea=early.</small>
+</section>
+
+<div class="cols">
+  <div class="box">
+    <h2>What's in</h2>
+    <ul>
+      <li>Bar with 3 steps: ships free, $50 off, $100 off. Lock until earned, gold tick after.</li>
+      <li>Club page: gold = your bag now, grey stripes = with this club added, plus one line ("Add this to unlock $50 off.").</li>
+      <li>Bag at 2 clubs: "Add a 3rd wedge" card, $49 with the $99 struck. One tap adds a gold Carver, same hand, a loft they don't have yet. "Change" opens the Carver page.</li>
+      <li>Towel and divot tool cards with colour dots, one tap to add, "$46 to free shipping" above them. They hide once one is in the bag.</li>
+      <li>Free towel + divot auto-add is gone. Postcard gifts still go in.</li>
+      <li>14 copy lines fixed on the BF page, club pages and FAQ.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>Mon Nov 23 night</h2>
+    <ol>
+      <li>Copy any live-theme edits made since Nov 18 into v7.5 (live was ahead of v7.5; already synced once).</li>
+      <li>Take the bf-gift tag off the 7 towel and divot products, same night as the publish.</li>
+      <li>You publish v7.5 (the black putters need it too).</li>
+      <li>Phone checks: postcard link gets towel + divot free, 2 Carvers on early access = $50 off and no free towel, 3rd wedge tap = $100 off.</li>
+    </ol>
+    <p style="color:var(--mute);font-size:14px">The bar turns itself on: VIPs Tue 8am CT, everyone Thu 6pm CT, off Nov 30 11:59pm CT. No discount was touched.</p>
+  </div>
+</div>
+
+<h2>Every state, three screens</h2>
+<section class="st"><h3><span class="n">0 clubs</span> Black Friday: $50 off 2 clubs, $100 off 3.</h3><div class="grid"><figure><a href="img/375-club-page-0clubs.webp"><img src="img/375-club-page-0clubs.webp" alt="Phone 375 · club page" loading="lazy"></a><figcaption>Phone 375 · club page</figcaption></figure><figure><a href="img/375-bag-0clubs.webp"><img src="img/375-bag-0clubs.webp" alt="Phone 375 · bag" loading="lazy"></a><figcaption>Phone 375 · bag</figcaption></figure><figure><a href="img/768-club-page-0clubs.webp"><img src="img/768-club-page-0clubs.webp" alt="iPad 768 · club page" loading="lazy"></a><figcaption>iPad 768 · club page</figcaption></figure><figure><a href="img/768-bag-0clubs.webp"><img src="img/768-bag-0clubs.webp" alt="iPad 768 · bag" loading="lazy"></a><figcaption>iPad 768 · bag</figcaption></figure><figure><a href="img/1280-club-page-0clubs.webp"><img src="img/1280-club-page-0clubs.webp" alt="Desktop 1280 · club page" loading="lazy"></a><figcaption>Desktop 1280 · club page</figcaption></figure><figure><a href="img/1280-bag-0clubs.webp"><img src="img/1280-bag-0clubs.webp" alt="Desktop 1280 · bag" loading="lazy"></a><figcaption>Desktop 1280 · bag</figcaption></figure></div></section>
+<section class="st"><h3><span class="n">1 club</span> Add a 2nd club: $50 off.</h3><div class="grid"><figure><a href="img/375-club-page-1clubs.webp"><img src="img/375-club-page-1clubs.webp" alt="Phone 375 · club page" loading="lazy"></a><figcaption>Phone 375 · club page</figcaption></figure><figure><a href="img/375-bag-1clubs.webp"><img src="img/375-bag-1clubs.webp" alt="Phone 375 · bag" loading="lazy"></a><figcaption>Phone 375 · bag</figcaption></figure><figure><a href="img/768-club-page-1clubs.webp"><img src="img/768-club-page-1clubs.webp" alt="iPad 768 · club page" loading="lazy"></a><figcaption>iPad 768 · club page</figcaption></figure><figure><a href="img/768-bag-1clubs.webp"><img src="img/768-bag-1clubs.webp" alt="iPad 768 · bag" loading="lazy"></a><figcaption>iPad 768 · bag</figcaption></figure><figure><a href="img/1280-club-page-1clubs.webp"><img src="img/1280-club-page-1clubs.webp" alt="Desktop 1280 · club page" loading="lazy"></a><figcaption>Desktop 1280 · club page</figcaption></figure><figure><a href="img/1280-bag-1clubs.webp"><img src="img/1280-bag-1clubs.webp" alt="Desktop 1280 · bag" loading="lazy"></a><figcaption>Desktop 1280 · bag</figcaption></figure></div></section>
+<section class="st"><h3><span class="n">2 clubs</span> $50 off ✓ Add a 3rd wedge for $49.</h3><div class="grid"><figure><a href="img/375-club-page-2clubs.webp"><img src="img/375-club-page-2clubs.webp" alt="Phone 375 · club page" loading="lazy"></a><figcaption>Phone 375 · club page</figcaption></figure><figure><a href="img/375-bag-2clubs.webp"><img src="img/375-bag-2clubs.webp" alt="Phone 375 · bag" loading="lazy"></a><figcaption>Phone 375 · bag</figcaption></figure><figure><a href="img/768-club-page-2clubs.webp"><img src="img/768-club-page-2clubs.webp" alt="iPad 768 · club page" loading="lazy"></a><figcaption>iPad 768 · club page</figcaption></figure><figure><a href="img/768-bag-2clubs.webp"><img src="img/768-bag-2clubs.webp" alt="iPad 768 · bag" loading="lazy"></a><figcaption>iPad 768 · bag</figcaption></figure><figure><a href="img/1280-club-page-2clubs.webp"><img src="img/1280-club-page-2clubs.webp" alt="Desktop 1280 · club page" loading="lazy"></a><figcaption>Desktop 1280 · club page</figcaption></figure><figure><a href="img/1280-bag-2clubs.webp"><img src="img/1280-bag-2clubs.webp" alt="Desktop 1280 · bag" loading="lazy"></a><figcaption>Desktop 1280 · bag</figcaption></figure></div></section>
+<section class="st"><h3><span class="n">3 clubs</span> $100 off ✓ That's a Carver on us.</h3><div class="grid"><figure><a href="img/375-club-page-3clubs.webp"><img src="img/375-club-page-3clubs.webp" alt="Phone 375 · club page" loading="lazy"></a><figcaption>Phone 375 · club page</figcaption></figure><figure><a href="img/375-bag-3clubs.webp"><img src="img/375-bag-3clubs.webp" alt="Phone 375 · bag" loading="lazy"></a><figcaption>Phone 375 · bag</figcaption></figure><figure><a href="img/768-club-page-3clubs.webp"><img src="img/768-club-page-3clubs.webp" alt="iPad 768 · club page" loading="lazy"></a><figcaption>iPad 768 · club page</figcaption></figure><figure><a href="img/768-bag-3clubs.webp"><img src="img/768-bag-3clubs.webp" alt="iPad 768 · bag" loading="lazy"></a><figcaption>iPad 768 · bag</figcaption></figure><figure><a href="img/1280-club-page-3clubs.webp"><img src="img/1280-club-page-3clubs.webp" alt="Desktop 1280 · club page" loading="lazy"></a><figcaption>Desktop 1280 · club page</figcaption></figure><figure><a href="img/1280-bag-3clubs.webp"><img src="img/1280-bag-3clubs.webp" alt="Desktop 1280 · bag" loading="lazy"></a><figcaption>Desktop 1280 · bag</figcaption></figure></div></section>
+
+<section class="st"><h3><span class="n">Pages</span> Black Friday and early access, 1 club in the bag</h3>
+<div class="grid"><figure><a href="img/375-bf-page-1clubs.webp"><img src="img/375-bf-page-1clubs.webp" alt="Phone 375 · BF page" loading="lazy"></a><figcaption>Phone 375 · BF page</figcaption></figure><figure><a href="img/375-early-access-1clubs.webp"><img src="img/375-early-access-1clubs.webp" alt="Phone 375 · early access" loading="lazy"></a><figcaption>Phone 375 · early access</figcaption></figure><figure><a href="img/768-bf-page-1clubs.webp"><img src="img/768-bf-page-1clubs.webp" alt="iPad 768 · BF page" loading="lazy"></a><figcaption>iPad 768 · BF page</figcaption></figure><figure><a href="img/768-early-access-1clubs.webp"><img src="img/768-early-access-1clubs.webp" alt="iPad 768 · early access" loading="lazy"></a><figcaption>iPad 768 · early access</figcaption></figure><figure><a href="img/1280-bf-page-1clubs.webp"><img src="img/1280-bf-page-1clubs.webp" alt="Desktop 1280 · BF page" loading="lazy"></a><figcaption>Desktop 1280 · BF page</figcaption></figure><figure><a href="img/1280-early-access-1clubs.webp"><img src="img/1280-early-access-1clubs.webp" alt="Desktop 1280 · early access" loading="lazy"></a><figcaption>Desktop 1280 · early access</figcaption></figure></div>
+</section>
+</div>

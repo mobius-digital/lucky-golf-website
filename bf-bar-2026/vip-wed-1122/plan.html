@@ -1,0 +1,207 @@
+<title>Lucky Black Friday Launch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one answer line, a 5-step day strip, then a "who sees what" grid (surfaces x days), then changes and open items. */
+:root{
+  --bg:#F6F5F0; --panel:#FFFFFF; --ink:#0B1911; --muted:#55615A; --line:#DCDDD3;
+  --green:#123524; --gold:#A9821F; --gold-soft:#F3E7BF; --vip:#5B3FA8; --vip-soft:#ECE6FA;
+  --ok:#1E7A46; --ok-soft:#DDF1E4; --warn:#9A5A00; --warn-soft:#FBEBCF; --off:#7A817C; --off-soft:#ECEDE8;
+  --display:'Archivo', 'Arial Narrow', Arial, sans-serif; --body:'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#08130D; --panel:#0F1F16; --ink:#EEF0EA; --muted:#A3AEA6; --line:#24362B;
+  --green:#0B1911; --gold:#E2C064; --gold-soft:#3A3115; --vip:#B9A2F5; --vip-soft:#2A2145;
+  --ok:#6FD39A; --ok-soft:#173A26; --warn:#F2B45A; --warn-soft:#3B2A10; --off:#9AA29D; --off-soft:#1C2A22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#08130D; --panel:#0F1F16; --ink:#EEF0EA; --muted:#A3AEA6; --line:#24362B;
+  --green:#0B1911; --gold:#E2C064; --gold-soft:#3A3115; --vip:#B9A2F5; --vip-soft:#2A2145;
+  --ok:#6FD39A; --ok-soft:#173A26; --warn:#F2B45A; --warn-soft:#3B2A10; --off:#9AA29D; --off-soft:#1C2A22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:36px}
+h1,h2{font-family:var(--display);font-variation-settings:'wdth' 62;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,72px)}
+h2{font-size:clamp(26px,3.4vw,34px)}
+.kick{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.lead{font-size:clamp(17px,1.8vw,20px);max-width:62ch;margin:14px 0 0;font-weight:500}
+.lead b{color:var(--gold)}
+/* day strip */
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.day .d{font-family:var(--display);font-variation-settings:'wdth' 70;font-weight:800;font-size:22px;text-transform:uppercase;line-height:1}
+.day .t{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.day p{margin:0;font-size:14px}
+.day.vip{border-color:var(--vip);box-shadow:inset 0 3px 0 var(--vip)}
+.day.bf{border-color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
+.day.over{box-shadow:inset 0 3px 0 var(--off)}
+@media (max-width:860px){.days{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.days{grid-template-columns:1fr}}
+/* grid */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:980px;font-size:13.5px}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--bg);position:sticky;top:0}
+thead th span{display:block;font-family:var(--display);font-variation-settings:'wdth' 70;font-size:17px;letter-spacing:0;color:var(--ink);font-weight:800}
+tbody th{font-weight:700;width:130px;white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td.vipc{background:var(--vip-soft)}
+td.offc{color:var(--muted)}
+.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;margin-right:4px;vertical-align:1px}
+.chip.on{background:var(--gold-soft);color:var(--gold)}
+.chip.full{background:var(--off-soft);color:var(--off)}
+.chip.vipk{background:var(--vip);color:var(--panel)}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+/* lists */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+ul.items{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+ul.items li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+ul.items li p{margin:0}
+ul.items li small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.pill{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pill.fixed{background:var(--ok-soft);color:var(--ok)}
+.pill.open{background:var(--warn-soft);color:var(--warn)}
+.pill.check{background:var(--vip-soft);color:var(--vip)}
+.money{font-variant-numeric:tabular-nums;font-weight:700}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="kick">Lucky Golf · Black Friday 2026 · Central time</p>
+    <h1>VIPs Tuesday.<br>Everyone Wednesday.</h1>
+    <p class="lead">Tue Nov 24: only shoppers who unlock the <b>password page</b> get the deals, in their cart. Wed Nov 25 12am: the whole site. Ends <b>Mon Nov 30, 11:59pm</b>. Cyber Monday adds <b>$10 off</b> by itself.</p>
+  </header>
+
+  <section aria-label="The days">
+    <div class="days">
+      <div class="day vip"><div class="d">Tue Nov 24</div><div class="t">12:00am to 11:59pm</div><p><b>VIP day.</b> Password LUCKY26 on /pages/black-friday. Email + text 8am.</p></div>
+      <div class="day"><div class="d">Tue, not VIP</div><div class="t">same day</div><p>Full prices. The Black Friday page asks for the password and says "starts Wednesday".</p></div>
+      <div class="day bf"><div class="d">Wed to Sun</div><div class="t">Nov 25 12am to Nov 29</div><p><b>Everyone.</b> No password. Meta ads start Wed 12am. Prices drop 12:02am.</p></div>
+      <div class="day bf"><div class="d">Cyber Mon</div><div class="t">Nov 30, ends 11:59pm</div><p>Same deal plus <b>$10 off the order</b>, automatic. Last day.</p></div>
+      <div class="day over"><div class="d">Dec 1</div><div class="t">12:00am</div><p>All discounts end. Prices back 12:05am. Regular codes back 8am.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-grid">
+    <p class="kick">Who sees what</p>
+    <h2 id="h-grid">Every page, every day</h2>
+    <div class="scroll" style="margin-top:14px">
+      <table>
+        <thead><tr>
+          <th scope="col">Where</th>
+          <th scope="col"><span>Tue · VIP</span>unlocked the page</th>
+          <th scope="col"><span>Tue · everyone else</span>no password</th>
+          <th scope="col"><span>Wed to Sun</span>everyone</th>
+          <th scope="col"><span>Cyber Monday</span>everyone</th>
+          <th scope="col"><span>Dec 1</span>after</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">Homepage</th>
+            <td class="vipc">Band: "Black Friday is on." with the deal line.</td>
+            <td>Band: "Black Friday starts Wednesday." "On the VIP list? You shop first, on Tuesday."</td>
+            <td>Band: "Black Friday · Live now", the deal, "Ends Monday night."</td>
+            <td>Band: "Cyber Monday · Last day" + "an extra $10 off your order today."</td>
+            <td class="offc">Band hides itself.</td></tr>
+          <tr><th scope="row">Nav bar</th>
+            <td class="vipc">Gold "Black Friday" link</td>
+            <td>Gold "Black Friday" link (opens the password page)</td>
+            <td>Gold "Black Friday" link</td>
+            <td>Gold "Black Friday" link</td>
+            <td class="offc">Link still there (see open items)</td></tr>
+          <tr><th scope="row">Menus</th>
+            <td class="vipc">Wedges, Putters, Hybrid, Apparel: deal price chips</td>
+            <td>Regular prices</td>
+            <td>Deal price chips</td>
+            <td>Deal price chips</td>
+            <td class="offc">Regular</td></tr>
+          <tr><th scope="row">Top bar</th>
+            <td class="vipc">"Black Friday · Buy 2 clubs, get a free wedge. Or take $50 off 2 clubs" + countdown</td>
+            <td>Normal lines: 60 days, ships 1 to 2 days, free shipping at $145</td>
+            <td>Black Friday line + countdown to Monday</td>
+            <td>Black Friday line (no $10 mention)</td>
+            <td class="offc">Normal lines</td></tr>
+          <tr><th scope="row">Black Friday page</th>
+            <td class="vipc"><span class="chip vipk">Unlocked</span>Full deal page: free wedge, sets, clubs, polos, gear.</td>
+            <td><b>Password box.</b> "No password? Check if you're on the list" (email + phone, shows the password).</td>
+            <td>Full deal page, no password.</td>
+            <td>"Cyber Monday · last day" + "Plus $10 off your order today."</td>
+            <td class="offc">Sale over</td></tr>
+          <tr><th scope="row">Early access page</th>
+            <td class="vipc" colspan="2">Sends everyone to the Black Friday page from Tue 12am.</td>
+            <td colspan="2">Sends everyone to the Black Friday page.</td>
+            <td class="offc">Same</td></tr>
+          <tr><th scope="row">Collections</th>
+            <td class="vipc">Sale chips: putters + Stryker $169, black Carver $99</td>
+            <td>Regular: putters $209, Stryker $219, black Carver $119</td>
+            <td>Real Shopify prices now $169 / $169 / $99</td>
+            <td>Same as Wed</td>
+            <td class="offc">Back to $209 / $219 / $119</td></tr>
+          <tr><th scope="row">Product pages</th>
+            <td class="vipc">Black deal bar under the header + "Add this club to unlock" box</td>
+            <td>No deal bar. Full price.</td>
+            <td>Deal bar + unlock box for everyone</td>
+            <td>Same</td>
+            <td class="offc">Off</td></tr>
+          <tr><th scope="row">Cart + checkout</th>
+            <td class="vipc"><span class="chip on">Deal</span>2 clubs $50 off, 3 clubs $100 off (free wedge), putters + Stryker to $169, black Carver to $99, polos + hats buy one get one, gear 25% off, ships free from $145</td>
+            <td><span class="chip full">Full price</span>Nothing applies, even if they find the products.</td>
+            <td><span class="chip on">Deal</span>Same deal for everyone, no code</td>
+            <td><span class="chip on">Deal</span>Same + $10 off the order</td>
+            <td class="offc"><span class="chip full">Off</span>Regular codes back 8am</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">How the Tuesday lock works: unlocking the page marks that shopper's cart as VIP. The Shopify Black Friday discount checks for that mark until Wed 12am, then drops it and works for everyone. Postcard (LUCKYMAIL) visitors count as VIPs too.</p>
+  </section>
+
+  <section aria-labelledby="h-cmp">
+    <p class="kick">Decided Nov 22: Cole picked Wednesday</p>
+    <h2 id="h-cmp">Wednesday (live) vs the old Thursday 6pm plan</h2>
+    <div class="scroll" style="margin-top:14px">
+      <table style="min-width:760px">
+        <thead><tr><th scope="col">Piece</th><th scope="col"><span>Live now: everyone Wed 12am</span>built Nov 22</th><th scope="col"><span>If Thu 6pm instead</span>what would change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">VIP lock</th><td>VIP-only until Wed 12am, then everyone</td><td>Move the switch to Thu 6pm (a function redeploy, about 5 min)</td></tr>
+          <tr><th scope="row">BOGO + 25% gear</th><td>Start Wed 12am</td><td>Start Thu 6pm (VIPs still get both Tue to Thu through their cart)</td></tr>
+          <tr><th scope="row">Deal bar, BF page, early access, top bar</th><td>Everyone Wed 12am</td><td>Everyone Thu 6pm. Gate text back to "Thursday at 6pm"</td></tr>
+          <tr><th scope="row">Homepage band</th><td>"Starts Wednesday"</td><td>"Starts Thursday at 6pm"</td></tr>
+          <tr><th scope="row">Price change</th><td>Task Wed 12:02am</td><td>Task Thu 6:02pm (VIP carts get $169 / $99 before then anyway)</td></tr>
+          <tr><th scope="row">Meta ads</th><td colspan="2">Checked in Meta Nov 22: the 4 live Black Friday ad sets and Apparel + Gear already start Wed 12:00am CT and stop Dec 1 12:00am CT. BFCM 2026 at $500. Nothing to change.</td></tr>
+          <tr><th scope="row">Emails</th><td>Round 2 already says Tue VIP, Wed everyone</td><td>Would need rewording</td></tr>
+          <tr><th scope="row">Scheduled checks</th><td>Updated for Wed</td><td>Update again</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Before today the Shopify deal was set to start Tue 12am for everyone, which matched neither plan. Theme backup from before today's change: Website/bf-bar-2026/backup-live-2026-11-22.</p>
+  </section>
+
+  <section class="cols">
+    <div>
+      <p class="kick">Done today</p>
+      <h2>What I changed</h2>
+      <ul class="items">
+        <li><span class="pill fixed">Fixed</span><p>The Black Friday deal, BOGO and 25% gear were set to start Tue 12am <b>for everyone</b>.<small>Club deal now VIP-only on Tuesday (Lucky Discounts app, "VIP day" setting). BOGO + 25% gear moved to Wed 12am.</small></p></li>
+        <li><span class="pill fixed">Fixed</span><p>VIPs on Tuesday would have paid <span class="money">$209</span> putters, <span class="money">$219</span> Stryker, <span class="money">$119</span> black Carver.<small>Their cart now drops them to $169 / $169 / $99. Everyone gets the real price change Wed 12:02am (task unchanged, lefty Blade added).</small></p></li>
+        <li><span class="pill fixed">Fixed</span><p>Password page, deal bar and early access page still opened to everyone <b>Thu 6pm</b>.<small>Now Tue 12am (VIP) and Wed 12am (everyone). Gate text says "Everyone else gets in Wednesday."</small></p></li>
+        <li><span class="pill fixed">Fixed</span><p>Sale ended Mon 11pm Central on parts of the site (Eastern midnight).<small>Now 11:59pm Central everywhere.</small></p></li>
+        <li><span class="pill fixed">Fixed</span><p>Homepage still said "Black Friday came early, $20 off, ends Nov 20".<small>New band switches by itself: starts Wednesday, live, Cyber Monday, gone Dec 1.</small></p></li>
+        <li><span class="pill fixed">Fixed</span><p>Cyber Monday $10 would not have stacked with the club deal (Shopify picks one per product).<small>Rebuilt as $10 off the order. It now stacks. The $25 runner-up code also stacks with the club deal now, like the emails say.</small></p></li>
+        <li><span class="pill fixed">Fixed</span><p>Stryker was already <span class="money">$169</span> for everyone today.<small>Back to $219 until Wed 12:02am.</small></p></li>
+      </ul>
+    </div>
+    <div>
+      <p class="kick">Still open</p>
+      <h2>Gaps to know about</h2>
+      <ul class="items">
+        <li><span class="pill check">Tue 12:20am</span><p>The VIP cart can only be tested once the discount goes live.<small>Scheduled check at 12:20am Tue tests a VIP cart and a normal cart (no payment). The Claude app has to stay open overnight.</small></p></li>
+        <li><span class="pill open">Open</span><p>The commercial session was told "Thursday 6pm" by the deal session.<small>Its end cards must say Wednesday. Emails (round 2) already use Tue VIP / Wed everyone.</small></p></li>
+        <li><span class="pill open">Open</span><p>Two page fields still say the old plan.<small>/pages/early-access search description says "two days before everyone else"; /pages/hear-this subtitle says "Tuesday at 8am, two days before everyone". Both are admin page fields; the browser was busy, so not changed yet.</small></p></li>
+        <li><span class="pill open">Open</span><p>Top bar on Cyber Monday doesn't mention the extra $10.<small>Homepage and the Black Friday page do. Small.</small></p></li>
+        <li><span class="pill open">Open</span><p>Gold "Black Friday" nav link stays after Dec 1.<small>Needs taking down Dec 1 (the page shows "sale over").</small></p></li>
+        <li><span class="pill open">Open</span><p>On Cyber Monday the $25 runner-up code and the $10 off can't both apply.<small>Shopify uses the bigger one. Fine unless an email promises both.</small></p></li>
+      </ul>
+    </div>
+  </section>
+</div>

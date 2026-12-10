@@ -1,0 +1,127 @@
+{%- comment -%}
+  Early access lock for the new clubs (Dec 2026, Cole: sell Havoc + the gold irons before January, password only).
+  Rendered by lg-launch (phase = early) on /pages/havoc and /pages/lgi01-irons, and by the lg-early-gate section
+  on the product.club-havoc / product.club-irons templates, so a found product link still asks for the password.
+  club: 'havoc' or 'irons'.
+  Passwords: one per door, every one unlocks both clubs. The door rides on the cart (attribute "Early access")
+  so each order shows where it came from. Only SHA-256 hashes reach the page.
+  Edit the doors here: PASSWORD:door, comma separated.
+{%- endcomment -%}
+{%- assign ea_doors = 'FIRSTRUN:Email, INSIDER:Instagram, SHOWTIME:Whatnot' | split: ',' -%}
+{%- capture ea_hashes -%}{%- for d in ea_doors -%}{%- assign pr = d | strip | split: ':' -%}{{ pr[0] | strip | upcase | sha256 | json }}:{{ pr[1] | strip | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- if club == 'irons' -%}
+  {%- assign ea_name = 'The gold irons' -%}{%- assign ea_word = 'IRONS' -%}{%- assign ea_date = 'January 20' -%}
+  {%- assign ea_sub = 'Everyone else gets them January 20. The first run is 100 sets, and right now they go to the golfers who have been with us. Got the password? You&#39;re in.' -%}
+  {%- assign ea_btn = 'Unlock the irons' -%}{%- assign ea_foot = '100 sets in the first run' -%}{%- assign ea_list = 'RLXpxS' -%}
+{%- else -%}
+  {%- assign ea_name = 'Havoc' -%}{%- assign ea_word = 'HAVOC' -%}{%- assign ea_date = 'January 6' -%}
+  {%- assign ea_sub = 'Everyone else gets it January 6. Right now it&#39;s for the golfers who have been with us. Got the password? You&#39;re in.' -%}
+  {%- assign ea_btn = 'Unlock Havoc' -%}{%- assign ea_foot = 'First run. In stock and shipping now.' -%}{%- assign ea_list = 'QSS5Nm' -%}
+{%- endif -%}
+<style>
+html.ea-lock,html.ea-lock body{overflow:hidden!important;height:100%}
+html.ea-lock body>*:not(.ea){visibility:hidden}
+.ea{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 16px;box-sizing:border-box;background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(237,210,124,.16),rgba(0,0,0,0) 70%),radial-gradient(ellipse 60% 40% at 50% 100%,rgba(17,74,45,.45),rgba(0,0,0,0) 70%),#050806;color:#f4f3f0;text-align:center;visibility:visible}
+.ea[hidden],.ea [hidden],.ea-bar[hidden]{display:none!important}
+.ea-in{width:100%;max-width:440px;margin:auto}
+.ea-logo{display:block;margin:0 auto 34px;color:#f4f3f0}.ea-logo svg{display:block;height:28px;width:auto;margin:0 auto}
+.ea-k{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:7px 14px;border:1px solid rgba(237,210,124,.45);border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#EDD27C}
+.ea-k i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.ea h1{margin:0;font-size:clamp(46px,13vw,80px);line-height:.9;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;color:#f4f3f0}
+.ea h1 span{display:block;background:linear-gradient(90deg,#C29A2B,#F3DE95 55%,#C29A2B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ea-lead{margin:18px auto 0;font-size:17px;font-weight:700;color:#f4f3f0}
+.ea-sub{margin:8px auto 26px;max-width:370px;color:rgba(244,243,240,.78);font-size:16px;line-height:1.5}
+.ea form{display:grid;gap:10px;text-align:left}
+.ea input[type=text],.ea input[type=email]{width:100%;min-height:54px;padding:0 16px;border:1px solid rgba(244,243,240,.22);border-radius:10px;background:rgba(255,255,255,.05);color:#f4f3f0;font:inherit;font-size:17px;box-sizing:border-box;text-align:center;letter-spacing:.04em}
+.ea input[name=pw]{font-size:20px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.ea input::placeholder{color:rgba(244,243,240,.4)}
+.ea input:focus{outline:none;border-color:#EDD27C;box-shadow:0 0 0 3px rgba(237,210,124,.2)}
+.ea button{min-height:54px;border:0;border-radius:10px;background-image:linear-gradient(90deg,#C29A2B,#EDD27C);background-origin:border-box;color:#0B1911;font:inherit;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(237,210,124,.18);-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+.ea button:active{transform:scale(.98)}
+.ea button[disabled]{opacity:.6;cursor:default}
+.ea .ea-link{display:inline-block;margin-top:22px;border:0;background:none;background-image:none;box-shadow:none;padding:0;color:#EDD27C;font:inherit;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:0}
+.ea-err{margin:0;color:#ff9b8a;font-size:13px;text-align:center}
+.ea-done{margin:18px 0 0;color:rgba(244,243,240,.82);font-size:15px;line-height:1.5}
+.ea-done a{color:#EDD27C}
+.ea-foot{margin:30px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,243,240,.45)}
+.ea-bar{position:relative;z-index:5;background:#050806;color:#f4f3f0;text-align:center;font-size:13px;line-height:1.4;padding:10px 16px;border-bottom:1px solid rgba(237,210,124,.35)}
+.ea-bar b{color:#EDD27C;letter-spacing:.12em;text-transform:uppercase;font-size:11px;margin-right:8px}
+.ea-shake{animation:ea-shake .32s ease}
+@keyframes ea-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.ea-shake{animation:none}.ea button{transition:none}}
+</style>
+<script>document.documentElement.classList.add('ea-lock');try{if(localStorage.getItem('lg_early'))document.documentElement.classList.remove('ea-lock');}catch(e){}</script>
+<section class="ea" data-ea role="dialog" aria-modal="true" aria-labelledby="ea-h" hidden>
+  <div class="ea-in">
+    <div class="ea-logo" data-ea-logo aria-hidden="true"></div>
+    <p class="ea-k"><i></i>Early access · Password only</p>
+    <h1 id="ea-h"><span>{{ ea_name }}</span></h1>
+    <p class="ea-lead">Not open to everyone yet. And that&#39;s exactly the point.</p>
+    <p class="ea-sub">{{ ea_sub }}</p>
+    <form data-ea-pw novalidate>
+      <input type="text" name="pw" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PASSWORD" aria-label="Password">
+      <button type="submit">{{ ea_btn }}</button>
+      <p class="ea-err" data-ea-err hidden></p>
+    </form>
+    <button type="button" class="ea-link" data-ea-open>No password? Ask for one</button>
+    <form data-ea-join novalidate hidden style="margin-top:18px">
+      <input type="email" name="email" autocomplete="email" placeholder="Email" aria-label="Email">
+      <button type="submit">Ask for access</button>
+      <p class="ea-err" data-ea-jerr hidden></p>
+    </form>
+    <p class="ea-done" data-ea-done hidden>You&#39;re on the list. We let people in a few at a time, and the password comes by email. Want it sooner? <a href="https://ig.me/m/luckygolfofficial" target="_blank" rel="noopener">DM us {{ ea_word }} on Instagram</a>.</p>
+    <p class="ea-foot">{{ ea_foot }}</p>
+  </div>
+</section>
+<div class="ea-bar" data-ea-bar hidden><b>Early access</b>You&#39;re in. Everyone else waits for {{ ea_date }}.</div>
+<script>
+(function () {
+  var DOORS = { {{ ea_hashes }} }, LIST = {{ ea_list | json }}, CLUB = {{ club | default: 'havoc' | json }};
+  var box = document.querySelector('[data-ea]'), bar = document.querySelector('[data-ea-bar]');
+  if (!box) return;
+  document.body.insertBefore(box, document.body.firstChild);
+  var door = function () { try { return localStorage.getItem('lg_early'); } catch (e) { return null; } };
+  /* the door rides on the cart, so the order shows where the buyer came from */
+  var tag = function (d) { try { fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attributes: { 'Early access': d } }) }); } catch (e) {} };
+  var open = function () {
+    document.documentElement.classList.remove('ea-lock'); box.hidden = true; bar.hidden = false;
+    var h = document.querySelector('main') || document.body.children[1]; if (h && bar.parentNode !== h) h.insertBefore(bar, h.firstChild);
+  };
+  if (door()) { open(); return; }
+  box.hidden = false; document.documentElement.classList.add('ea-lock');
+  var lg = document.querySelector('.lg-logo svg, header svg'); if (lg) box.querySelector('[data-ea-logo]').innerHTML = lg.outerHTML;
+  setTimeout(function () { var f = box.querySelector('[name=pw]'); if (f && window.innerWidth > 900) f.focus(); }, 50);
+  var hex = function (buf) { return [].map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); };
+  var pf = box.querySelector('[data-ea-pw]'), err = box.querySelector('[data-ea-err]');
+  var no = function (t) { err.textContent = t; err.hidden = false; pf.classList.remove('ea-shake'); void pf.offsetWidth; pf.classList.add('ea-shake'); };
+  pf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = (pf.pw.value || '').replace(/[\s\-_.]/g, '').toUpperCase();
+    if (!v) return no('Type your password first.');
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (b) {
+      var d = DOORS[hex(b)];
+      if (!d) return no('That\'s not it. It\'s in the email, the Instagram DM or the Whatnot show.');
+      try { localStorage.setItem('lg_early', d); } catch (x) {}
+      tag(d);
+      try { if (window.fbq) fbq('trackCustom', 'EarlyAccessUnlock', { club: CLUB, door: d }); } catch (x) {}
+      open(); window.scrollTo(0, 0);
+    });
+  });
+  var jf = box.querySelector('[data-ea-join]'), jerr = box.querySelector('[data-ea-jerr]');
+  box.querySelector('[data-ea-open]').addEventListener('click', function () { jf.hidden = false; this.hidden = true; jf.email.focus(); });
+  jf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = (jf.email.value || '').trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { jerr.textContent = 'That email looks off. Try it again?'; jerr.hidden = false; return jf.email.focus(); }
+    var btn = jf.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending...';
+    var done = function () { jf.hidden = true; box.querySelector('[data-ea-done]').hidden = false; try { if (window.fbq) fbq('track', 'Lead'); } catch (x) {} };
+    fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + encodeURIComponent({{ settings.lg_klaviyo_public_key | default: 'SquHGF' | json }}), {
+      method: 'POST', headers: { 'Content-Type': 'application/vnd.api+json', revision: '2025-07-15' },
+      body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: 'Early access ask (' + CLUB + ')',
+        profile: { data: { type: 'profile', attributes: { email: em, subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } } } } },
+        relationships: { list: { data: { type: 'list', id: LIST } } } } })
+    }).then(function (r) { if (!r.ok && r.status !== 202) throw r; done(); })
+      .catch(function () { jerr.textContent = 'That didn\'t go through. Try once more?'; jerr.hidden = false; btn.disabled = false; btn.textContent = 'Ask for access'; });
+  });
+})();
+</script>

@@ -1,0 +1,29 @@
+{%- comment -%}
+  Nov 13 (Cole: never cut a shaft off in the middle of a photo). Re-cropped real cutouts that let the shaft run off the
+  edge of the box. Theme assets, so the product data stays untouched. Outputs an <img>, or nothing for other products.
+  {% render 'lg-cutfix', h: product.handle, kind: 'card' or 'spec', alt: '', sizes: '50vw', loading: 'lazy' %}
+{%- endcomment -%}
+{%- liquid
+  assign f = ''
+  case h
+    when 'signature-gold-putters'
+      if kind == 'spec'
+        assign f = 'lg-fix-blade-cut.webp'
+      else
+        assign f = 'lg-fix-card-blade.webp'
+      endif
+    when 'limited-edition-mallet-putter'
+      if kind == 'spec'
+        assign f = 'lg-fix-mallet-full-cut.webp'
+      else
+        assign f = 'lg-fix-card-mallet.webp'
+      endif
+    when 'lucky-striker-hybrid-limited-edition'
+      assign f = 'lg-fix-card-stryker.webp'
+    when 'lucky-golf-lgw02-gold'
+      if kind != 'spec'
+        assign f = 'lg-fix-card-carver-gold.webp'
+      endif
+  endcase
+-%}
+{%- if f != blank -%}<img class="lg-cutfix{% if h == 'lucky-striker-hybrid-limited-edition' %} is-bottom{% endif %}" src="{{ f | asset_url }}" alt="{{ alt | escape }}" loading="{{ loading | default: 'lazy' }}" width="1000" height="1000"><style>.lg-cutfix{display:block;padding:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:50% 0!important;margin:0!important}.lg-cutfix.is-bottom{object-position:50% 100%!important}:is(.lg-card-ph,figure.cut,.cpick-ph,.ctech-ph,.lg-monitor-ph):has(>.lg-cutfix){padding:0!important;overflow:hidden}</style>{%- endif -%}

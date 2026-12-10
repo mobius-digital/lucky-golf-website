@@ -1,0 +1,124 @@
+<title>Putter Cover Back End</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow reading column; answer first, each question a short block, warehouse list as a copy box. */
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --fg:#17181a; --muted:#5d6066; --line:#e2dfd6; --gold:#a7842c; --goldbg:#f3ecd9; --ok:#1f7a4a; --warn:#9a5b00;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121314;--card:#1b1c1e;--fg:#ecebe6;--muted:#a3a5aa;--line:#2c2d30;--gold:#d8b55e;--goldbg:#2a2415;--ok:#5cc58c;--warn:#e2a24a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121314;--card:#1b1c1e;--fg:#ecebe6;--muted:#a3a5aa;--line:#2c2d30;--gold:#d8b55e;--goldbg:#2a2415;--ok:#5cc58c;--warn:#e2a24a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:800;font-size:19px;margin:0 0 8px;text-wrap:balance}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+p{margin:0}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.answer{background:var(--goldbg);border:1px solid var(--gold);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.answer strong{font-family:var(--display)}
+section{display:flex;flex-direction:column;gap:8px}
+.muted{color:var(--muted);font-size:14px}
+.opts{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.opt{padding:12px 14px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.opt:first-child{border-top:0}
+.opt b{font-family:var(--display)}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;align-self:start;white-space:nowrap}
+.tag.pick{background:var(--ok);color:var(--card)}
+.tag.no{border:1px solid var(--line);color:var(--muted)}
+.opt .d{grid-column:2;color:var(--muted);font-size:14px}
+.flag{border-left:3px solid var(--warn);padding-left:12px}
+.copybox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:15px;min-width:0}
+button{font:600 14px var(--body);background:var(--fg);color:var(--bg);border:0;border-radius:8px;padding:9px 14px;cursor:pointer;align-self:flex-start}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+code{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+</style>
+
+<div class="wrap">
+  <div>
+    <p class="eyebrow">Lucky Golf · putters ship with a cover · Nov 21</p>
+    <h1>How the free putter cover gets into the box</h1>
+  </div>
+
+  <div class="answer">
+    <p><strong>My pick:</strong> the cover goes on the order as its own $0 line with the real cover SKU, added by Shopify at checkout (a "bundle at checkout" rule in the Lucky app that already runs the club ladder). The buyer picks the colour on the putter page.</p>
+    <p><strong>Until that's built:</strong> Arin packs the cover by a rule (every putter SKU ships with cover X). The black putters launch Nov 24 already promising a cover, so this rule is needed this week either way.</p>
+    <p class="muted">Nothing changed in Shopify or on the site. Analysis only.</p>
+  </div>
+
+  <section>
+    <h2>1. The four ways, and why</h2>
+    <div class="opts">
+      <div class="opt"><span class="tag pick">Pick</span><b>Bundle at checkout ($0 cover line)</b>
+        <span class="d">Shopify splits the putter into putter + cover when the order is placed. Works with Shop Pay and Buy now (they skip the bag). Cover stock drops in Shopify, Arin sees a real cover SKU to pick, buyer can choose the colour. Needs a small build in our existing app plus testing. No SKU renames.</span></div>
+      <div class="opt"><span class="tag no">Now</span><b>Packing rule at the warehouse</b>
+        <span class="d">No line on the order. Arin's system adds the cover to every putter pick. Zero site work. But Shopify never takes the cover out of stock, so covers sold on their own can oversell unless the warehouse pushes its counts back. No colour choice.</span></div>
+      <div class="opt"><span class="tag no">No</span><b>Free gift added in the bag (how PostPilot works)</b>
+        <span class="d">The site adds a $0 towel/divot line plus a code. Fine for a promo, weak for "always included": Shop Pay and Buy now on the product page skip the bag, so those orders ship with no cover line. Shoppers can also delete it.</span></div>
+      <div class="opt"><span class="tag no">No</span><b>Shopify Bundles app product</b>
+        <span class="d">Means a new "putter + cover" product. New URL, reviews and ad catalog item start from zero, and the old putter page has to be hidden. Too much churn days before Black Friday.</span></div>
+    </div>
+    <ul>
+      <li><b>Colour choice:</b> yes with the pick. A small "Pick your cover" row under the hand selector; the choice rides on the putter line and becomes the cover line. Black putters default to Black &amp; Gold.</li>
+      <li><b>Inventory:</b> pick = both SKUs come out of stock. Packing rule = only the putter does in Shopify.</li>
+      <li><b>Returns:</b> the cover line is $0, so a return refunds the putter price and the cover comes back as its own line. Decide: must the cover come back too?</li>
+      <li><b>Warehouse sync:</b> pick and packing rule both keep today's SKUs. Nothing renamed.</li>
+    </ul>
+    <div class="flag">
+      <p><b>Found while checking:</b> the colour covers (<code>COVER-BLD-*</code>, <code>COVER-MLT-*</code>) are tagged <code>preorder</code> for January. Only the Signature White blade and mallet covers look in stock. So: which cover ships with a gold putter in December, and is the Black &amp; Gold cover physically in Denver for the black putters on Nov 24?</p>
+      <p>The gold putter pages also still say "No headcover, so the Blade Cover is the one to grab" and sell the cover as an add-on.</p>
+    </div>
+  </section>
+
+  <section id="others">
+    <h2>2. How others do it</h2>
+    <ul id="others-list">
+      <li><b>Takomo LUMO:</b> "includes a headcover" is just page copy and a photo. No cover line, no colour choice, and they don't sell covers alone, so they never have to keep two cover stock counts in sync.</li>
+      <li><b>Evnroll:</b> stock putters don't mention a cover. Custom putters have <b>Headcover</b> as a real option (pick the colour, same price). Covers also sell alone at $25.</li>
+      <li><b>L.A.B. Golf:</b> stock putters show one fixed cover. Custom putters let you pick: standard cover $0, or upgrades at +$20 and +$60. Each choice pulls in a real cover product. Covers sell alone at $45 and up.</li>
+      <li><b>Scotty Cameron:</b> couldn't confirm.</li>
+      <li class="muted">Takeaway: brands that also sell covers make the included cover a real, pickable item, not just a sentence. That's the pick above, minus paid upgrades.</li>
+    </ul>
+  </section>
+
+  <section id="havoc">
+    <h2>3. Havoc driver (Jan 6)</h2>
+    <p><b>My pick:</b> one Havoc product and one page. How it's built behind that depends on one answer from Arin.</p>
+    <ul id="havoc-list">
+      <li><b>If drivers arrive built:</b> use options on one product (Shaft + Flex). Each option is its own full-club SKU, which is how the Havoc draft is set up now ($349 Lucky shaft Stiff/Regular, $379 KBS). Stix does it this way.</li>
+      <li><b>If heads and shafts arrive separately:</b> keep the same page, but the order splits into a head line and a shaft line at checkout (the same build as the putter cover). Then both stock counts drop and Arin knows what to assemble. Takomo IGNIS does this: the $329 driver is a $230 head plus a $99 shaft behind the scenes.</li>
+      <li><b>Cover:</b> Takomo and Stix both put a driver cover in the box. If Havoc ships with one, handle it the same way as the putter cover.</li>
+      <li><b>Already open:</b> the draft still has a <code>HAVOC-KBS-X</code> variant you haven't decided on. Delete it, or keep it if X-flex KBS shafts are actually coming.</li>
+      <li class="muted">Sub 70: couldn't confirm (their site didn't load).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Questions for Arin (not sent)</h2>
+    <div class="copybox" id="arin">Hey Arin, quick ones before Black Friday:
+1. Is the Black &amp; Gold putter cover physically in Denver for the black Eclipse putters going out from Nov 24? How many?
+2. For the gold Eclipse putters, which cover could ship with them in December? Is Signature White in stock for both blade and mallet?
+3. Can your system pack a cover by rule (every putter SKU ships with cover X), without a cover line on the order?
+4. If the cover comes as its own $0 line on the order instead, does that import and pick cleanly?
+5. When a cover goes out with a putter, does your count flow back to Shopify, or would Shopify still show that cover as in stock?
+6. For Havoc in January: do the drivers arrive built (head + shaft together), or do you get heads and shafts separately?
+7. Does each Havoc ship with a driver cover in the box?
+Thanks!</div>
+    <button type="button" id="copy">Copy for Slack</button>
+  </section>
+
+  <section>
+    <h2>5. Putter copy: on hold</h2>
+    <p>The line "Comes assembled with our Lucky jumbo pistol grip" (blade) and "...oversized 3.0 grip" (mallet) gets "and a Lucky headcover" only after the back end is picked and Arin confirms covers are in stock. Same day: drop the "No headcover" line and the cover add-on tile. Not changed on the site.</p>
+  </section>
+</div>
+
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+  var t=document.getElementById('arin').innerText, b=this;
+  function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy for Slack'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('arin'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+  try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+});
+</script>

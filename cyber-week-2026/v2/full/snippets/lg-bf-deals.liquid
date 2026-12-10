@@ -1,0 +1,83 @@
+{%- comment -%} Nov 3 (Cole): "shop the deals". The grid of every deal that's on (Vice-style cards: badge says the deal, price with
+  the old one struck), then a band each for the hybrid and the putters. Deal cards are the section's "Deal tile" blocks; kind picks
+  the badge and price. Prices come from Theme settings > Black Friday club prices; html[data-sale] (eb | bf | off) shows the stage. {%- endcomment -%}
+{%- assign tiles = blocks | where: "type", "deal" -%}
+{%- assign hy = all_products[s.band_h_product] -%}
+{%- assign ml = all_products['limited-edition-mallet-putter'] -%}
+{%- assign bl = all_products['signature-gold-putters'] -%}
+{%- if tiles.size > 0 -%}
+<section class="lg-wrap bf-sec bf-dg-sec" id="all-deals" data-bf-show="early live cm" aria-labelledby="bf-dg-h">
+  <div class="bf-hd">
+    <h2 class="bf-h" id="bf-dg-h">{{ s.dg_title }}</h2>
+    {%- if s.dg_line != blank %}<p class="bf-l">{{ s.dg_line }}</p>{% endif -%}
+  </div>
+  <div class="bf-dg">
+    {%- for block in tiles -%}{%- assign b = block.settings -%}{%- assign p = b.product -%}
+    {%- assign img = b.image | default: p.metafields.custom.cutout.value | default: p.featured_image -%}
+    <a class="bf-dt is-{{ b.kind }}" href="{{ b.link | default: p.url | default: '#shop' }}" {{ block.shopify_attributes }}>
+      <span class="bf-dt-ph">
+        {%- if b.pieces != blank -%}<span class="bf-dt-pcs">{%- assign hs = b.pieces | split: ',' -%}{%- for h in hs -%}{%- assign pp = all_products[h] -%}{%- assign pc = pp.metafields.custom.cutout.value | default: pp.featured_image -%}{%- if pc != blank %}{{ pc | image_url: width: 500 | image_tag: alt: pp.title, loading: 'lazy' }}{% endif -%}{%- endfor -%}</span>
+        {%- elsif img != blank %}{{ img | image_url: width: 900 | image_tag: alt: b.name, loading: 'lazy', widths: '450,700,900', sizes: '(min-width: 990px) 400px, (min-width: 750px) 45vw, 90vw' }}{% endif -%}
+        <span class="bf-dt-tag">
+        {%- case b.kind -%}
+          {%- when 'hybrid' -%}<span data-sale-show="eb off">Save ${{ settings.sale_hybrid_was | minus: settings.sale_hybrid_eb }}</span><span data-sale-show="bf">Save ${{ settings.sale_hybrid_was | minus: settings.sale_hybrid_bf }}</span>
+          {%- when 'putter' -%}<span data-sale-show="eb off">Save ${{ settings.sale_putter_was | minus: settings.sale_putter_eb }}</span><span data-sale-show="bf">Save ${{ settings.sale_putter_was | minus: settings.sale_putter_bf }}</span>
+          {%- when 'clubs' -%}<span data-sale-show="eb off">${{ settings.cs_t2 }} off 2 · ${{ settings.cs_t3 }} off 3+</span><span data-sale-show="bf">${{ settings.sale_bf_t2 }} off 2 · ${{ settings.sale_bf_t3 }} off 3+</span>
+          {%- else -%}{%- if b.tag_bf != blank -%}<span data-sale-show="eb off">{{ b.tag }}</span><span data-sale-show="bf">{{ b.tag_bf }}</span>{%- else -%}{{ b.tag }}{%- endif -%}
+        {%- endcase -%}
+        </span>
+      </span>
+      <span class="bf-dt-bd">
+        <span class="bf-dt-k">{{ b.label }}</span>
+        <b class="bf-dt-name">{{ b.name }}</b>
+        <span class="bf-dt-pr">
+        {%- case b.kind -%}
+          {%- when 'hybrid' -%}<b data-sale-show="eb off">${{ settings.sale_hybrid_eb }}</b><b data-sale-show="bf">${{ settings.sale_hybrid_bf }}</b> <s>${{ settings.sale_hybrid_was }}</s>
+          {%- when 'putter' -%}<b data-sale-show="eb off">${{ settings.sale_putter_eb }}</b><b data-sale-show="bf">${{ settings.sale_putter_bf }}</b> <s>${{ settings.sale_putter_was }}</s>
+          {%- when 'wedge' -%}<b>From {{ p.price_min | money_without_trailing_zeros }}</b>
+          {%- else -%}{%- if b.price != blank %}<b>{{ b.price }}</b>{% endif -%}
+        {%- endcase -%}
+        </span>
+        {%- if b.line_bf != blank -%}<span class="bf-dt-l" data-sale-show="eb off">{{ b.line }}</span><span class="bf-dt-l" data-sale-show="bf">{{ b.line_bf }}</span>{%- elsif b.line != blank -%}<span class="bf-dt-l">{{ b.line }}</span>{%- endif -%}
+        <span class="lg-btn bf-dt-btn">{{ b.btn | default: 'Shop the deal' }}</span>
+      </span>
+    </a>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+{%- if s.bands_on -%}
+<section class="bf-bands" data-bf-show="early live cm" aria-label="On sale">
+  {%- if hy != blank -%}
+  <div class="bf-band" id="deal-hybrid">
+    <div class="bf-band-ph">{%- assign bi = s.band_h_img | default: hy.featured_image -%}{{ bi | image_url: width: 1600 | image_tag: alt: hy.title, loading: 'lazy', widths: '750,1200,1600', sizes: '(min-width: 990px) 50vw, 100vw' }}</div>
+    <div class="bf-band-tx">
+      <p class="bf-live is-sm"><b></b><span>{{ s.band_status }}</span></p>
+      <h2 class="bf-h">{{ s.band_h_title }}</h2>
+      <p class="bf-band-pr"><b data-sale-show="eb off">${{ settings.sale_hybrid_eb }}</b><b data-sale-show="bf">${{ settings.sale_hybrid_bf }}</b> <s>${{ settings.sale_hybrid_was }}</s></p>
+      <p class="bf-l">{{ s.band_h_line }}</p>
+      <a class="lg-btn" href="{{ hy.url }}">{{ s.band_h_btn }}</a>
+    </div>
+  </div>
+  {%- endif -%}
+  {%- if ml != blank or bl != blank -%}
+  <div class="bf-band is-flip" id="deal-putters">
+    <div class="bf-band-ph is-two">
+      {%- if bl != blank %}{%- assign bi = s.band_p_img | default: bl.featured_image -%}{{ bi | image_url: width: 1000 | image_tag: alt: bl.title, loading: 'lazy', widths: '500,1000', sizes: '(min-width: 990px) 25vw, 50vw' }}{% endif -%}
+      {%- if ml != blank %}{%- assign bi = s.band_p_img2 | default: ml.featured_image -%}{{ bi | image_url: width: 1000 | image_tag: alt: ml.title, loading: 'lazy', widths: '500,1000', sizes: '(min-width: 990px) 25vw, 50vw' }}{% endif -%}
+    </div>
+    <div class="bf-band-tx">
+      <p class="bf-live is-sm"><b></b><span>{{ s.band_status }}</span></p>
+      <h2 class="bf-h">{{ s.band_p_title }}</h2>
+      <p class="bf-band-pr"><b data-sale-show="eb off">${{ settings.sale_putter_eb }}</b><b data-sale-show="bf">${{ settings.sale_putter_bf }}</b> <s>${{ settings.sale_putter_was }}</s></p>
+      <p class="bf-l">{{ s.band_p_line }}</p>
+      <div class="bf-band-go">
+        {%- if bl != blank %}<a class="lg-btn" href="{{ bl.url }}">{{ s.band_p_btn1 }}</a>{% endif -%}
+        {%- if ml != blank %}<a class="lg-btn lg-btn-line" href="{{ ml.url }}">{{ s.band_p_btn2 }}</a>{% endif -%}
+      </div>
+    </div>
+  </div>
+  {%- endif -%}
+</section>
+{%- endif -%}

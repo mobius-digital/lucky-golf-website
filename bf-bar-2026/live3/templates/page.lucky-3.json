@@ -1,0 +1,83 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "lg-lucky3",
+      "blocks": {
+        "words_page": {
+          "type": "page_words",
+          "settings": {}
+        },
+        "words_build": {
+          "type": "build_words",
+          "settings": {}
+        },
+        "c1": {
+          "type": "combo",
+          "settings": {
+            "title": "The Sunday Best",
+            "slug": "sunday-best",
+            "line": "The three you wear when somebody brings a camera.",
+            "p1": "signature-black-classic-polo",
+            "p2": "gold-carnation-classic-polo",
+            "p3": "marble-classic-polo"
+          }
+        },
+        "c2": {
+          "type": "combo",
+          "settings": {
+            "title": "Loud on the Range",
+            "slug": "loud-on-the-range",
+            "line": "Nobody's watching your swing in these. They're looking at the shirt.",
+            "p1": "azalea-classic-polo",
+            "p2": "swirl-blade-polo",
+            "p3": "spot-blade-polo"
+          }
+        },
+        "c3": {
+          "type": "combo",
+          "settings": {
+            "title": "Blackout Club",
+            "slug": "blackout-club",
+            "line": "All dark. Goes with everything, including a rough day on the greens.",
+            "p1": "blackout-blade-polo",
+            "p2": "shadow-classic-polo",
+            "p3": "nightshade-classic-polo"
+          }
+        },
+        "words_mags": {
+          "type": "mags_words",
+          "settings": {}
+        },
+        "words_gap": {
+          "type": "gap_words",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "words_page",
+        "words_build",
+        "words_mags",
+        "words_gap",
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "collection": "polos",
+        "worn": "azalea-classic-polo,blackout-blade-polo,signature-black-classic-polo,gold-carnation-classic-polo,shadow-classic-polo,cruiser-classic-polo,gold-dust-classic-polo,marble-classic-polo,frost-classic-polo,nightshade-classic-polo,contour-classic-polo,spot-blade-polo,swirl-blade-polo"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

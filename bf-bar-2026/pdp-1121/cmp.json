@@ -1,0 +1,451 @@
+{
+ "top": {
+  "preview": "https://www.luckygolf.com/products/lucky-golf-lgw02-gold",
+  "verdict": [
+   "Live now: every fix below except real iron photos.",
+   "We beat Sub 70, Stix, Evnroll and L.A.B. on looks and clarity on every page.",
+   "Takomo still wins on real people in photos and on iron proof. That needs a shoot, not code."
+  ],
+  "fixes": [
+   [
+    "done",
+    "1. Rating and review count by the stars",
+    "Takomo shows 4.9 (11 reviews). Ours showed stars and a quote, no number. Now: 4.9 · 148 reviews. Live."
+   ],
+   [
+    "done",
+    "2. Photo thumbnails under the main photo on phones",
+    "Ours showed one swipe photo and 1 / 12. The on-course photos are now one tap away. Live."
+   ],
+   [
+    "done",
+    "3. Card and wallet icons under the button",
+    "Visa, Mastercard, Amex, Apple Pay, Google Pay, Shop Pay, PayPal. Takomo, Stix and Evnroll all show them. Live."
+   ],
+   [
+    "done",
+    "4. Spec table fits the phone",
+    "The Stryker Finish row was cut off at the right edge. It wraps now. Live."
+   ],
+   [
+    "done",
+    "5. All clubs page: 2 clubs per row on phones",
+    "Live. Phones now show 2 clubs per row, with price and the BF tag under the name."
+   ],
+   [
+    "done",
+    "6. A short putting or swing video in each club gallery",
+    "Live on Blade, Mallet, Carver 02 and Stryker: our own Air B-roll, second in the gallery, silent loop. Clips with a TaylorMade ball were skipped."
+   ],
+   [
+    "todo",
+    "7. Real iron photos before LGI01 goes on sale",
+    "The irons page has gold renders only. Takomo and Sub 70 use real photos and people."
+   ]
+  ]
+ },
+ "groups": [
+  {
+   "id": "pdp",
+   "title": "Product pages",
+   "items": [
+    {
+     "id": "blade",
+     "title": "Eclipse Blade",
+     "cols": [
+      [
+       "lk-blade",
+       "Lucky before"
+      ],
+      [
+       "v-blade",
+       "Lucky live now"
+      ],
+      [
+       "tk-blade",
+       "Takomo LUMO B1"
+      ],
+      [
+       "s70-blade",
+       "Sub 70 001C"
+      ],
+      [
+       "x-blade",
+       "Evnroll Z2s"
+      ]
+     ],
+     "win": "Takomo wins. We are a clear second.",
+     "why": [
+      "Trust: Takomo shows the review count, 100,000+ golfers, and warranty and returns icons by the button.",
+      "Clarity: ours is cleaner and shorter. Sub 70 is a wall of red text behind a popup.",
+      "Images: Takomo has a product video and thumbnails. Ours had one swipe photo on phones."
+     ],
+     "fix": [
+      [
+       "done",
+       "Review count, thumbnails and card icons. Live."
+      ],
+      [
+       "done",
+       "Real clip in the gallery. Live."
+      ]
+     ]
+    },
+    {
+     "id": "mallet",
+     "title": "Eclipse Mallet",
+     "cols": [
+      [
+       "lk-mallet",
+       "Lucky before"
+      ],
+      [
+       "v-mallet",
+       "Lucky live now"
+      ],
+      [
+       "tk-mallet",
+       "Takomo LUMO M1"
+      ],
+      [
+       "s70-mallet",
+       "Sub 70 009"
+      ],
+      [
+       "x-mallet",
+       "L.A.B. Mezz.2i"
+      ]
+     ],
+     "win": "Takomo wins. We beat Sub 70 and L.A.B.",
+     "why": [
+      "Trust: same as the Blade. Takomo puts proof right by the button.",
+      "Flow: L.A.B. is a buy box and a footer, nothing to read. Ours tells the story, then the specs.",
+      "Images: our on-course photo next to the copy now matches Takomo's video spot."
+     ],
+     "fix": [
+      [
+       "done",
+       "Review count, thumbnails and card icons. Live."
+      ],
+      [
+       "done",
+       "Real clip in the gallery. Live."
+      ]
+     ]
+    },
+    {
+     "id": "carver",
+     "title": "Carver 02",
+     "cols": [
+      [
+       "lk-carver",
+       "Lucky before"
+      ],
+      [
+       "v-carver",
+       "Lucky live now"
+      ],
+      [
+       "tk-carver",
+       "Takomo SF002"
+      ],
+      [
+       "s70-carver",
+       "Sub 70 JB v2"
+      ],
+      [
+       "x-carver",
+       "Stix 56"
+      ]
+     ],
+     "win": "We win, just ahead of Takomo.",
+     "why": [
+      "Flow: our loft and grind grid with bounce is one tap. Takomo and Sub 70 use drop-downs.",
+      "Trust: 673 reviews is our biggest number. It now shows by the stars.",
+      "Images: Takomo still has video. Stix is clean but says little."
+     ],
+     "fix": [
+      [
+       "done",
+       "Review count, thumbnails and card icons. Live."
+      ],
+      [
+       "done",
+       "Real clip in the gallery. Live."
+      ]
+     ]
+    },
+    {
+     "id": "stryker",
+     "title": "Stryker",
+     "cols": [
+      [
+       "lk-stryker",
+       "Lucky before"
+      ],
+      [
+       "v-stryker",
+       "Lucky live now"
+      ],
+      [
+       "tk-stryker",
+       "Takomo IGNIS fairway"
+      ],
+      [
+       "s70-stryker",
+       "Sub 70 949X hybrid"
+      ],
+      [
+       "x-stryker",
+       "Stix hybrid"
+      ]
+     ],
+     "win": "Takomo wins by a little.",
+     "why": [
+      "Clarity: ours is simpler. One loft, one shaft, one button.",
+      "Trust: Takomo shows delivery dates and a video. Ours shows ships in 1 to 2 days.",
+      "Phone: our spec table was cut off. Fixed."
+     ],
+     "fix": [
+      [
+       "done",
+       "Spec table, review count, thumbnails, card icons. Live."
+      ]
+     ]
+    },
+    {
+     "id": "havoc",
+     "title": "Havoc (our page is the sign-up page; the product page is still a draft)",
+     "cols": [
+      [
+       "lk-havoc",
+       "Lucky Havoc page"
+      ],
+      [
+       "tk-havoc",
+       "Takomo IGNIS D2 driver"
+      ],
+      [
+       "s70-havoc",
+       "Sub 70 859 driver"
+      ],
+      [
+       "x-havoc",
+       "Stix P02 driver"
+      ]
+     ],
+     "win": "Not a fair fight yet. Ours is built to collect emails, theirs to sell.",
+     "why": [
+      "Ours does its one job well: big look, the email box up top and again at the end.",
+      "On phones there is a long black stretch where the scroll animation plays. Check it on a real phone.",
+      "When Havoc goes on sale, the product page needs Takomo's buy box: shaft picker, review count, delivery date."
+     ],
+     "fix": [
+      [
+       "todo",
+       "Check the black stretch on a phone. Build the Havoc product page from the club template before Jan 6."
+      ]
+     ]
+    },
+    {
+     "id": "irons",
+     "title": "LGI01 irons (our page is the sign-up page)",
+     "cols": [
+      [
+       "lk-irons",
+       "Lucky LGI01 page"
+      ],
+      [
+       "tk-irons",
+       "Takomo Iron 101 MKII"
+      ],
+      [
+       "s70-irons",
+       "Sub 70 699 v3"
+      ]
+     ],
+     "win": "Takomo wins.",
+     "why": [
+      "Images: Takomo uses real photos of real golfers. Ours is gold renders only.",
+      "Trust: Takomo shows hundreds of reviews and an award badge. Ours has no iron reviews yet.",
+      "Clarity: our forgiveness bars and spec grid are as clear as theirs."
+     ],
+     "fix": [
+      [
+       "todo",
+       "Real iron photos and one swing clip before Jan 20."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pages",
+   "title": "Other pages",
+   "items": [
+    {
+     "id": "havoc-page",
+     "title": "Havoc sign-up page",
+     "cols": [
+      [
+       "lk-havoc",
+       "Lucky Havoc"
+      ],
+      [
+       "tkl-havoc",
+       "Takomo LUMO launch"
+      ]
+     ],
+     "win": "Takomo wins on proof. We win on focus.",
+     "why": [
+      "Takomo shows real people, a review quote and a Shop button on each model.",
+      "Ours has one job, the email box, and repeats it. That is right for a pre-launch page.",
+      "Ours has no real person in it yet."
+     ],
+     "fix": [
+      [
+       "todo",
+       "Add one real swing photo when we have it."
+      ]
+     ]
+    },
+    {
+     "id": "irons-page",
+     "title": "LGI01 irons page",
+     "cols": [
+      [
+       "lk-irons",
+       "Lucky LGI01"
+      ],
+      [
+       "tkp-irons",
+       "Takomo Original irons"
+      ]
+     ],
+     "win": "Takomo wins.",
+     "why": [
+      "Takomo shows the price and a Shop button on every iron.",
+      "Real photos of irons in a bag and on the course.",
+      "Ours reads well, but every image is a render."
+     ],
+     "fix": [
+      [
+       "todo",
+       "Real iron photos (same as fix 7)."
+      ]
+     ]
+    },
+    {
+     "id": "ironsvs",
+     "title": "Irons vs big names",
+     "cols": [
+      [
+       "lk-ironsvs",
+       "Lucky irons vs big names"
+      ],
+      [
+       "tk-ironsvs",
+       "Takomo vs used clubs"
+      ]
+     ],
+     "win": "Tie. We are clearer, Takomo has more proof.",
+     "why": [
+      "Ours: one clean table, row by row, easy to scan.",
+      "Takomo: award badge, 3,142 reviews and product cards with Buy buttons.",
+      "Nothing to fix until the irons have reviews."
+     ],
+     "fix": []
+    },
+    {
+     "id": "allclubs",
+     "title": "All clubs page",
+     "cols": [
+      [
+       "lk-allclubs",
+       "Lucky all clubs"
+      ],
+      [
+       "v-allclubs",
+       "Lucky live now"
+      ],
+      [
+       "tk-allclubs",
+       "Takomo golf clubs"
+      ],
+      [
+       "s70-allclubs",
+       "Sub 70 clubs"
+      ]
+     ],
+     "win": "Close now. Takomo still shows more clubs per screen.",
+     "why": [
+      "Takomo: 10 clubs with price and stars in the first two screens, 2 per row.",
+      "Ours: big sections and one club per screen on phones. It looks premium but takes long to scroll.",
+      "Sub 70 is long text first, clubs later."
+     ],
+     "fix": [
+      [
+       "done",
+       "2 clubs per row on phones. Live."
+      ]
+     ]
+    },
+    {
+     "id": "compare",
+     "title": "Lucky vs big names",
+     "cols": [
+      [
+       "lk-compare",
+       "Lucky vs big names"
+      ],
+      [
+       "s70-compare",
+       "Sub 70 compare"
+      ],
+      [
+       "tk-ironsvs",
+       "Takomo vs used clubs"
+      ]
+     ],
+     "win": "We win.",
+     "why": [
+      "Ours reads like an argument: price, where the money goes, then proof.",
+      "Sub 70 is a raw spec dump.",
+      "Takomo's is close, with stronger trust badges."
+     ],
+     "fix": []
+    },
+    {
+     "id": "bf",
+     "title": "Black Friday page",
+     "cols": [
+      [
+       "lk-bf",
+       "Lucky Black Friday"
+      ],
+      [
+       "tk-bf",
+       "Takomo Black Friday"
+      ],
+      [
+       "x-bf",
+       "Stix Black Friday"
+      ]
+     ],
+     "win": "We win on getting to the bag. Takomo wins on urgency.",
+     "why": [
+      "Ours: pick hand and loft and add to the bag right on the page.",
+      "Takomo: a countdown clock and pictures of the free club at each tier.",
+      "Stix: was and now prices on every set."
+     ],
+     "fix": [
+      [
+       "todo",
+       "The Black Friday page belongs to the BF session. No changes here."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

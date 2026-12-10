@@ -391,7 +391,7 @@ Once you have those five components, you have the *move*. That's what translates
 
 ### Anti-patterns to catch
 
-- **The Lucky version sounds too much like the source.** If a reader familiar with Takomo could confuse the Lucky ad for a Takomo ad, the translation failed. Rewrite with more Lucky-specific language and rhythm.
+- **The Lucky version carries the source's facts or terms.** Sounding like Takomo is the goal (see how-we-write.md, v12). Carrying their numbers, invented terms or claims that aren't true for Lucky is the failure.
 - **The Lucky version changes the words but keeps the exact structure.** Sentence-for-sentence swaps produce structural mimicry. Vary the length, vary the rhythm, vary the closer type.
 - **The Lucky version ignores Lucky's facts to fit the source's angle.** If the source ad is about a $579 iron set and Lucky doesn't make iron sets, don't force a Lucky iron-set argument. Translate the *move* to a Lucky product (wedges, putters, hybrid, apparel).
 - **The Lucky version uses source-specific invented terms.** "Legacy Tax" is Takomo's. Lucky has its own list.

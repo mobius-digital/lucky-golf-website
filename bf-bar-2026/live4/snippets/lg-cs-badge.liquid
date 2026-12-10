@@ -1,0 +1,7 @@
+{%- comment -%} The deal tag on a product card, Vice-style ("$50 Off", "Was $229", "Save $20 on 2 / $50 on 3+").
+  {% render 'lg-cs-badge', product: p %}. One tag per stage (snippets/lg-cs): Early Black Friday and Black Friday.
+  Clubs only (product type Wedges / Putter / Hybrids). The numbers come from Theme settings. {%- endcomment -%}
+{%- if settings.cs_on and product != blank -%}
+  {%- assign cs_types = settings.cs_types | default: 'Wedges,Putter,Hybrids' | split: ',' -%}
+  {%- if cs_types contains product.type -%}{%- render 'lg-deal-tag', product: product -%}{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,233 @@
+{%- comment -%}
+  The Carver 02 sets deal page (/pages/carver-sets, template page.carver-sets).
+  Round 3 (2026-10-21, Cole: "what would Takomo put on here?"): Takomo's page grammar. Every section is a
+  short caps headline and ONE line, photos at their own shape, dark bands for the hero and the clips,
+  straight copy everywhere except the opening line and the sign-off.
+  Order: hero (deal + clock) -> Pick a set (ready-made, one tap) -> Build your own (tier cards + the
+  product page's loft picker) -> In the wild (sections/lg-club-wild, its own section) -> reviews -> sign-off.
+  Dates, amounts and the product: Theme settings > Carver sets offer (snippets/lg-cs). The money itself:
+  the automatic discounts WEDGE TIER 2 / WEDGE TIER 3. Every price is the variant's own.
+  Deep links: ?tier=2  ?finish=Black  ?hand=left
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign p = settings.cs_product | default: all_products['lucky-golf-lgw02-gold']
+  assign c = p.metafields.custom.club_page.value
+  assign hi = -1
+  assign li = -1
+  assign fi = -1
+  for o in p.options_with_values
+    assign on = o.name | downcase
+    if on contains 'hand'
+      assign hi = forloop.index0
+    elsif on contains 'loft'
+      assign li = forloop.index0
+    elsif on contains 'finish'
+      assign fi = forloop.index0
+    endif
+  endfor
+  assign rc = p.metafields.reviews.rating_count.value | default: 0
+  assign rv = p.metafields.reviews.rating.value.rating
+  assign min = settings.lg_review_min | default: 10
+  assign hero = s.hero_image | default: images['lg-two-gold-wedges.webp']
+  assign cut = p.metafields.custom.cutout.value
+-%}
+<div class="cs-page" data-cs-page>
+{%- if s.part == 'end' -%}
+{%- if c.quotes.size > 0 -%}
+<section class="lg-wrap cs-sec cs-reviews" id="reviews" data-cs-show="on" aria-labelledby="cs-rv-h">
+  <h2 class="cs-h" id="cs-rv-h">{% if rc >= min and rv %}{{ rv | round: 1 }} stars from {{ rc }} reviews{% else %}{{ s.reviews_title }}{% endif %}</h2>
+  <p class="cs-l">{{ s.reviews_line }}</p>
+  <div class="cs-quotes">
+    {%- for q in c.quotes limit: 3 -%}
+    <figure class="cs-q"><span class="lg-stars" aria-label="5 out of 5">{% render 'lg-stars' %}</span>
+      {%- if q.t != blank %}<b>{{ q.t }}</b>{% endif -%}
+      <blockquote>&ldquo;{{ q.q }}&rdquo;</blockquote><figcaption>{{ q.n }}</figcaption></figure>
+    {%- endfor -%}
+  </div>
+  <a class="lg-link" href="{{ p.url }}#reviews">Read them all <span aria-hidden="true">&rarr;</span></a>
+</section>
+{%- endif -%}
+
+<section class="cs-sign" data-cs-show="on">
+  <p class="cs-sign-t">It's better to be lucky.</p>
+  <p class="cs-l">{{ s.sign_line }}</p>
+  <a class="lg-btn" href="#sets">{{ s.hero_btn }}</a>
+</section>
+
+{%- else -%}
+
+<section class="cs-hero" data-cs-show="on">
+  <div class="cs-hero-ph">{%- if hero != blank -%}{{ hero | image_url: width: 2400 | image_tag: alt: s.hero_alt, loading: 'eager', fetchpriority: 'high', widths: '750,1200,1600,2000,2400', sizes: '100vw' }}{%- endif -%}</div>
+  <div class="lg-wrap cs-hero-in">
+    <h1 class="cs-h1">{{ s.heading }}</h1>
+    <p class="cs-deal">{{ s.deal }}</p>
+    <p class="cs-lede">{{ s.lede }}</p>
+    <div class="cs-hero-go">
+      <a class="lg-btn" href="#sets">{{ s.hero_btn }}</a>
+      <span class="cs-clock" data-cs-clock><span>{{ s.clock_label }}</span> <b data-d>0</b>d <b data-h>00</b>h <b data-m>00</b>m <b data-s>00</b>s</span>
+    </div>
+  </div>
+</section>
+
+<ul class="cs-strip3" data-cs-show="on">
+  <li>{% render 'lg-icon', name: 'rotate-ccw' %}{{ s.trust_days }}</li>
+  <li>{% render 'lg-icon', name: 'truck' %}{{ s.trust_ship }}</li>
+  <li>{% render 'lg-icon', name: 'star' %}{% if rc >= min and rv %}{{ rv | round: 1 }} stars, {{ rc }} reviews{% else %}{{ s.trust_mix }}{% endif %}</li>
+</ul>
+
+{%- comment -%} Ready-made sets: one tap puts the whole set in the bag. The list is the "Ready sets" setting. A set with no finish given
+  stays in one finish, the first with every loft in stock; if neither works the card doesn't show. Right hand: lefties build their own. {%- endcomment -%}
+<section class="lg-wrap cs-sec cs-ready" id="sets" data-cs-show="on" aria-labelledby="cs-sets-h">
+  <h2 class="cs-h" id="cs-sets-h">{{ s.sets_title }}</h2>
+  <p class="cs-l">{{ s.sets_line }}</p>
+  <div class="cs-cards" data-presets></div>
+</section>
+
+<section class="lg-wrap cs-sec cs-build" id="build" data-cs-show="on" aria-labelledby="cs-own-h">
+  <h2 class="cs-h" id="cs-own-h">{{ s.own_title }}</h2>
+  <p class="cs-l">{{ s.own_line }}</p>
+  <div class="cs-tiers" role="group" aria-label="How many wedges" data-tiers>
+    {%- for n in (1..3) -%}
+    <button type="button" class="cs-tier" data-tier="{{ n }}" aria-pressed="{% if n == 3 %}true{% else %}false{% endif %}">
+      {%- if n == 3 %}<i class="cs-tier-tag">{{ s.best }}</i>{% endif -%}
+      <span class="cs-tier-n">{{ n }} {% if n == 1 %}wedge{% else %}wedges{% endif %}</span>
+      <b class="cs-tier-p" data-tp="{{ n }}"></b>
+      <span class="cs-tier-s" data-ts="{{ n }}"></span>
+    </button>
+    {%- endfor -%}
+  </div>
+
+  <div class="cs-grid">
+    <div class="cs-ph" data-cs-ph>
+      {%- for v in p.variants -%}{%- if v.featured_image -%}{%- assign fv = v.options[fi] -%}{%- unless shown contains fv -%}{%- assign shown = shown | append: fv | append: ',' -%}
+        <img data-fin-img="{{ fv | escape }}" src="{{ v.featured_image | image_url: width: 1000 }}" alt="{{ p.title | escape }} {{ fv | escape }}" loading="lazy" hidden>
+      {%- endunless -%}{%- endif -%}{%- endfor -%}
+      {%- if cut != blank -%}<img data-fin-img="" src="{{ cut | image_url: width: 1000 }}" alt="{{ p.title | escape }}" loading="lazy">{%- endif -%}
+    </div>
+
+    <div class="cs-pick">
+      {%- if fi > -1 -%}
+      <div class="cs-row"><span class="lg-label">Finish</span></div>
+      <div class="cs-fins" data-fins role="group" aria-label="Finish"></div>
+      {%- endif -%}
+      <div class="cs-row"><span class="lg-label">Hand</span></div>
+      <div class="cs-hands" data-hands role="group" aria-label="Hand"></div>
+      <div class="cs-row" id="lofts"><span class="lg-label">Loft and grind</span><a href="#" data-md-open="md-cs-helper">Help me pick &rarr;</a></div>
+      <p class="cs-hint" data-hint aria-live="polite">{{ s.pick_hint }}</p>
+      <div class="cs-lofts" data-lofts role="group" aria-label="Loft and grind"></div>
+      <div class="cs-swap" data-swaprow hidden aria-live="polite"></div>
+
+      <div class="cs-set" aria-live="polite">
+        <div class="cs-set-hd"><span class="lg-label">{{ s.set_label }}</span><span data-count></span></div>
+        <ul class="cs-tray" data-tray></ul>
+        <div class="cs-total"><span>Total</span><span><s data-was hidden></s> <b data-total></b></span></div>
+        <p class="cs-save" data-save hidden></p>
+        <p class="cs-nudge" data-nudge hidden></p>
+      </div>
+      <button type="button" class="lg-btn lg-btn-block cs-add" data-add>{{ s.add_label }}</button>
+      <p class="cs-small"><a href="#" data-md-open="md-cs-returns">{{ s.trust_days }}</a> · {{ s.trust_ship }}</p>
+    </div>
+  </div>
+</section>
+
+<div class="cs-bar" data-cs-bar data-cs-show="on" hidden><span><b data-bar-total></b> <span data-bar-count></span></span><button type="button" class="lg-btn" data-add-bar>{{ s.add_short }}</button></div>
+
+<section class="lg-wrap cs-off" data-cs-show="over">
+  <h1 class="cs-h">{{ s.over_title }}</h1>
+  <p class="cs-l">{{ s.over_line }}</p>
+  <a class="lg-btn" href="{{ p.url }}">{{ s.over_btn }}</a>
+</section>
+<section class="lg-wrap cs-off" data-cs-show="soon">
+  <h1 class="cs-h">{{ s.soon_title }}</h1>
+  <p class="cs-l">{{ s.soon_line }}</p>
+  <a class="lg-btn" href="{{ p.url }}">{{ s.over_btn }}</a>
+</section>
+<section class="lg-wrap cs-off" data-cs-show="pre">
+  <h1 class="cs-h">{{ s.soon_title }}</h1>
+  <p class="cs-l">{{ s.pre_line }}</p>
+  <a class="lg-btn" href="{{ p.url }}">{{ s.over_btn }}</a>
+</section>
+
+<div class="md" id="md-cs-helper" hidden role="dialog" aria-modal="true" aria-labelledby="md-cs-helper-t"><div class="md-bd" data-md-close></div><div class="md-panel hp">
+  <button type="button" class="md-x" data-md-close aria-label="Close">&times;</button>
+  <h3 class="lg-d3" id="md-cs-helper-t">Help me pick</h3>
+  <p>Keep four degrees between your wedges and every one gets its own yardage.</p>
+  <div data-helper></div>
+</div></div>
+<div class="md" id="md-cs-returns" hidden role="dialog" aria-modal="true" aria-labelledby="md-cs-returns-t"><div class="md-bd" data-md-close></div><div class="md-panel">
+  <button type="button" class="md-x" data-md-close aria-label="Close">&times;</button>
+  <h3 class="lg-d3" id="md-cs-returns-t">Shipping and returns</h3><p>{{ s.returns_body }}</p>
+</div></div>
+<div class="md" id="md-notify" hidden role="dialog" aria-modal="true" aria-labelledby="md-notify-t"><div class="md-bd" data-md-close></div><div class="md-panel">
+  <button type="button" class="md-x" data-md-close aria-label="Close">&times;</button>
+  <h3 class="lg-d3" id="md-notify-t">Tell me when it's back</h3>
+  <p data-notify-line>Drop your email and you'll get one message when it lands.</p>
+  <form class="lg-form" data-notify data-variant="" novalidate><label class="sr" for="cs-notify-email">Email</label><input class="lg-input" id="cs-notify-email" type="email" placeholder="you@somewhere.com" autocomplete="email" required><button class="lg-btn-line" type="submit">Tell me</button></form>
+</div></div>
+{%- endif -%}
+</div>
+
+{%- unless s.part == 'end' -%}
+<script>
+window.LG_SETS = {
+  pid: {{ p.id | default: 0 }}, title: {{ p.title | json }}, url: {{ p.url | json }}, hi: {{ hi }}, li: {{ li }}, fi: {{ fi }},
+  grind: {{ c.grind_default | default: 'K' | json }}, sheet: {{ c.spec.sheet | json }},
+  fins: {{ s.fin_names | json }}, currency: {{ cart.currency.iso_code | json }}, presets: {{ s.presets | json }},
+  imgs: { {%- for v in p.variants -%}{%- if v.featured_image -%}{{ v.options[fi] | json }}: {{ v.featured_image | image_url: width: 600 | json }},{%- endif -%}{%- endfor -%}"": {{ cut | image_url: width: 600 | json }} },
+  say: { add: {{ s.add_label | json }}, pick: {{ s.pick_hint | json }}, best: {{ s.best | json }} },
+  variants: [
+    {%- for v in p.variants -%}
+    { id: {{ v.id }}, o: {{ v.options | json }}, a: {{ v.available }}, p: {{ v.price }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+};
+</script>
+{{ 'lg-carver-sets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'lg-carver-sets.js' | asset_url }}" defer></script>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Carver sets deal",
+  "tag": "section",
+  "class": "lg-scope",
+  "settings": [
+    { "type": "paragraph", "content": "Dates, amounts and the product: Theme settings > Carver sets offer. Prices come from the product." },
+    { "type": "select", "id": "part", "label": "Part of the page", "default": "top", "options": [ { "value": "top", "label": "Hero, sets and builder" }, { "value": "end", "label": "Reviews and sign-off" } ] },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero photo", "info": "Empty: lg-two-gold-wedges.webp from Files." },
+    { "type": "text", "id": "hero_alt", "label": "Hero photo alt text", "default": "Three Carver 02 wedges on the fringe" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Carver 02 sets" },
+    { "type": "text", "id": "deal", "label": "Deal line", "default": "2 wedges save $20. 3 wedges save $50. Until Friday, Oct 30." },
+    { "type": "text", "id": "lede", "label": "Opening line", "default": "Fill every gap inside 100 yards, and the putter has to take the blame for once." },
+    { "type": "text", "id": "hero_btn", "label": "Hero button", "default": "Build your set" },
+    { "type": "text", "id": "clock_label", "label": "Countdown label", "default": "Ends in" },
+    { "type": "text", "id": "trust_days", "label": "Reassurance: returns", "default": "Sixty days to make up your mind" },
+    { "type": "text", "id": "trust_ship", "label": "Reassurance: shipping", "default": "Ships in 1 to 2 business days" },
+    { "type": "text", "id": "trust_mix", "label": "Reassurance: no reviews yet", "default": "Gold and Black count together" },
+    { "type": "text", "id": "sets_title", "label": "Ready sets: heading", "default": "Pick a set" },
+    { "type": "text", "id": "sets_line", "label": "Ready sets: line", "default": "Four degrees apart, so every yardage gets its own wedge." },
+    { "type": "textarea", "id": "presets", "label": "Ready sets", "default": "The Classic|52, 56 and 60. The set most bags are missing.|52K,56K,60K\nThe Gapper|Starts at 50, for a strong pitching wedge.|50K,54K,58K\nNight and Day|Gold, Black, Gold. They count together.|52K:Gold,56K:Black,60K:Gold\nThe Pair|Two wedges, for the bag that's almost there.|54K,58K", "info": "One set per line: name|line|lofts. Add :Gold or :Black to a loft to fix its finish." },
+    { "type": "text", "id": "own_title", "label": "Builder: heading", "default": "Build your own" },
+    { "type": "text", "id": "own_line", "label": "Builder: line", "default": "Any lofts, Gold or Black. The price drops as you add." },
+    { "type": "text", "id": "reviews_title", "label": "Reviews heading (under 10 reviews)", "default": "Reviews" },
+    { "type": "text", "id": "reviews_line", "label": "Reviews line", "default": "Straight off the Carver 02 page, word for word." },
+    { "type": "text", "id": "sign_line", "label": "Sign-off line", "default": "Three wedges in the bag and nowhere left to hide inside 100." },
+    { "type": "text", "id": "best", "label": "3-wedge tag", "default": "Best value" },
+    { "type": "text", "id": "pick_hint", "label": "Loft hint", "default": "Tap a loft to add it. Tap it again to take it out." },
+    { "type": "text", "id": "fin_names", "label": "Finish names", "default": "Gold=Gold PVD,Black=Black ED", "info": "Option value=name, comma separated." },
+    { "type": "text", "id": "set_label", "label": "Set heading", "default": "Your set" },
+    { "type": "text", "id": "add_label", "label": "Add to bag button", "default": "Put the set in the bag" },
+    { "type": "text", "id": "add_short", "label": "Phone bar button", "default": "Add to bag" },
+    { "type": "textarea", "id": "returns_body", "label": "Shipping and returns pop-up", "default": "Orders ship in 1 to 2 business days, and the tracking number shows up as soon as the carrier scans it. Every club gets sixty days from delivery. Talk to us before anything ships back, because club returns need our OK and a few photos first. Return shipping's on you." },
+    { "type": "header", "content": "Before and after" },
+    { "type": "text", "id": "over_title", "label": "After it ends: heading", "default": "This one's over" },
+    { "type": "text", "id": "over_line", "label": "After it ends: line", "default": "The Carver 02 sets deal ended Oct 30. The wedge is still right here." },
+    { "type": "text", "id": "over_btn", "label": "Button to the Carver page", "default": "See the Carver 02" },
+    { "type": "text", "id": "soon_title", "label": "Before it opens: heading", "default": "Carver sets open Monday" },
+    { "type": "text", "id": "soon_line", "label": "VIP day: line", "default": "Today is early access for the list. Use the link in your email to get in." },
+    { "type": "text", "id": "pre_line", "label": "Before VIP day: line", "default": "2 wedges save $20, 3 save $50, Oct 26 to Oct 30." }
+  ],
+  "presets": [ { "name": "Carver sets deal" } ]
+}
+{% endschema %}

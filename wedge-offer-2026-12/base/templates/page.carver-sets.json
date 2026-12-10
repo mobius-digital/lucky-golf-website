@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "lg-carver-sets",
+      "settings": {
+        "part": "top",
+        "hero_image": "shopify://shop_images/lg-carver-sets-hero.jpg"
+      }
+    },
+    "wild": {
+      "type": "lg-club-wild",
+      "settings": {
+        "product": "lucky-golf-lgw02-gold",
+        "eyebrow": "",
+        "heading": "In the wild",
+        "sub": "Real swings, tagged @luckygolfofficial.",
+        "limit": 8
+      }
+    },
+    "end": {
+      "type": "lg-carver-sets",
+      "settings": {
+        "part": "end"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "wild",
+    "end"
+  ]
+}

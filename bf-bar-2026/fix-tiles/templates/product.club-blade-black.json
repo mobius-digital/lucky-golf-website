@@ -1,0 +1,229 @@
+{
+  "sections": {
+    "main": {
+      "type": "lg-club-main",
+      "settings": {
+        "gal_all": "See all [n] photos",
+        "crumb_label": "Clubs",
+        "crumb_url": "shopify://collections/lucky-golf-clubs",
+        "crumb2_label": "Putters",
+        "crumb2_url": "/collections/lucky-golf-clubs#putters",
+        "atc": "Put it in the bag",
+        "in_stock": "In stock · ships in 1 to 2 days",
+        "set_hint": "Two or more and shipping's on us",
+        "set1": "Just the one",
+        "set2": "Gap and sand",
+        "set3": "Gap, sand and lob",
+        "returns_link": "Sixty days to make up your mind",
+        "returns_url": "/pages/faq-lucky-wedges#returns",
+        "delivery_link": "When will it get here?",
+        "ship_link": "Free shipping at $145",
+        "ship_url": "/pages/faq-lucky-wedges#shipping",
+        "helper_title": "Let's find your lofts",
+        "helper_line": "Two quick questions. Keep four to six degrees between your wedges and each one gets its own yardage, instead of two of them going the same distance.",
+        "notify_line": "Drop your email. You'll get one message when it's back, and that's it.",
+        "write_line": "Tell other golfers how it plays: the stars, a few words, and a photo if you've got one. Buy it from us and your review gets the verified badge.",
+        "returns_body": "<h4>How it works</h4><p>Sixty days from delivery on every club. <strong>Contact us before sending anything back</strong>. Club returns need approval and photo verification first, and a club sent back without our OK won't be accepted.</p><p>Refunds are issued after the club comes back and is inspected. Return shipping is the customer's, and original shipping isn't refunded.</p><h4>What you can do with it first</h4><p><strong>Putters</strong> may be used during the sixty days, but must come back in brand-new condition: no face marks, sole wear, scratches, dents, chips, bag chatter or grip wear. No regripping, bending, cutting or altering.</p><p><strong>Wedges</strong>: one wedge per set may be opened and tested, on a turf mat or another non-abrasive surface. Any others stay factory sealed. The tested one must come back with no groove wear, face marks or sole wear.</p><p><strong>Hybrids</strong> must appear completely unused, with no visible wear and no modifications.</p><p>Wear beyond these conditions can mean a partial refund or a declined return.</p><p><a href=\"/pages/faq-lucky-wedges#returns\" title=\"Refund policy\">Read the full refund policy</a></p>",
+        "delivery_body": "<p>Orders leave the warehouse in 1 to 2 business days. Ground delivery takes a few business days after that, and you get a tracking number as soon as the carrier scans it.</p><p>You'll see what shipping costs, and how fast it is, at checkout before you pay. Orders of $145 or more ship free.</p><h4>Where it ships from</h4><p>Our warehouse in Denver, Colorado.</p>",
+        "p_eyebrow": "Fully milled putter · LGP01 · 50 made",
+        "p_h1": "Eclipse <em>Blade</em> Black",
+        "p_lede": "The Eclipse Blade, in black. A fully milled blade putter that offers stability, a clean look at address and a crisp, responsive feel. We made 50, and each one comes with a black and gold blade cover.",
+        "p_atc": "Put it in the bag",
+        "p_rvl_q": "",
+        "p_rvl_n": "",
+        "p_rvl_l": "",
+        "p_d1_t": "What it's made of",
+        "p_d1_b": "Fully CNC-milled 431 stainless steel, 3.5° of loft at 35 inches, finished in black with the clover and wordmark in gold.",
+        "p_d2_t": "What's in the box",
+        "p_d2_b": "One putter on a black stock shaft and black Lucky grip, plus a black and gold Lucky blade cover.",
+        "p_d3_t": "Shipping and returns",
+        "p_d3_b": "Orders ship in 1 to 2 business days, and the tracking number shows up as soon as the carrier scans it. Every club gets sixty days from delivery. Talk to us before anything ships back, because club returns need our OK and a few photos first. Return shipping's on you."
+      }
+    },
+    "specs": {
+      "type": "lg-club-specs",
+      "settings": {
+        "eyebrow": "The spec sheet",
+        "p_head": "Fully milled for feel and distance control.",
+        "p_line": "3.5° of loft, 35 inches.",
+        "p_note": "Same head as the gold Eclipse Blade. The finish is the difference.",
+        "p_shaft_rows": "Shaft: Lucky stock steel, black\nFlex: Regular\nKick point: Mid\nWeight: 110 g",
+        "p_grip_rows": "Grip: Lucky stock, black"
+      }
+    },
+    "more": {
+      "type": "lg-club-more",
+      "settings": {
+        "eyebrow": "More from the bag",
+        "heading": "Round out the bag",
+        "link_label": "See every club",
+        "link_url": "shopify://collections/lucky-golf-clubs",
+        "p_m1_product": "eclipse-mallet-black",
+        "p_m1_name": "Eclipse Mallet Black",
+        "p_m1_line": "Same black finish, more head behind the ball.",
+        "p_m2_product": "signature-gold-putters",
+        "p_m2_name": "Eclipse Blade",
+        "p_m2_line": "The same Blade, in gold.",
+        "p_m3_product": "lucky-golf-lgw02-gold",
+        "p_m3_name": "Carver 02",
+        "p_m3_line": "The forged wedge, in gold or black.",
+        "p_m4_product": "lucky-striker-hybrid-limited-edition",
+        "p_m4_name": "Stryker",
+        "p_m4_line": "Gets it airborne from lies your long iron can't."
+      }
+    },
+    "last": {
+      "type": "lg-club-signoff",
+      "settings": {
+        "eyebrow": "The last word",
+        "heading": "“It's better to be <em>lucky.</em>”",
+        "cta": "Put it in the bag",
+        "cta_out": "Tell me when it's back",
+        "p_sign": "Fifty of them. Go get yours."
+      },
+      "disabled": true
+    },
+    "tech": {
+      "type": "lg-club-tech",
+      "settings": {
+        "eyebrow": "What's inside",
+        "heading": "What it's <em>made of.</em>",
+        "line": "",
+        "p_points": "Fully milled | Solid and crisp off the face, with no insert.\nToe hang for an arcing stroke | The toe hangs down, which suits a stroke that opens and closes.\n385 g head, one sight line | The heavier head keeps the stroke steady, and the single line is easy to aim."
+      }
+    },
+    "pick": {
+      "type": "lg-club-pick",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "label": "Shape",
+            "a": "Blade",
+            "b": "Fang mallet"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "label": "Toe hang",
+            "a": "Strong",
+            "b": "Moderate"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "label": "Built for",
+            "a": "A big arc in your stroke",
+            "b": "A smaller arc"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "label": "Head",
+            "a": "385 g, 431 stainless",
+            "b": "365 g, 304 stainless"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "label": "Made",
+            "a": "Fully milled, no insert",
+            "b": "Fully milled, no insert"
+          }
+        },
+        "r6": {
+          "type": "row",
+          "settings": {
+            "label": "Grip",
+            "a": "Lucky stock, black",
+            "b": "Lucky stock, black"
+          }
+        },
+        "r7": {
+          "type": "row",
+          "settings": {
+            "label": "The feel",
+            "a": "Crisp, and it tells you everything",
+            "b": "Crisp, and steadier when you miss the middle"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7"
+      ],
+      "settings": {
+        "eyebrow": "Blade or mallet",
+        "heading": "Which one's <em>yours?</em>",
+        "line": "Watch your putter on the way back. If it swings on a big arc, that's the Blade. If it stays closer to straight with a little arc, that's the Mallet.",
+        "product_a": "eclipse-blade-black",
+        "label_a": "Eclipse Blade Black",
+        "product_b": "eclipse-mallet-black",
+        "label_b": "Eclipse Mallet Black",
+        "cta_here": "Put it in the bag",
+        "cta_other": "See the"
+      }
+    },
+    "tiles": {
+      "type": "lg-club-tiles",
+      "settings": {
+        "heading": "Precision-milled. Carefully weighted."
+      },
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "title": "A clear view of the ball and top line.",
+            "body": "A heel-mounted shaft, with the weight set close to the face. Stability with a clean look at address."
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "title": "A precision-milled head.",
+            "body": "Bold and clean. Machined from stainless steel and finished in black."
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "title": "Crisp feel and clear feedback on contact.",
+            "body": "A firm, solid feel off the face, and the same feedback on every putt."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "copy": {
+      "type": "lg-club-copy",
+      "settings": {
+        "heading": "The Eclipse Blade combines a traditional shape with a blacked-out finish.",
+        "body": "Blade putters have a reputation for being hard to putt with. The Eclipse is here to make one easier to trust.\nIt's a high-performing putter with a compact, wide-blade shape. The center of gravity sits close to the face, which gives you a clean look at address and keeps the head stable through the stroke. The result is a balance of forgiveness and control.\nThe head is machined from 431 stainless steel. This gives you instant feedback you can hear and feel. You know when you've struck a putt solid and when you haven't, so you learn how far each stroke rolls and can dial in your distance. The milled face is finished for a traditional, responsive and soft feel.\nFinished in black.",
+        "list": "Type: Blade putter\nCharacteristics: Stability with distance control\nDesign: Clean and dark. No visual noise.\nFor who: Golfers who prioritize stability, control and feel\nHCP range: All"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "tiles",
+    "copy",
+    "tech",
+    "pick",
+    "specs",
+    "more",
+    "last"
+  ]
+}

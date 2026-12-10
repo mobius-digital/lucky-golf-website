@@ -1,0 +1,156 @@
+<title>Lucky vs Takomo Pages</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* Layout: short verdict and ranked fixes on top, then one scroll box per comparison with screenshot columns side by side */
+:root{
+  --bg:#F7F6F1; --fg:#141615; --muted:#5D615C; --rule:#DEDBD0; --card:#FFFFFF; --gold:#9C7722; --done:#1E6A3A; --todo:#9A5B12;
+  --font:'Archivo',system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111312;--fg:#ECEAE3;--muted:#A1A49E;--rule:#2A2D2B;--card:#191C1A;--gold:#D4AB4F;--done:#63C285;--todo:#E0A15A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111312;--fg:#ECEAE3;--muted:#A1A49E;--rule:#2A2D2B;--card:#191C1A;--gold:#D4AB4F;--done:#63C285;--todo:#E0A15A;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 72px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-stretch:68%;font-weight:850;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,54px)}
+h2{font-size:clamp(26px,4vw,36px);padding-top:20px;border-top:3px solid var(--fg)}
+h3{font-size:clamp(20px,2.6vw,26px)}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.head{display:flex;flex-direction:column;gap:12px;max-width:70ch}
+.verdict-top{display:flex;flex-direction:column;gap:6px;font-size:18px}
+.verdict-top p:first-child{font-weight:700}
+.fixes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--rule);max-width:900px}
+.fixes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.fixes b{font-weight:750}
+.fixes span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;align-self:start;padding-top:3px}
+.fixes .done span,.fix .done span{color:var(--done)}
+.fixes .todo span,.fix .todo span{color:var(--todo)}
+.fixes small{grid-column:1/-1;color:var(--muted);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.links a{color:var(--gold);font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font-size:13px;font-weight:700;text-decoration:none;color:var(--fg);border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:6px 11px}
+.jump a:focus-visible,.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cmp{display:flex;flex-direction:column;gap:12px;padding-top:8px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hint{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:6px}
+.tabs button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--fg);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.scroll{height:min(78vh,900px);overflow:auto;border:1px solid var(--rule);border-radius:10px;background:var(--card);overscroll-behavior:contain}
+.cols{display:flex;gap:10px;padding:0 10px 10px;width:max-content}
+.col{display:flex;flex-direction:column;flex:0 0 auto}
+.col .lab{position:sticky;top:0;z-index:2;background:var(--card);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:10px 2px 8px;border-bottom:1px solid var(--rule);margin-bottom:8px;white-space:nowrap}
+.col.us .lab{color:var(--gold)}
+.col img{display:block;height:auto;border-radius:4px;background:#fff}
+.col .miss{font-size:13px;color:var(--muted);padding:20px 4px;max-width:200px}
+.verdict{display:flex;flex-direction:column;gap:8px;max-width:820px}
+.win{font-size:18px;font-weight:800}
+.why,.fix{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.why li::marker{color:var(--gold)}
+.fix{list-style:none;padding:0}
+.fix li span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
+@media (max-width:640px){.scroll{height:72vh}}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <p class="eyebrow">Lucky club pages vs Takomo, Sub 70 and others · updated Nov 25</p>
+    <h1>Who has the better page</h1>
+    <div class="verdict-top"><p>Live now: every fix below except real iron photos.</p><p>We beat Sub 70, Stix, Evnroll and L.A.B. on looks and clarity on every page.</p><p>Takomo still wins on real people in photos and on iron proof. That needs a shoot, not code.</p></div>
+  </header>
+
+  <section aria-labelledby="fx" style="display:flex;flex-direction:column;gap:12px">
+    <h2 id="fx">Top fixes, ranked</h2>
+    <ul class="fixes"><li class="done"><b>1. Rating and review count by the stars</b> <span>Done on preview</span><small>Takomo shows 4.9 (11 reviews). Ours showed stars and a quote, no number. Now: 4.9 · 148 reviews. Live.</small></li><li class="done"><b>2. Photo thumbnails under the main photo on phones</b> <span>Done on preview</span><small>Ours showed one swipe photo and 1 / 12. The on-course photos are now one tap away. Live.</small></li><li class="done"><b>3. Card and wallet icons under the button</b> <span>Done on preview</span><small>Visa, Mastercard, Amex, Apple Pay, Google Pay, Shop Pay, PayPal. Takomo, Stix and Evnroll all show them. Live.</small></li><li class="done"><b>4. Spec table fits the phone</b> <span>Done on preview</span><small>The Stryker Finish row was cut off at the right edge. It wraps now. Live.</small></li><li class="done"><b>5. All clubs page: 2 clubs per row on phones</b> <span>Done on preview</span><small>Live. Phones now show 2 clubs per row, with price and the BF tag under the name.</small></li><li class="done"><b>6. A short putting or swing video in each club gallery</b> <span>Done on preview</span><small>Live on Blade, Mallet, Carver 02 and Stryker: our own Air B-roll, second in the gallery, silent loop. Clips with a TaylorMade ball were skipped.</small></li><li class="todo"><b>7. Real iron photos before LGI01 goes on sale</b> <span>Not done</span><small>The irons page has gold renders only. Takomo and Sub 70 use real photos and people.</small></li></ul>
+    <p class="links">Live on luckygolf.com: <a href="https://www.luckygolf.com/products/lucky-golf-lgw02-gold">Carver 02</a></p>
+  </section>
+
+  <nav class="jump" aria-label="Jump to a page">
+    <a href="#blade">Blade</a><a href="#mallet">Mallet</a><a href="#carver">Carver 02</a><a href="#stryker">Stryker</a><a href="#havoc">Havoc</a><a href="#irons">LGI01</a><a href="#havoc-page">Havoc page</a><a href="#irons-page">Irons page</a><a href="#ironsvs">Irons vs big names</a><a href="#allclubs">All clubs</a><a href="#compare">Lucky vs big names</a><a href="#bf">Black Friday</a>
+  </nav>
+
+  <h2 id="pdp">Product pages</h2><section class="cmp" id="blade" data-cols="[{&quot;label&quot;: &quot;Lucky before&quot;, &quot;d&quot;: &quot;lk-blade-1440.webp&quot;, &quot;p&quot;: &quot;lk-blade-390.webp&quot;}, {&quot;label&quot;: &quot;Lucky live now&quot;, &quot;d&quot;: &quot;v-blade-1440.webp&quot;, &quot;p&quot;: &quot;v-blade-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo LUMO B1&quot;, &quot;d&quot;: &quot;tk-blade-1440.webp&quot;, &quot;p&quot;: &quot;tk-blade-390.webp&quot;}, {&quot;label&quot;: &quot;Sub 70 001C&quot;, &quot;d&quot;: &quot;s70-blade-1440.webp&quot;, &quot;p&quot;: &quot;s70-blade-390.webp&quot;}, {&quot;label&quot;: &quot;Evnroll Z2s&quot;, &quot;d&quot;: &quot;x-blade-1440.webp&quot;, &quot;p&quot;: &quot;x-blade-390.webp&quot;}]">
+  <h3>Eclipse Blade</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">Takomo wins. We are a clear second.</p><ul class="why"><li>Trust: Takomo shows the review count, 100,000+ golfers, and warranty and returns icons by the button.</li><li>Clarity: ours is cleaner and shorter. Sub 70 is a wall of red text behind a popup.</li><li>Images: Takomo has a product video and thumbnails. Ours had one swipe photo on phones.</li></ul><ul class="fix"><li class="done"><span>Done on preview</span>Review count, thumbnails and card icons. Live.</li><li class="done"><span>Done on preview</span>Real clip in the gallery. Live.</li></ul></div>
+</section><section class="cmp" id="mallet" data-cols="[{&quot;label&quot;: &quot;Lucky before&quot;, &quot;d&quot;: &quot;lk-mallet-1440.webp&quot;, &quot;p&quot;: &quot;lk-mallet-390.webp&quot;}, {&quot;label&quot;: &quot;Lucky live now&quot;, &quot;d&quot;: &quot;v-mallet-1440.webp&quot;, &quot;p&quot;: &quot;v-mallet-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo LUMO M1&quot;, &quot;d&quot;: &quot;tk-mallet-1440.webp&quot;, &quot;p&quot;: &quot;tk-mallet-390.webp&quot;}, {&quot;label&quot;: &quot;Sub 70 009&quot;, &quot;d&quot;: &quot;s70-mallet-1440.webp&quot;, &quot;p&quot;: &quot;s70-mallet-390.webp&quot;}, {&quot;label&quot;: &quot;L.A.B. Mezz.2i&quot;, &quot;d&quot;: &quot;x-mallet-1440.webp&quot;, &quot;p&quot;: &quot;x-mallet-390.webp&quot;}]">
+  <h3>Eclipse Mallet</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">Takomo wins. We beat Sub 70 and L.A.B.</p><ul class="why"><li>Trust: same as the Blade. Takomo puts proof right by the button.</li><li>Flow: L.A.B. is a buy box and a footer, nothing to read. Ours tells the story, then the specs.</li><li>Images: our on-course photo next to the copy now matches Takomo&#x27;s video spot.</li></ul><ul class="fix"><li class="done"><span>Done on preview</span>Review count, thumbnails and card icons. Live.</li><li class="done"><span>Done on preview</span>Real clip in the gallery. Live.</li></ul></div>
+</section><section class="cmp" id="carver" data-cols="[{&quot;label&quot;: &quot;Lucky before&quot;, &quot;d&quot;: &quot;lk-carver-1440.webp&quot;, &quot;p&quot;: &quot;lk-carver-390.webp&quot;}, {&quot;label&quot;: &quot;Lucky live now&quot;, &quot;d&quot;: &quot;v-carver-1440.webp&quot;, &quot;p&quot;: &quot;v-carver-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo SF002&quot;, &quot;d&quot;: &quot;tk-carver-1440.webp&quot;, &quot;p&quot;: &quot;tk-carver-390.webp&quot;}, {&quot;label&quot;: &quot;Sub 70 JB v2&quot;, &quot;d&quot;: &quot;s70-carver-1440.webp&quot;, &quot;p&quot;: &quot;s70-carver-390.webp&quot;}, {&quot;label&quot;: &quot;Stix 56&quot;, &quot;d&quot;: &quot;x-carver-1440.webp&quot;, &quot;p&quot;: &quot;x-carver-390.webp&quot;}]">
+  <h3>Carver 02</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">We win, just ahead of Takomo.</p><ul class="why"><li>Flow: our loft and grind grid with bounce is one tap. Takomo and Sub 70 use drop-downs.</li><li>Trust: 673 reviews is our biggest number. It now shows by the stars.</li><li>Images: Takomo still has video. Stix is clean but says little.</li></ul><ul class="fix"><li class="done"><span>Done on preview</span>Review count, thumbnails and card icons. Live.</li><li class="done"><span>Done on preview</span>Real clip in the gallery. Live.</li></ul></div>
+</section><section class="cmp" id="stryker" data-cols="[{&quot;label&quot;: &quot;Lucky before&quot;, &quot;d&quot;: &quot;lk-stryker-1440.webp&quot;, &quot;p&quot;: &quot;lk-stryker-390.webp&quot;}, {&quot;label&quot;: &quot;Lucky live now&quot;, &quot;d&quot;: &quot;v-stryker-1440.webp&quot;, &quot;p&quot;: &quot;v-stryker-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo IGNIS fairway&quot;, &quot;d&quot;: &quot;tk-stryker-1440.webp&quot;, &quot;p&quot;: &quot;tk-stryker-390.webp&quot;}, {&quot;label&quot;: &quot;Sub 70 949X hybrid&quot;, &quot;d&quot;: &quot;s70-stryker-1440.webp&quot;, &quot;p&quot;: &quot;s70-stryker-390.webp&quot;}, {&quot;label&quot;: &quot;Stix hybrid&quot;, &quot;d&quot;: &quot;x-stryker-1440.webp&quot;, &quot;p&quot;: &quot;x-stryker-390.webp&quot;}]">
+  <h3>Stryker</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">Takomo wins by a little.</p><ul class="why"><li>Clarity: ours is simpler. One loft, one shaft, one button.</li><li>Trust: Takomo shows delivery dates and a video. Ours shows ships in 1 to 2 days.</li><li>Phone: our spec table was cut off. Fixed.</li></ul><ul class="fix"><li class="done"><span>Done on preview</span>Spec table, review count, thumbnails, card icons. Live.</li></ul></div>
+</section><section class="cmp" id="havoc" data-cols="[{&quot;label&quot;: &quot;Lucky Havoc page&quot;, &quot;d&quot;: &quot;lk-havoc-1440.webp&quot;, &quot;p&quot;: &quot;lk-havoc-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo IGNIS D2 driver&quot;, &quot;d&quot;: &quot;tk-havoc-1440.webp&quot;, &quot;p&quot;: &quot;tk-havoc-390.webp&quot;}, {&quot;label&quot;: &quot;Sub 70 859 driver&quot;, &quot;d&quot;: &quot;s70-havoc-1440.webp&quot;, &quot;p&quot;: &quot;s70-havoc-390.webp&quot;}, {&quot;label&quot;: &quot;Stix P02 driver&quot;, &quot;d&quot;: &quot;x-havoc-1440.webp&quot;, &quot;p&quot;: &quot;x-havoc-390.webp&quot;}]">
+  <h3>Havoc (our page is the sign-up page; the product page is still a draft)</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">Not a fair fight yet. Ours is built to collect emails, theirs to sell.</p><ul class="why"><li>Ours does its one job well: big look, the email box up top and again at the end.</li><li>On phones there is a long black stretch where the scroll animation plays. Check it on a real phone.</li><li>When Havoc goes on sale, the product page needs Takomo&#x27;s buy box: shaft picker, review count, delivery date.</li></ul><ul class="fix"><li class="todo"><span>Not done</span>Check the black stretch on a phone. Build the Havoc product page from the club template before Jan 6.</li></ul></div>
+</section><section class="cmp" id="irons" data-cols="[{&quot;label&quot;: &quot;Lucky LGI01 page&quot;, &quot;d&quot;: &quot;lk-irons-1440.webp&quot;, &quot;p&quot;: &quot;lk-irons-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo Iron 101 MKII&quot;, &quot;d&quot;: &quot;tk-irons-1440.webp&quot;, &quot;p&quot;: &quot;tk-irons-390.webp&quot;}, {&quot;label&quot;: &quot;Sub 70 699 v3&quot;, &quot;d&quot;: &quot;s70-irons-1440.webp&quot;, &quot;p&quot;: &quot;s70-irons-390.webp&quot;}]">
+  <h3>LGI01 irons (our page is the sign-up page)</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">Takomo wins.</p><ul class="why"><li>Images: Takomo uses real photos of real golfers. Ours is gold renders only.</li><li>Trust: Takomo shows hundreds of reviews and an award badge. Ours has no iron reviews yet.</li><li>Clarity: our forgiveness bars and spec grid are as clear as theirs.</li></ul><ul class="fix"><li class="todo"><span>Not done</span>Real iron photos and one swing clip before Jan 20.</li></ul></div>
+</section><h2 id="pages">Other pages</h2><section class="cmp" id="havoc-page" data-cols="[{&quot;label&quot;: &quot;Lucky Havoc&quot;, &quot;d&quot;: &quot;lk-havoc-1440.webp&quot;, &quot;p&quot;: &quot;lk-havoc-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo LUMO launch&quot;, &quot;d&quot;: &quot;tkl-havoc-1440.webp&quot;, &quot;p&quot;: &quot;tkl-havoc-390.webp&quot;}]">
+  <h3>Havoc sign-up page</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">Takomo wins on proof. We win on focus.</p><ul class="why"><li>Takomo shows real people, a review quote and a Shop button on each model.</li><li>Ours has one job, the email box, and repeats it. That is right for a pre-launch page.</li><li>Ours has no real person in it yet.</li></ul><ul class="fix"><li class="todo"><span>Not done</span>Add one real swing photo when we have it.</li></ul></div>
+</section><section class="cmp" id="irons-page" data-cols="[{&quot;label&quot;: &quot;Lucky LGI01&quot;, &quot;d&quot;: &quot;lk-irons-1440.webp&quot;, &quot;p&quot;: &quot;lk-irons-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo Original irons&quot;, &quot;d&quot;: &quot;tkp-irons-1440.webp&quot;, &quot;p&quot;: &quot;tkp-irons-390.webp&quot;}]">
+  <h3>LGI01 irons page</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">Takomo wins.</p><ul class="why"><li>Takomo shows the price and a Shop button on every iron.</li><li>Real photos of irons in a bag and on the course.</li><li>Ours reads well, but every image is a render.</li></ul><ul class="fix"><li class="todo"><span>Not done</span>Real iron photos (same as fix 7).</li></ul></div>
+</section><section class="cmp" id="ironsvs" data-cols="[{&quot;label&quot;: &quot;Lucky irons vs big names&quot;, &quot;d&quot;: &quot;lk-ironsvs-1440.webp&quot;, &quot;p&quot;: &quot;lk-ironsvs-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo vs used clubs&quot;, &quot;d&quot;: &quot;tk-ironsvs-1440.webp&quot;, &quot;p&quot;: &quot;tk-ironsvs-390.webp&quot;}]">
+  <h3>Irons vs big names</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">Tie. We are clearer, Takomo has more proof.</p><ul class="why"><li>Ours: one clean table, row by row, easy to scan.</li><li>Takomo: award badge, 3,142 reviews and product cards with Buy buttons.</li><li>Nothing to fix until the irons have reviews.</li></ul><ul class="fix"></ul></div>
+</section><section class="cmp" id="allclubs" data-cols="[{&quot;label&quot;: &quot;Lucky all clubs&quot;, &quot;d&quot;: &quot;lk-allclubs-1440.webp&quot;, &quot;p&quot;: &quot;lk-allclubs-390.webp&quot;}, {&quot;label&quot;: &quot;Lucky live now&quot;, &quot;d&quot;: &quot;v-allclubs-1440.webp&quot;, &quot;p&quot;: &quot;v-allclubs-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo golf clubs&quot;, &quot;d&quot;: &quot;tk-allclubs-1440.webp&quot;, &quot;p&quot;: &quot;tk-allclubs-390.webp&quot;}, {&quot;label&quot;: &quot;Sub 70 clubs&quot;, &quot;d&quot;: &quot;s70-allclubs-1440.webp&quot;, &quot;p&quot;: &quot;s70-allclubs-390.webp&quot;}]">
+  <h3>All clubs page</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">Close now. Takomo still shows more clubs per screen.</p><ul class="why"><li>Takomo: 10 clubs with price and stars in the first two screens, 2 per row.</li><li>Ours: big sections and one club per screen on phones. It looks premium but takes long to scroll.</li><li>Sub 70 is long text first, clubs later.</li></ul><ul class="fix"><li class="done"><span>Done on preview</span>2 clubs per row on phones. Live.</li></ul></div>
+</section><section class="cmp" id="compare" data-cols="[{&quot;label&quot;: &quot;Lucky vs big names&quot;, &quot;d&quot;: &quot;lk-compare-1440.webp&quot;, &quot;p&quot;: &quot;lk-compare-390.webp&quot;}, {&quot;label&quot;: &quot;Sub 70 compare&quot;, &quot;d&quot;: &quot;s70-compare-1440.webp&quot;, &quot;p&quot;: &quot;s70-compare-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo vs used clubs&quot;, &quot;d&quot;: &quot;tk-ironsvs-1440.webp&quot;, &quot;p&quot;: &quot;tk-ironsvs-390.webp&quot;}]">
+  <h3>Lucky vs big names</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">We win.</p><ul class="why"><li>Ours reads like an argument: price, where the money goes, then proof.</li><li>Sub 70 is a raw spec dump.</li><li>Takomo&#x27;s is close, with stronger trust badges.</li></ul><ul class="fix"></ul></div>
+</section><section class="cmp" id="bf" data-cols="[{&quot;label&quot;: &quot;Lucky Black Friday&quot;, &quot;d&quot;: &quot;lk-bf-1440.webp&quot;, &quot;p&quot;: &quot;lk-bf-390.webp&quot;}, {&quot;label&quot;: &quot;Takomo Black Friday&quot;, &quot;d&quot;: &quot;tk-bf-1440.webp&quot;, &quot;p&quot;: &quot;tk-bf-390.webp&quot;}, {&quot;label&quot;: &quot;Stix Black Friday&quot;, &quot;d&quot;: &quot;x-bf-1440.webp&quot;, &quot;p&quot;: &quot;x-bf-390.webp&quot;}]">
+  <h3>Black Friday page</h3>
+  <div class="bar"><div class="tabs" role="group" aria-label="View"><button type="button" data-w="d" aria-pressed="true">Desktop</button><button type="button" data-w="p" aria-pressed="false">Phone</button></div><span class="hint">Scroll inside the box. All columns move together.</span></div>
+  <div class="scroll"><div class="cols"></div></div>
+  <div class="verdict"><p class="win">We win on getting to the bag. Takomo wins on urgency.</p><ul class="why"><li>Ours: pick hand and loft and add to the bag right on the page.</li><li>Takomo: a countdown clock and pictures of the free club at each tier.</li><li>Stix: was and now prices on every set.</li></ul><ul class="fix"><li class="todo"><span>Not done</span>The Black Friday page belongs to the BF session. No changes here.</li></ul></div>
+</section>
+</div>
+
+<script>
+document.querySelectorAll('.cmp').forEach(function(sec){
+  var cols = JSON.parse(sec.dataset.cols), box = sec.querySelector('.cols'), sc = sec.querySelector('.scroll'), btns = sec.querySelectorAll('.tabs button');
+  function draw(w){
+    box.innerHTML = '';
+    cols.forEach(function(c){
+      var d = document.createElement('div'); d.className = 'col' + (/^Lucky/.test(c.label) ? ' us' : '');
+      var l = document.createElement('div'); l.className = 'lab'; l.textContent = c.label; d.appendChild(l);
+      var f = c[w];
+      if (f){ var i = new Image(); i.src = 'img/' + f; i.alt = c.label + (w === 'd' ? ', desktop' : ', phone'); i.loading = 'lazy'; i.width = w === 'd' ? 520 : 300; d.appendChild(i); }
+      else { var m = document.createElement('p'); m.className = 'miss'; m.style.width = (w === 'd' ? 520 : 300) + 'px'; m.textContent = 'This page would not load for a screenshot.'; d.appendChild(m); }
+      box.appendChild(d);
+    });
+    sc.scrollTop = 0;
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.w === w ? 'true' : 'false'); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ draw(b.dataset.w); }); });
+  draw(window.innerWidth < 700 ? 'p' : 'd');
+});
+</script>

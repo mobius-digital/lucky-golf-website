@@ -1,0 +1,208 @@
+{%- comment -%}
+  Nov 15 rebuild (Cole: "cohesive copy, Takomo's images, everything in the cards"). Black Friday, early access, Cyber Monday
+  and the postcard stage all use this one layout and one deal line: 3 clubs = a free wedge, 2 clubs = $50 off, both with
+  free shipping. Nov 18: no free towel or divot tool with clubs (they're bag add-ons now). Club pictures are Takomo-framed: head at the top, shaft running down out of the card.
+  Params: s (section settings). Club data comes from window.LG_BF.clubs; lg-bf3.js builds the club cards and handles the bag.
+{%- endcomment -%}
+{%- liquid
+  assign t2 = settings.sale_bf_t2 | default: 50
+  assign t3 = settings.sale_bf_t3 | default: 100
+  assign put_bf = settings.sale_putter_bf | default: 169
+  assign put_was = settings.sale_putter_was | default: 229
+  assign hyb_bf = settings.sale_hybrid_bf | default: 169
+  assign hyb_was = settings.sale_hybrid_was | default: 219
+  assign free_ship = settings.lg_free_shipping | default: 145
+-%}
+{%- if part == 'top' -%}
+<div class="b3" data-b3 data-bf-show="early mail list live cm soon" hidden data-t2="{{ t2 }}" data-t3="{{ t3 }}" data-e2="{{ s.early_t2 | default: 20 }}" data-e3="{{ s.early_t3 | default: 50 }}" data-put-eb="{{ settings.sale_putter_eb | default: 209 }}" data-hyb-eb="{{ settings.sale_hybrid_eb | default: 169 }}" data-put-bf="{{ put_bf }}" data-put-was="{{ put_was }}" data-hyb-bf="{{ hyb_bf }}" data-hyb-was="{{ hyb_was }}"
+  data-img-gold="{{ 'lg-bf3-gold.webp' | asset_url }}" data-img-black="{{ 'lg-bf3-black.webp' | asset_url }}" data-img-mallet="{{ 'lg-bf3-mallet.webp' | asset_url }}" data-img-stryker="{{ 'lg-bf3-stryker.webp' | asset_url }}">
+
+  {%- comment -%} Nov 21 to 23: no deal running. Say when it starts and take emails. {%- endcomment -%}
+  <section class="b3-band b3-soon" data-bf-show="soon" hidden aria-labelledby="b3-soon-h">
+    <div class="b3-in">
+      <p class="b3-k">Black Friday</p>
+      <h2 class="b3-h" id="b3-soon-h">Buy 2 clubs, get a free wedge. Starts Tuesday, Nov 24.</h2>
+      <p class="b3-l">Get on the list and we email you the minute it opens.</p>
+      <form class="b3-form" data-b3-signup data-list="W9h4gY" data-src="BF page: starts Nov 24">
+        <label class="b3-sr" for="b3-soon-email">Email</label>
+        <input id="b3-soon-email" type="email" name="email" required placeholder="Your email" autocomplete="email">
+        <button type="submit" class="b3-btn">Tell me when it opens</button>
+        <p class="b3-ok" hidden>You're on the list. We'll email you when it opens.</p>
+      </form>
+    </div>
+  </section>
+
+  {%- comment -%} Nov 15 pm: one layout for Early Black Friday and Black Friday; only the numbers change. {%- endcomment -%}
+  {%- assign e2 = s.early_t2 | default: 20 -%}{%- assign e3 = s.early_t3 | default: 50 -%}
+  {%- assign put_eb = settings.sale_putter_eb | default: 209 -%}{%- assign hyb_eb = settings.sale_hybrid_eb | default: 169 -%}
+  {%- assign towel = all_products['gold-golf-towel'] -%}
+  {%- assign modes = 'bf,early' | split: ',' -%}
+  {%- for mode in modes -%}
+  {%- if mode == 'bf' -%}{%- assign show = 'mail list live cm' -%}{%- else -%}{%- assign show = 'early' -%}{%- endif -%}
+  <section class="b3-band b3-unlock" data-bf-show="{{ show }}" hidden aria-labelledby="b3-unlock-h-{{ mode }}">
+    <div class="b3-in">
+      <p class="b3-k" id="b3-unlock-h-{{ mode }}">{% if mode == 'bf' %}Shop and unlock{% else %}Early Black Friday · ends Nov 20{% endif %}</p>
+      <div class="b3-tiers">
+        <a class="b3-tier is-top" href="#b3-shop">
+          {%- if mode == 'bf' -%}
+          <span class="b3-tier-tx"><b>Free wedge</b><span>Buy any 2 clubs</span><small>or ${{ t3 }} off any third club</small></span>
+          {%- else -%}
+          <span class="b3-tier-tx"><b>${{ e3 }} off</b><span>Buy any 3 clubs</span><small>+ free shipping</small></span>
+          {%- endif -%}
+          <img src="{{ 'lg-bf3-gold.webp' | asset_url }}" alt="Gold Carver wedge" width="1400" height="1400" loading="eager">
+        </a>
+        <a class="b3-tier" href="#b3-shop">
+          {%- if mode == 'bf' -%}
+          <span class="b3-tier-tx"><b>Or ${{ t2 }} off</b><span>Just want 2 clubs?</span><small>${{ t2 }} off any 2</small></span>
+          {%- else -%}
+          <span class="b3-tier-tx"><b>${{ e2 }} off</b><span>Buy any 2 clubs</span><small>+ free shipping</small></span>
+          {%- endif -%}
+          <img src="{{ 'lg-bf3-black.webp' | asset_url }}" alt="Black Carver wedge" width="1400" height="1400" loading="eager">
+        </a>
+      </div>
+      {%- if mode == 'bf' -%}
+      <div class="b3-ex">
+        <p class="b3-ex-k">How it adds up</p>
+        <div class="b3-ex-row">
+          <a class="b3-ex-it" href="#b3-shop"><span class="b3-ex-th"><img src="{{ 'lg-bf3-mallet.webp' | asset_url }}" alt="" loading="lazy"><img src="{{ 'lg-bf3-black.webp' | asset_url }}" alt="" loading="lazy"></span><span class="b3-ex-tx"><small>Pick any</small><b>2 clubs</b></span></a>
+          <span class="b3-ex-plus" aria-hidden="true">+</span>
+          <a class="b3-ex-it is-free" href="#b3-shop"><span class="b3-ex-th"><img src="{{ 'lg-bf3-gold.webp' | asset_url }}" alt="" loading="lazy"></span><span class="b3-ex-tx"><small>Your 3rd club</small><b>Gold Carver</b></span><span class="b3-ex-pr"><s>$99</s>$0</span></a>
+        </div>
+        <p class="b3-ex-note">Buy 2, the third is free: ${{ t3 }} comes off any 3 clubs. Plus free shipping. No code.</p>
+      </div>
+      {%- endif -%}
+      <p class="b3-k b3-gap">Also on sale</p>
+      <div class="b3-also">
+        <a class="b3-mini" href="#b3-shop"><img src="{{ 'lg-bf3-mallet.webp' | asset_url }}" alt="" width="1400" height="1400" loading="lazy"><span><b>Putters</b><small style="display:block;font-size:12px;opacity:.8">Head cover included</small><i><em>${% if mode == 'bf' %}{{ put_bf }}{% else %}{{ put_eb }}{% endif %}</em> <s>${{ put_was }}</s></i></span></a>
+        <a class="b3-mini" href="#b3-shop"><img src="{{ 'lg-bf3-stryker.webp' | asset_url }}" alt="" width="1400" height="1400" loading="lazy"><span><b>Stryker</b><i><em>${% if mode == 'bf' %}{{ hyb_bf }}{% else %}{{ hyb_eb }}{% endif %}</em> <s>${{ hyb_was }}</s></i></span></a>
+        <a class="b3-mini is-prod" href="#apparel"><span class="b3-duo"><img src="{{ all_products['azalea-classic-polo'].featured_image | image_url: width: 240 }}" alt="" loading="lazy"><img src="{{ all_products['white-gold-classic-hat'].featured_image | image_url: width: 240 }}" alt="" loading="lazy"></span><span><b>Polos + hats</b><i><em>{% if mode == 'bf' %}Buy 1, get 1 free{% else %}2nd one 50% off{% endif %}</em></i></span></a>
+        <a class="b3-mini is-prod" href="#b3-acc"><span class="b3-duo"><img src="{{ all_products['white-gold-mallet-putter-cover'].images[1] | default: all_products['white-gold-mallet-putter-cover'].featured_image | image_url: width: 240 }}" alt="" loading="lazy"><img src="{{ all_products['gold-golf-towel'].featured_image | image_url: width: 240 }}" alt="" loading="lazy"></span><span><b>Accessories</b><i><em>{% if mode == 'bf' %}{{ s.gear_off | default: 25 }}{% else %}{{ s.gear_off_early | default: 15 }}{% endif %}% off</em></i></span></a>
+      </div>
+
+      <h2 class="b3-h b3-gap">How it works</h2>
+      <ol class="b3-how">
+        {%- if mode == 'bf' -%}
+        <li><b>1/ Pick 2 clubs</b><span>Any mix: Carver wedges, the Eclipse Mallet, the Stryker.</span></li>
+        <li><b>2/ Pick your free wedge in your bag</b><span>A gold Carver, any loft. Or take ${{ t3 }} off any third club. Just want 2? ${{ t2 }} off. No code.</span></li>
+        {%- else -%}
+        <li><b>1/ Pick 2 or 3 clubs</b><span>Any mix: Carver wedges, the Eclipse Mallet, the Stryker.</span></li>
+        <li><b>2/ The deal comes off in your bag</b><span>${{ e2 }} off 2 clubs, ${{ e3 }} off 3. 2 clubs ship free. No code.</span></li>
+        {%- endif -%}
+        <li><b>3/ Pick hand, loft and grind</b><span>Right on each club below. Ships in 1 to 2 business days.</span></li>
+      </ol>
+
+      <h2 class="b3-h b3-gap">Combos most golfers buy</h2>
+      <div class="b3-combos">
+        {%- assign combos = 'gapper,twotone,updown' | split: ',' -%}
+        {%- for cb in combos -%}
+        {%- if mode == 'bf' -%}{%- assign mp = put_bf -%}{%- else -%}{%- assign mp = put_eb -%}{%- endif -%}
+        {%- case cb -%}
+          {%- when 'gapper' -%}{%- assign nm = 'The Gapper' -%}{%- assign what = '3 gold wedges' -%}{%- assign a = 'gold' -%}{%- assign an = 'Carver 02 Gold' -%}{%- assign ap = 99 -%}{%- assign pieces = 'carver::Gold,carver::Gold,carver::Gold' -%}
+          {%- when 'twotone' -%}{%- assign nm = 'Two-Tone' -%}{%- assign what = '1 black + 2 gold wedges' -%}{%- assign a = 'black' -%}{%- assign an = 'Carver 02 Black' -%}{%- assign ap = 119 -%}{%- for v in all_products['lucky-golf-lgw02-gold'].variants -%}{%- if v.title contains 'Black' -%}{%- assign ap = v.price | divided_by: 100 -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- assign pieces = 'carver::Black,carver::Gold,carver::Gold' -%}
+          {%- when 'updown' -%}{%- assign nm = 'Up and Down' -%}{%- assign what = 'Mallet putter + 2 gold wedges' -%}{%- assign a = 'mallet' -%}{%- assign an = 'Eclipse Mallet' -%}{%- assign ap = mp -%}{%- assign pieces = 'mallet,carver::Gold,carver::Gold' -%}
+        {%- endcase -%}
+        {%- assign full = ap | plus: 99 | plus: 99 -%}
+        {%- if mode == 'bf' -%}{%- assign pay = full | minus: t3 -%}{%- else -%}{%- assign pay = full | minus: e3 -%}{%- endif -%}
+        <article class="b3-combo">
+          <p class="b3-combo-k">{{ nm }}</p>
+          <h3>{{ what }}</h3>
+          <ul>
+            <li><span class="b3-th"><img src="{{ 'lg-bf3-' | append: a | append: '.webp' | asset_url }}" alt="" loading="lazy"></span><span>{{ an }}</span><b>${{ ap }}</b></li>
+            <li><span class="b3-th"><img src="{{ 'lg-bf3-gold.webp' | asset_url }}" alt="" loading="lazy"></span><span>Carver 02 Gold</span><b>$99</b></li>
+            {%- if mode == 'bf' -%}
+            <li class="is-free"><span class="b3-th"><img src="{{ 'lg-bf3-gold.webp' | asset_url }}" alt="" loading="lazy"></span><span>Carver 02 Gold<em>Your free wedge</em></span><b><s>$99</s> Free</b></li>
+            {%- else -%}
+            <li><span class="b3-th"><img src="{{ 'lg-bf3-gold.webp' | asset_url }}" alt="" loading="lazy"></span><span>Carver 02 Gold</span><b>$99</b></li>
+            <li class="is-free"><span class="b3-th is-tag">${{ e3 }}</span><span>Early Black Friday<em>3 clubs</em></span><b>&minus;${{ e3 }}</b></li>
+            {%- endif -%}
+          </ul>
+          <p class="b3-combo-pay"><span>You pay</span><b>${{ pay }}</b><s>${{ full }}</s></p>
+          <p class="b3-combo-plus">{% if mode == 'bf' %}+ free shipping{% else %}+ free shipping. Ends Nov 20.{% endif %}</p>
+          <button type="button" class="b3-btn" data-card data-pieces="{{ pieces }}" data-name="{{ nm }}">Pick hand and lofts</button>
+        </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- endfor -%}
+
+  <section class="b3-band b3-shopband" id="b3-shop" aria-labelledby="b3-shop-h">
+    <div class="b3-in">
+      <h2 class="b3-h" id="b3-shop-h">Shop clubs</h2>
+      <p class="b3-l" data-bf-show="mail list live cm" hidden><b class="b3-gold">Buy 2 clubs, get a free wedge.</b> Or ${{ t3 }} off any third club. Just want 2? ${{ t2 }} off.</p>
+      <p class="b3-l" data-bf-show="early" hidden><b class="b3-gold">3 clubs: ${{ e3 }} off. 2 clubs: ${{ e2 }} off.</b> 2 clubs ship free. Ends Nov 20.</p>
+      <p class="b3-l" data-bf-show="soon" hidden>Black Friday prices start Tuesday, Nov 24.</p>
+      <div class="b3-grid" data-b3-clubs></div>
+    </div>
+  </section>
+
+</div>
+{%- else -%}
+<div class="b3" data-bf-show="early mail list live cm soon" hidden>
+  {%- assign acc_tabs = 'acc_1,acc_4,acc_5,acc_2,acc_3' | split: ',' -%}
+  <section class="b3-band b3-light" id="b3-acc" aria-labelledby="b3-acc-h">
+    <div class="b3-in">
+      <h2 class="b3-h" id="b3-acc-h">Accessories</h2>
+      <p class="b3-l" data-bf-show="mail list live cm" hidden>{{ s.gear_off | default: 25 }}% off. New colours first.</p><p class="b3-l" data-bf-show="early" hidden>{{ s.gear_off_early | default: 15 }}% off. New colours first.</p>
+      <div class="b3-tabs" role="tablist" aria-label="Accessories">
+        {%- for t in acc_tabs -%}{%- if s[t] != blank and s[t].products_count > 0 -%}
+        <button type="button" role="tab" class="b3-tab" data-b3-tab="{{ t }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ s[t].title | replace: 'Head Covers', 'Head covers' | replace: 'Divot Tools', 'Divot tools' }}</button>
+        {%- endif -%}{%- endfor -%}
+      </div>
+      <div class="b3-sub" data-b3-sub>
+        <button type="button" class="b3-chip" data-b3-kind="" aria-pressed="true">All</button>
+        <button type="button" class="b3-chip" data-b3-kind="driver" aria-pressed="false">Driver</button>
+        <button type="button" class="b3-chip" data-b3-kind="mallet" aria-pressed="false">Mallet putter</button>
+        <button type="button" class="b3-chip" data-b3-kind="blade" aria-pressed="false">Blade putter</button>
+      </div>
+      {%- assign keep = 100 | minus: s.gear_off -%}{%- assign ekeep = 100 | minus: s.gear_off_early -%}
+      {%- for t in acc_tabs -%}{%- if s[t] != blank and s[t].products_count > 0 -%}
+      <div class="b3-acc" data-b3-pane="{{ t }}"{% unless forloop.first %} hidden{% endunless %}>
+        {%- for pass in (1..2) -%}{%- for p in s[t].products -%}{%- if p.available -%}
+        {%- assign isnew = false -%}{%- if p.tags contains 'preorder' -%}{%- assign isnew = true -%}{%- endif -%}
+        {%- if pass == 1 and isnew == false -%}{%- continue -%}{%- endif -%}{%- if pass == 2 and isnew -%}{%- continue -%}{%- endif -%}
+        {%- assign kind = '' -%}{%- if p.handle contains 'driver' -%}{%- assign kind = 'driver' -%}{%- elsif p.handle contains 'mallet' -%}{%- assign kind = 'mallet' -%}{%- elsif p.handle contains 'blade' -%}{%- assign kind = 'blade' -%}{%- endif -%}
+        {%- assign sale = p.price | times: keep | divided_by: 100.0 | round -%}{%- assign esale = p.price | times: ekeep | divided_by: 100.0 | round -%}
+        <article class="b3-ac" data-kind="{{ kind }}">
+          {%- comment %} Nov 17 (Cole): driver and mallet covers show their front (the 2nd photo); the back is the hover {% endcomment -%}
+          {%- assign im1 = p.featured_image -%}{%- assign im2 = p.images[1] -%}
+          {%- if p.images.size > 1 and p.handle contains 'driver-cover' or p.images.size > 1 and p.handle contains 'mallet-putter-cover' -%}{%- assign im1 = p.images[1] -%}{%- assign im2 = p.featured_image -%}{%- endif -%}
+          {%- capture pv -%}[{%- for v in p.variants -%}{"id":{{ v.id }},"t":{{ v.title | replace: ' / ', ', ' | json }},"a":{{ v.available }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endcapture -%}
+          <div class="b3-ac-top">
+          <a class="b3-ac-ph" href="{{ p.url }}">
+            <img src="{{ im1 | image_url: width: 600 }}" alt="{{ p.title | escape }}" loading="lazy" width="600" height="600">
+            {%- if im2 %}<img class="is-alt" src="{{ im2 | image_url: width: 600 }}" alt="" loading="lazy" width="600" height="600">{% endif -%}
+            {%- if isnew %}<i class="b3-new">New</i>{% endif -%}
+          </a>
+          <button type="button" class="b3-plus" data-b3-plus="{{ pv | escape }}" data-b3-name="{{ p.title | escape }}" data-b3-img="{{ im1 | image_url: width: 600 }}" aria-label="Add {{ p.title | escape }} to bag"><span aria-hidden="true">+</span></button>
+          </div>
+          <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+          <p class="b3-ac-pr"><span data-bf-show="mail list live cm" hidden><b>{{ sale | money_without_trailing_zeros }}</b> <s>{{ p.price | money_without_trailing_zeros }}</s></span><span data-bf-show="early" hidden><b>{{ esale | money_without_trailing_zeros }}</b> <s>{{ p.price | money_without_trailing_zeros }}</s></span><span data-bf-show="soon over" hidden><b>{{ p.price | money_without_trailing_zeros }}</b></span></p>
+          {%- if false and isnew and p.selected_or_first_available_variant.inventory_quantity < 1 %}<p class="b3-ac-pre" data-b3-pre>Pre-order. Ships the week of Nov 23.</p>{% endif -%}
+        </article>
+        {%- endif -%}{%- endfor -%}{%- endfor -%}
+      </div>
+      {%- endif -%}{%- endfor -%}
+    </div>
+  </section>
+
+  <section class="b3-band b3-faq" data-bf-show="mail list live cm" hidden aria-labelledby="b3-faq-h">
+    <div class="b3-in b3-narrow">
+      <p class="b3-k">FAQ</p>
+      <h2 class="b3-h" id="b3-faq-h">Questions and answers</h2>
+      <div class="b3-qs">
+        <details><summary>How does the free wedge work?</summary><p>Add any 2 clubs, then pick a free gold Carver in your bag. 3 gold Carvers cost ${{ 99 | times: 3 | minus: t3 }}. No code.</p></details>
+        <details><summary>Which clubs count?</summary><p>Carver wedges in gold and black, the Eclipse Mallet and the Stryker. Polos, hats and accessories have their own deals.</p></details>
+        <details><summary>What if I want a different third club?</summary><p>Take ${{ t3 }} off any third club instead: a putter or the Stryker. The black Carver is $99 for Black Friday, so it can be your free wedge too.</p></details>
+        <details><summary>What do I get with 2 clubs?</summary><p>${{ t2 }} off.</p></details>
+        <details><summary>Is shipping free?</summary><p>Yes on any order from ${{ free_ship }}. Every free wedge order clears that.</p></details>
+        <details><summary>Can I pick my hand, loft and grind?</summary><p>Yes. Every Carver comes right or left handed, 50&deg; to 60&deg;, in the K grind (all-rounder) and some lofts in the S grind (for opening the face).</p></details>
+        <details><summary>When does it end?</summary><p>Monday, Nov 30 at midnight Central.</p></details>
+        <details><summary>When will it get here?</summary><p>Orders ship in 1 to 2 business days. For Christmas, order by {{ s.xmas_std | default: 'Dec 13' }}.</p></details>
+        <details><summary>Can I send it back?</summary><p>Yes, you have sixty days on clubs.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="b3-toast" data-b3-toast role="status" aria-live="polite" hidden></div>
+{%- endif -%}

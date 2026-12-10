@@ -1,0 +1,46 @@
+{%- comment -%} The green bar above the header: short true lines, each a link. {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+{%- comment %} Nov 18 (Cole): while the club deal runs (snippets/lg-dealbar sets html[data-deal]) one bigger line with Learn more, like Takomo's, replaces the ticker (round 5, Nov 19: the ads' sentence) {% endcomment -%}
+<div class="dbx-strip"><a href="/pages/black-friday"><b>Black Friday &middot; Buy 2 clubs, <i>get a free wedge</i></b></a><button type="button" class="dbx-how" data-dbx-how><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Learn more</span></button></div>
+{%- comment %} Nov 30 (Cole): Cyber Week Dec 1 to Fri Dec 4 11:59pm CT. Shown by the clock only. {% endcomment -%}
+<div class="cw-strip" data-cw-strip hidden><a href="/pages/cyber-week"><b>Cyber Week &middot; Wedges $77 &middot; Putters $149</b><span> &middot; Any 3 wedges $177 &middot; Ends Friday</span></a></div>
+<style>.cw-strip{background:#e7c46a;color:#0b0b0b;text-align:center;font-size:13px;letter-spacing:.02em;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}.cw-strip a{color:inherit;text-decoration:none}.cw-strip b{font-weight:700}@media (max-width:520px){.cw-strip span{display:none}}</style>
+<script>(function(){var n=Date.now(),s=document.querySelector('[data-cw-strip]');if(s&&n>=Date.parse('2026-12-01T00:00:00-06:00')&&n<Date.parse('2026-12-05T00:00:00-06:00')||s&&/[?&]cw=on/.test(location.search))s.hidden=false;})();</script>
+<div class="lg-tick"><div class="lg-tick-in">
+  {%- comment -%} the Carver sets line: only while the offer runs (snippets/lg-cs) {%- endcomment -%}
+  {%- if settings.cs_on and settings.cs_bar != blank -%}<a class="cs-tick" href="{{ settings.cs_url | default: '/pages/carver-sets' }}" data-cs-show="on"><span class="cs-full">{{ settings.cs_bar }}</span>{% if settings.cs_bar_short != blank %}<span class="cs-short">{{ settings.cs_bar_short }}</span>{% endif %}<span class="cs-clk" data-cs-clock><span class="cs-full">{{ settings.cs_bar_clock | default: 'Ends in' }} </span><span data-cs-to="end"></span></span></a>{%- endif -%}
+  {%- comment %} Nov 13 (Cole): on Black Friday the bar states the deal, like Takomo's. {% endcomment -%}
+  {%- if settings.sale_on -%}<style>.lg-tick a.lg-bf-tick{color:var(--lg-on-dark,#F4F3F0);font-weight:700}html:not([data-sale="bf"]) .lg-tick a.lg-bf-tick{display:none!important}html[data-sale="bf"] .lg-tick-in a.lg-bf-tick{display:inline-flex!important}</style><a class="lg-bf-tick" href="/pages/black-friday" data-sale-show="bf"><span class="bf-tick2"><b>Black Friday &middot; Buy 2 clubs, get a free wedge</b><span>Or take ${{ settings.sale_bf_t2 | default: 50 }} off 2 clubs &middot; <span data-bf-tick-clock data-short>Monday</span></span></span></a>{%- endif -%}
+  {%- for block in section.blocks -%}
+    <a href="{{ block.settings.url | default: '#' }}"{% if settings.sale_on %} data-sale-show="eb off"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.text }}</a>
+  {%- endfor -%}
+  {%- if section.settings.show_country and localization.available_countries.size > 1 -%}
+    {%- form 'localization', class: 'lg-loc' -%}
+      <label for="lg-country">Delivery to</label>
+      <select id="lg-country" name="country_code" onchange="this.form.submit()">
+        {%- for c in localization.available_countries -%}<option value="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.name }} ({{ c.currency.iso_code }})</option>{%- endfor -%}
+      </select>
+      <input type="hidden" name="return_to" value="{{ request.path }}">
+    {%- endform -%}
+  {%- endif -%}
+</div></div>
+{%- if settings.sale_on -%}<script>(function(){var end=Date.parse({{ settings.sale_bf_end | default: "2026-12-01T00:00:00-06:00" | json }}),t=function(n){return (n<10?"0":"")+n};function go(){[].forEach.call(document.querySelectorAll("[data-bf-tick-clock]"),function(el){var m=Math.floor((end-Date.now())/60000);if(m<=0)return;el.textContent=el.hasAttribute("data-short")?Math.floor(m/1440)+"d "+Math.floor(m%1440/60)+"h":Math.floor(m/1440)+"d "+t(Math.floor(m%1440/60))+"h "+t(m%60)+"m";});}go();setInterval(go,30000);})();</script>{%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "enabled_on": { "groups": ["header"] },
+  "max_blocks": 4,
+  "settings": [ { "type": "checkbox", "id": "show_country", "label": "Show the delivery country picker", "default": true } ],
+  "blocks": [
+    {
+      "type": "line", "name": "Line",
+      "settings": [
+        { "type": "inline_richtext", "id": "text", "label": "Text (bold allowed)", "default": "<b>Sixty days</b> to prove us wrong" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ]
+}
+{% endschema %}

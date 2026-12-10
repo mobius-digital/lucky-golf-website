@@ -1,0 +1,495 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "order": [
+    "6a482318-f73e-4a2f-9146-37dc9cf1e620",
+    "image-with-text",
+    "1664907771fb37c95d",
+    "16649042088f9a3748",
+    "166490454716fcc5ea",
+    "16649021055bc6cf49",
+    "featured_collection",
+    "16649042147a20eb3d",
+    "1664908468bccb2008",
+    "16649081540103748d",
+    "16649045514e564c51",
+    "collapsible-content",
+    "newsletter"
+  ],
+  "sections": {
+    "16649021055bc6cf49": {
+      "block_order": [
+        "1664902105d00e364e-0",
+        "1664902105d00e364e-1",
+        "1664902105d00e364e-2",
+        "1664902105d00e364e-3",
+        "1664902105d00e364e-4",
+        "1664902105d00e364e-5",
+        "1664902105d00e364e-6"
+      ],
+      "blocks": {
+        "1664902105d00e364e-0": {
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          },
+          "type": "text"
+        },
+        "1664902105d00e364e-1": {
+          "settings": {
+            "heading_size": "h1"
+          },
+          "type": "title"
+        },
+        "1664902105d00e364e-2": {
+          "settings": {},
+          "type": "price"
+        },
+        "1664902105d00e364e-3": {
+          "settings": {
+            "picker_type": "button"
+          },
+          "type": "variant_picker"
+        },
+        "1664902105d00e364e-4": {
+          "disabled": true,
+          "settings": {},
+          "type": "quantity_selector"
+        },
+        "1664902105d00e364e-5": {
+          "settings": {
+            "show_dynamic_checkout": true
+          },
+          "type": "buy_buttons"
+        },
+        "1664902105d00e364e-6": {
+          "settings": {
+            "share_label": "Share"
+          },
+          "type": "share"
+        }
+      },
+      "settings": {
+        "color_scheme": "background-1",
+        "enable_video_looping": false,
+        "hide_variants": true,
+        "media_position": "left",
+        "padding_bottom": 36,
+        "padding_top": 0,
+        "product": "v1-gold-lucky-golf-wedge",
+        "secondary_background": false
+      },
+      "type": "featured-product"
+    },
+    "16649042088f9a3748": {
+      "block_order": [
+        "1664904208e2449736-0",
+        "1664904208e2449736-1",
+        "1664904208e2449736-2"
+      ],
+      "blocks": {
+        "1664904208e2449736-0": {
+          "settings": {
+            "heading": "<p>BEST SELLERS</p>",
+            "heading_size": "h1"
+          },
+          "type": "heading"
+        },
+        "1664904208e2449736-1": {
+          "disabled": true,
+          "settings": {
+            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>"
+          },
+          "type": "text"
+        },
+        "1664904208e2449736-2": {
+          "disabled": true,
+          "settings": {
+            "button_label": "Button label",
+            "button_label_2": "",
+            "button_link": "",
+            "button_link_2": "",
+            "button_style_secondary": false,
+            "button_style_secondary_2": false
+          },
+          "type": "button"
+        }
+      },
+      "settings": {
+        "color_scheme": "background-1",
+        "content_alignment": "center",
+        "desktop_content_position": "center",
+        "full_width": true,
+        "padding_bottom": 0,
+        "padding_top": 40
+      },
+      "type": "rich-text"
+    },
+    "16649042147a20eb3d": {
+      "block_order": [
+        "166490421496410f30-0",
+        "166490421496410f30-1",
+        "166490421496410f30-2"
+      ],
+      "blocks": {
+        "166490421496410f30-0": {
+          "settings": {
+            "heading": "60-Day Test Drive",
+            "heading_size": "h2"
+          },
+          "type": "heading"
+        },
+        "166490421496410f30-1": {
+          "settings": {
+            "text": "Try any Lucky Golf club for 60 days. Take it out for real rounds, see how it performs, and if it’s not the right fit for your game, return it within 60 days for a full refund, just follow our return policy.",
+            "text_style": "body"
+          },
+          "type": "text"
+        },
+        "166490421496410f30-2": {
+          "disabled": true,
+          "settings": {
+            "button_label_1": "Button label",
+            "button_label_2": "Button label",
+            "button_link_1": "",
+            "button_link_2": "",
+            "button_style_secondary_1": false,
+            "button_style_secondary_2": false
+          },
+          "type": "buttons"
+        }
+      },
+      "settings": {
+        "adapt_height_first_image": false,
+        "color_scheme": "background-1",
+        "desktop_content_alignment": "center",
+        "desktop_content_position": "middle-center",
+        "image": "shopify://shop_images/3M6A3028.jpg",
+        "image_height": "medium",
+        "image_overlay_opacity": 0,
+        "mobile_content_alignment": "center",
+        "show_text_below": true,
+        "show_text_box": true,
+        "stack_images_on_mobile": false
+      },
+      "type": "image-banner"
+    },
+    "166490454716fcc5ea": {
+      "disabled": true,
+      "settings": {
+        "color_scheme": "background-1",
+        "cover_image": "shopify://shop_images/Screen_Shot_2022-07-18_at_1.56.11_PM.png",
+        "description": "",
+        "full_width": false,
+        "heading": "",
+        "heading_size": "h1",
+        "padding_bottom": 36,
+        "padding_top": 0,
+        "video_url": "https://www.youtube.com/watch?v=8EMWDo1JLzw"
+      },
+      "type": "video"
+    },
+    "16649045514e564c51": {
+      "settings": {
+        "collection": "stock-wedges",
+        "color_scheme": "background-1",
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "description": "",
+        "description_style": "body",
+        "enable_desktop_slider": false,
+        "enable_quick_add": true,
+        "full_width": true,
+        "heading_size": "h1",
+        "image_ratio": "adapt",
+        "padding_bottom": 36,
+        "padding_top": 36,
+        "products_to_show": 3,
+        "show_description": false,
+        "show_rating": false,
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_view_all": true,
+        "swipe_on_mobile": false,
+        "title": "GET THAT DRIP",
+        "view_all_style": "solid"
+      },
+      "type": "featured-collection"
+    },
+    "1664907771fb37c95d": {
+      "block_order": [
+        "f366f07a-926a-4b88-8083-f9eb0fc1992f"
+      ],
+      "blocks": {
+        "f366f07a-926a-4b88-8083-f9eb0fc1992f": {
+          "settings": {
+            "maxwidth": 1500
+          },
+          "type": "shopify://apps/judge-me-reviews/blocks/featured_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8"
+        }
+      },
+      "settings": {
+        "include_margins": true
+      },
+      "type": "apps"
+    },
+    "16649081540103748d": {
+      "disabled": true,
+      "settings": {
+        "include_margins": true
+      },
+      "type": "apps"
+    },
+    "1664908468bccb2008": {
+      "block_order": [
+        "1664908468f2cde2c0-0",
+        "1664908468f2cde2c0-2"
+      ],
+      "blocks": {
+        "1664908468f2cde2c0-0": {
+          "settings": {
+            "heading": "",
+            "heading_size": "h1"
+          },
+          "type": "heading"
+        },
+        "1664908468f2cde2c0-2": {
+          "settings": {
+            "button_label": "@LUCKYGOLFUSA",
+            "button_label_2": "",
+            "button_link": "https://www.instagram.com/luckygolfusa/?hl=en",
+            "button_link_2": "",
+            "button_style_secondary": false,
+            "button_style_secondary_2": false
+          },
+          "type": "button"
+        }
+      },
+      "settings": {
+        "color_scheme": "background-1",
+        "content_alignment": "center",
+        "desktop_content_position": "center",
+        "full_width": true,
+        "padding_bottom": 0,
+        "padding_top": 40
+      },
+      "type": "rich-text"
+    },
+    "6a482318-f73e-4a2f-9146-37dc9cf1e620": {
+      "block_order": [
+        "template--14464128647239__6a482318-f73e-4a2f-9146-37dc9cf1e620-1668711360598b42f1-0",
+        "template--14464128647239__6a482318-f73e-4a2f-9146-37dc9cf1e620-1668711360598b42f1-1",
+        "template--14464128647239__6a482318-f73e-4a2f-9146-37dc9cf1e620-1668711360598b42f1-2"
+      ],
+      "blocks": {
+        "template--14464128647239__6a482318-f73e-4a2f-9146-37dc9cf1e620-1668711360598b42f1-0": {
+          "settings": {
+            "heading": "<p>NEW YEARS SALE NOW LIVE!</p>",
+            "heading_size": "h0"
+          },
+          "type": "heading"
+        },
+        "template--14464128647239__6a482318-f73e-4a2f-9146-37dc9cf1e620-1668711360598b42f1-1": {
+          "settings": {
+            "text": "<p>SAVE 25% OFF YOUR ENTIRE ORDER THIS WINTER SEASON!</p><p></p><p>USE CODE at CHECKOUT: CHRISTMAS25</p><p></p><p>OR CLICK LINK BELOW</p>"
+          },
+          "type": "text"
+        },
+        "template--14464128647239__6a482318-f73e-4a2f-9146-37dc9cf1e620-1668711360598b42f1-2": {
+          "settings": {
+            "button_label": "CLICK HERE TO AUTOMATICALLY APPLY 25% OFF DISCOUNT CODE AT CHECKOUT",
+            "button_label_2": "",
+            "button_link": "https://www.luckygolf.com/discount/DBRCDAXME7EG",
+            "button_link_2": "",
+            "button_style_secondary": false,
+            "button_style_secondary_2": false
+          },
+          "type": "button"
+        }
+      },
+      "disabled": true,
+      "settings": {
+        "color_scheme": "background-1",
+        "content_alignment": "center",
+        "desktop_content_position": "center",
+        "full_width": true,
+        "padding_bottom": 52,
+        "padding_top": 52
+      },
+      "type": "rich-text"
+    },
+    "collapsible-content": {
+      "block_order": [
+        "row-3",
+        "row-1",
+        "row-4",
+        "row-2"
+      ],
+      "blocks": {
+        "row-1": {
+          "settings": {
+            "heading": "BOLD PRODUCTS FOR BOLD GOLFERS",
+            "icon": "star",
+            "page": "",
+            "row_content": "<p>We design golf equipment that is unique and different.  Inspired by the pot at the end of the rainbow, Lucky Golf's signature gold line is turning heads across the industry.  Not just a gimmic, our products have proven elite performance from tens of thousands of customers.</p>"
+          },
+          "type": "collapsible_row"
+        },
+        "row-2": {
+          "settings": {
+            "heading": "SMALL BUT MIGHTY",
+            "icon": "lightning_bolt",
+            "page": "",
+            "row_content": "<p>Lucky Golf was originally founded as a passion project to create a personalized forged wedge line that looked and performed like no other. After initial testing and virality, our team began to move toward national fulfillment and product expansion. Unlike Taylormade, PXG, or Titleist, Lucky Golf operates with a small but mighty team to deliver superior customer service, elite level performance, and bold new designs never seen before.</p>"
+          },
+          "type": "collapsible_row"
+        },
+        "row-3": {
+          "settings": {
+            "heading": "THE BEST RETURN POLICY IN GOLF, PERIOD.",
+            "icon": "lock",
+            "page": "",
+            "row_content": "<p>All Lucky Golf clubs come with a <strong>60-day trial</strong>. If you don't like them for any reason, and they fit within our return policy, you can return them for a full refund.</p>"
+          },
+          "type": "collapsible_row"
+        },
+        "row-4": {
+          "settings": {
+            "heading": "PRECISION FABRICATED FOR PERFORMANCE",
+            "icon": "check_mark",
+            "page": "",
+            "row_content": "<p>Our wedges are painstakenly forged from a single block of steel.  Forged wedges are more difficult to produce but create a soft and controllable feel.  Cheaper wedges are cast into a mold leaving imperfections throughout.</p>"
+          },
+          "type": "collapsible_row"
+        }
+      },
+      "settings": {
+        "caption": "",
+        "color_scheme": "background-2",
+        "container_color_scheme": "accent-1",
+        "desktop_layout": "image_first",
+        "heading": "WHY CHOOSE LUCKY GOLF:",
+        "heading_alignment": "left",
+        "heading_size": "h1",
+        "image_ratio": "large",
+        "layout": "row",
+        "open_first_collapsible_row": true,
+        "padding_bottom": 20,
+        "padding_top": 20
+      },
+      "type": "collapsible-content"
+    },
+    "featured_collection": {
+      "settings": {
+        "collection": "tour-gloves",
+        "color_scheme": "background-1",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "description": "",
+        "description_style": "body",
+        "enable_desktop_slider": false,
+        "enable_quick_add": false,
+        "full_width": false,
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "padding_bottom": 0,
+        "padding_top": 0,
+        "products_to_show": 4,
+        "show_description": false,
+        "show_rating": false,
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_view_all": true,
+        "swipe_on_mobile": false,
+        "title": "Shop Gloves",
+        "view_all_style": "solid"
+      },
+      "type": "featured-collection"
+    },
+    "image-with-text": {
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "blocks": {
+        "button": {
+          "settings": {
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/stock-wedges"
+          },
+          "type": "button"
+        },
+        "heading": {
+          "settings": {
+            "heading": "Precision Forged",
+            "heading_size": "h1"
+          },
+          "type": "heading"
+        },
+        "text": {
+          "settings": {
+            "text": "<p>Forged carbon steel provides softer feel, more spin and better accuracy.  Designed to boost your confidence and lower your scores.</p>",
+            "text_style": "body"
+          },
+          "type": "text"
+        }
+      },
+      "settings": {
+        "color_scheme": "background-1",
+        "content_layout": "no-overlap",
+        "desktop_content_alignment": "left",
+        "desktop_content_position": "middle",
+        "desktop_image_width": "medium",
+        "height": "adapt",
+        "image": "shopify://shop_images/40-17008-R60-CA2-M01-Face_View_60_GOLD.96-CR_8d5953fc-daa4-4d5e-8620-eceabecc8d1d.png",
+        "layout": "text_first",
+        "mobile_content_alignment": "center",
+        "padding_bottom": 40,
+        "padding_top": 40
+      },
+      "type": "image-with-text"
+    },
+    "newsletter": {
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email-form"
+      ],
+      "blocks": {
+        "email-form": {
+          "settings": {},
+          "type": "email_form"
+        },
+        "heading": {
+          "settings": {
+            "heading": "SUBSCRIBE TO OUR EMAILS",
+            "heading_size": "h1"
+          },
+          "type": "heading"
+        },
+        "paragraph": {
+          "settings": {
+            "text": "<p>Be the first to know about new product drops and exclusive offers.</p>"
+          },
+          "type": "paragraph"
+        }
+      },
+      "settings": {
+        "color_scheme": "accent-1",
+        "full_width": true,
+        "padding_bottom": 40,
+        "padding_top": 40
+      },
+      "type": "newsletter"
+    }
+  },
+  "layout": "theme.legacy"
+}

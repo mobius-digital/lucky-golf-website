@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky Golf to Dec 31</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Archivo+Narrow:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Lucky's own site, plain like Takomo, a plan Cole can say yes to in a minute.
+   IDEA: the page behaves like the luckygolf.com header and pages, shown as they would ship.
+   PICTURE: the new menu open on "Coming soon", then the two teaser pages as phone and desktop mocks.
+   COLOUR and TYPE: Lucky green #0f3a29, gold #d9b45a, white; Archivo (brand font), Archivo Narrow for the big lines.
+   LAYOUT: answer line, menu mock, teasers, list, the one recommendation, day-by-day list, yes/no calls. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#0c1210);--card:light-dark(#fff,#141c19);--ink:light-dark(#121614,#ece9e1);--mute:light-dark(#5f6762,#9aa39d);--line:light-dark(#e3e1da,#26302c);--green:#0f3a29;--green2:#16503a;--gold:#d9b45a;--gold2:#f0d58c;--ok:light-dark(#11734b,#3fc58b);--warn:light-dark(#9a6b00,#e6b54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(28px,4vw,56px) 0}
+h1,h2,.big{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3vw,38px);margin-bottom:6px}
+h3{font-size:18px;margin:0 0 6px}
+.sub{color:var(--mute);max-width:70ch;margin:6px 0 18px}
+.top{background:var(--green);color:#f4f1e8;padding:30px 0 34px}
+.top .sub{color:#c9d3cc}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);white-space:nowrap}
+.chip.g{background:var(--gold);color:#121614}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.done{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.done{grid-template-columns:minmax(0,1fr)}}
+.done .card{padding:16px 18px}.done b{display:block;margin-bottom:4px}
+.tick{color:var(--ok);font-weight:700}.wn{color:var(--warn);font-weight:700}
+/* menu mock */
+.site{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;color:#121614;box-shadow:0 20px 50px -30px rgba(0,0,0,.45)}
+.bar{background:#0b2d20;color:#e9e4d6;font-size:12px;font-weight:600;letter-spacing:.06em;text-align:center;padding:7px 10px;text-transform:uppercase}
+.hdr{background:var(--green);color:#fff;display:flex;align-items:center;gap:22px;padding:14px 22px;flex-wrap:wrap}
+.logo{font-family:"Archivo Narrow";font-size:28px;letter-spacing:.12em;font-weight:700}
+.logo i{font-style:normal;color:var(--gold)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.nav button{font:600 14px Archivo;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:none;border:0;padding:10px 12px;min-height:44px;border-radius:10px;cursor:pointer}
+.nav button[aria-expanded=true]{background:rgba(255,255,255,.12)}
+.nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nav .soon{color:var(--gold2)}.nav .soon::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:7px;vertical-align:2px}
+.mega{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;padding:24px;background:#fbfaf6}
+@media(max-width:760px){.mega{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hdr{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scroll-snap-type:x proximity}.nav button{flex:none;font-size:13px;padding:10px}}
+.mega .intro h3{font-family:"Archivo Narrow";text-transform:uppercase;font-size:28px;line-height:1}
+.mega .intro p{color:#5f6762;margin:8px 0 0;font-size:15px}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.mc{border-radius:14px;overflow:hidden;background:#fff;border:1px solid #e7e4dc;display:flex;flex-direction:column}
+.mc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#0b0b0b}
+.mc .tx{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.mc .tx b{font-size:15px}.mc .tx span{font-size:14px;color:#5f6762}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#121614;color:var(--gold2);margin-bottom:4px}
+.tag.n{background:#e8f1ec;color:#0f3a29}
+.mc .go{margin-top:6px;font-weight:700;font-size:14px;color:#0f3a29}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+.why .card{padding:16px 18px;font-size:15px}
+/* teasers */
+.tz{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:28px}
+@media(max-width:900px){.tz{grid-template-columns:minmax(0,1fr)}}
+.pg{border-radius:16px;overflow:hidden;background:#070807;color:#f3efe4;border:1px solid #222}
+.pg .hero{position:relative;min-height:420px;display:flex;align-items:flex-end;background:#060606 center/cover no-repeat}
+.pg .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 80%),linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 45%)}
+.pg .hc{position:relative;padding:28px;max-width:440px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px;margin-bottom:12px}
+.pg .big{font-size:clamp(38px,5vw,60px);color:#fff}.pg .big em{font-style:normal;color:var(--gold)}
+.pg p{color:#cfc9bb;margin:10px 0 16px}
+.form{display:flex;gap:8px;flex-wrap:wrap}
+.form input{font:16px Archivo;flex:1 1 200px;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid #3a3a36;background:#141412;color:#fff}
+.form input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.form button{font:700 14px Archivo;text-transform:uppercase;letter-spacing:.05em;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#121614;cursor:pointer}
+.form .opt{flex-basis:100%;font-size:13px;color:#a9a394}
+.ok{color:var(--gold2);font-weight:600;margin:0}
+.pg .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #222}
+.pg .three div{padding:18px 20px;border-right:1px solid #222}.pg .three div:last-child{border:0}
+.pg .three b{display:block;font-family:"Archivo Narrow";text-transform:uppercase;font-size:20px;color:#fff}
+.pg .three span{font-size:14px;color:#a9a394}
+@media(max-width:600px){.pg .three{grid-template-columns:minmax(0,1fr)}.pg .three div{border-right:0;border-bottom:1px solid #222}.pg .hero{min-height:360px}}
+.pg .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#222}
+.pg .tiles img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pg .end{padding:26px 28px;text-align:center}.pg .end .big{font-size:clamp(28px,3.4vw,40px)}
+.pg .end .form{max-width:460px;margin:14px auto 0}
+.side{display:flex;flex-direction:column;gap:12px}
+.side .card{padding:16px 18px;font-size:15px}
+.side ul{margin:6px 0 0;padding-left:20px}.side li{margin:3px 0}
+.phone{width:min(300px,100%);margin:0 auto;border-radius:34px;padding:10px;background:#1b1b1a;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.phone .pg{border-radius:26px}.phone .hero{min-height:440px;background-position:center top}
+.phone .hero::before{background:linear-gradient(0deg,rgba(0,0,0,.92) 20%,rgba(0,0,0,0) 65%)}
+.phone .hc{padding:20px}.phone .big{font-size:40px}
+/* list + plan */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.nums{grid-template-columns:minmax(0,1fr)}}
+.nums .card{padding:18px 20px}.nums .v{font-family:"Archivo Narrow";font-size:44px;line-height:1}.nums small{color:var(--mute)}
+.rec{background:var(--green);color:#f4f1e8;border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:860px){.rec{grid-template-columns:minmax(0,1fr)}}
+.rec .big{font-size:clamp(30px,4vw,46px)}.rec .big em{font-style:normal;color:var(--gold)}
+.rec p{color:#cdd6cf}.rec img{width:100%;border-radius:14px;display:block;aspect-ratio:3/2;object-fit:cover}
+.rec ul{margin:8px 0 0;padding-left:20px;color:#e9ece6}.rec li{margin:4px 0}
+.alt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:860px){.alt{grid-template-columns:minmax(0,1fr)}}
+.alt .card{padding:16px 18px;font-size:15px}
+.days{display:flex;flex-direction:column}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);align-items:baseline}
+.day:last-child{border:0}
+.day .d{font-weight:800;white-space:nowrap}.day .d small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.day p{margin:0}.lanes{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lanes span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:light-dark(#eef3ef,#1d2a24);color:light-dark(#0f3a29,#9fd8b9);white-space:nowrap}
+.day.key{background:light-dark(#fbf5e4,#211d10)}
+@media(max-width:640px){.day{grid-template-columns:minmax(0,1fr);gap:4px}.lanes{justify-content:flex-start}}
+.calls{display:flex;flex-direction:column;gap:10px}
+.call{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 18px}
+.call .n{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#121614;font-weight:800;display:grid;place-items:center}
+.call p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.foot{color:var(--mute);font-size:13px;padding:10px 0 48px}
+a{color:inherit}
+</style></head><body>
+
+<header class="top"><div class="wrap">
+<h1>The sale is off the site. Next: lead with apparel, tease the driver and irons, sell one Gift Set until Dec 17.</h1>
+<p class="sub">Lucky Golf, Dec 5 2026. The cleanup is live. Everything below it is a mockup for your yes; nothing new is live yet.</p>
+<div class="chips"><span class="chip">Cleanup: live, checked on desktop, tablet, phone</span><span class="chip g">5 calls for you at the bottom</span></div>
+</div></header>
+
+<div class="wrap">
+<section class="band">
+<h2>Done today on luckygolf.com</h2>
+<div class="done">
+<div class="card"><b><span class="tick">Live</span> Menu</b>"Black Friday" is gone from the menu on desktop and phone. Menu is Wedges, Putters, Hybrid, Apparel, Our Story.</div>
+<div class="card"><b><span class="tick">Live</span> Sale pages</b>/pages/black-friday and /pages/cyber-week now send visitors to the home page and are hidden from Google.</div>
+<div class="card"><b><span class="tick">Live</span> Leftover sale words</b>Cyber Week and Black Friday top bar strips removed, the Black Friday block on the home page and the Early Black Friday club lines switched off.</div>
+</div>
+<p class="sub" style="margin-top:12px"><span class="wn">Still to do:</span> a real 301 redirect and unpublishing the two pages need the Shopify connector, which is signed out. Reconnect it and I finish this in a minute.</p>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2>The new menu</h2>
+<p class="sub">Apparel first, all clubs under one item, a Gifts item for December, and Coming soon with the driver and irons. Click the menu items.</p>
+<div class="site">
+<div class="bar">Order by Dec 17 for Christmas · Ships from Denver in 1 to 2 days</div>
+<div class="hdr"><span class="logo">L<i>&#9827;</i>CKY</span>
+<nav class="nav" id="nav" aria-label="Menu mock"></nav></div>
+<div class="mega" id="mega" aria-live="polite"></div>
+</div>
+<div class="why">
+<div class="card"><b>Why Coming soon is its own item</b><br>You asked for it, and only for a few weeks. On launch day it turns into "New" with the driver card on top, like Takomo's green New badge.</div>
+<div class="card"><b>What other brands do</b><br>Good Good and Malbon (apparel brands) put clothes first and fold clubs into one item. Takomo, L.A.B. and Callaway mark new clubs with a "New" or "Just launched" badge. None puts price or full tech on a teaser.</div>
+<div class="card"><b>Polos are thin in big sizes</b><br>About 360 polos left, mostly S and M; XL to 3XL sold out. Hats are deep. Lead the Apparel menu with hats until the new order lands.</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2>Teaser pages: show a little, end on the list</h2>
+<p class="sub">Name, one dark hero, three short lines, two pictures and the sign-up. No price, no spec table. The full pages we already built stay ready for launch day. Pictures are the real club renders already on the site.</p>
+
+<div class="tz">
+<div class="pg" id="t-driver">
+<div class="hero" style="background-image:url(img/ll-havoc-hero.jpg)"><div class="hc">
+<span class="pill">Coming in January</span>
+<div class="big">Havoc.<br><em>The gold driver.</em></div>
+<p>Built for real swings. The list hears first and buys first.</p>
+<form class="form" data-list="QSS5Nm"><input type="email" required placeholder="Email" aria-label="Email"><button>Get on the list</button><span class="opt">Add your phone after, if you want a text on launch day.</span></form>
+</div></div>
+<div class="three"><div><b>Three weights</b><span>Tune it toward a fade or a draw.</span></div><div><b>Eight settings</b><span>Loft and face angle, in seconds.</span></div><div><b>Gold, obviously</b><span>It will get noticed on the first tee.</span></div></div>
+<div class="tiles"><img src="img/ll-havoc-tile-face.jpg" alt="Havoc driver face" loading="lazy"><img src="img/ll-havoc-tile-weights.jpg" alt="Havoc driver sole weights" loading="lazy"></div>
+<div class="end"><div class="big">Be first in line.</div><form class="form" data-list="QSS5Nm"><input type="email" required placeholder="Email" aria-label="Email"><button>Get on the list</button></form></div>
+</div>
+<div class="side">
+<div class="phone"><div class="pg"><div class="hero" style="background-image:url(img/ll-havoc-hero-m.jpg)"><div class="hc"><span class="pill">Coming in January</span><div class="big">Havoc.<br><em>The gold driver.</em></div><p>The list hears first and buys first.</p><form class="form" data-list="QSS5Nm"><input type="email" required placeholder="Email" aria-label="Email"><button>Join</button></form></div></div></div></div>
+<div class="card"><b>Driver page</b><ul><li>Lives at /pages/havoc (swaps the full page there now, which shows $349 / $379).</li><li>Form goes to the existing Havoc waitlist (QSS5Nm).</li><li>No USGA or distance claims until Havoc is on the conforming list.</li></ul></div>
+</div>
+</div>
+
+<div class="tz">
+<div class="pg" id="t-irons">
+<div class="hero" style="background-image:url(img/ll-lgi01-hero.jpg)"><div class="hc">
+<span class="pill">Coming in January</span>
+<div class="big">LGI01.<br><em>Gold irons.</em></div>
+<p>A players shape with some help. The list buys first.</p>
+<form class="form" data-list="RLXpxS"><input type="email" required placeholder="Email" aria-label="Email"><button>Get on the list</button><span class="opt">Add your phone after, if you want a text on launch day.</span></form>
+</div></div>
+<div class="three"><div><b>Hollow body</b><span>A good strike feels soft. A miss stings less.</span></div><div><b>455 steel face</b><span>More ball speed, in a cast stainless body.</span></div><div><b>Gaps to your wedges</b><span>A 44&deg; PW that hands off to a 50&deg; Carver.</span></div></div>
+<div class="tiles"><img src="img/ll-lgi01-tile-finish.jpg" alt="LGI01 iron, gold finish" loading="lazy"><img src="img/ll-lgi01-tile-face.jpg" alt="LGI01 iron face" loading="lazy"></div>
+<div class="end"><div class="big">First sets go to the list.</div><form class="form" data-list="RLXpxS"><input type="email" required placeholder="Email" aria-label="Email"><button>Get on the list</button></form></div>
+</div>
+<div class="side">
+<div class="phone"><div class="pg"><div class="hero" style="background-image:url(img/ll-lgi01-hero-m.jpg)"><div class="hc"><span class="pill">Coming in January</span><div class="big">LGI01.<br><em>Gold irons.</em></div><p>The list buys first.</p><form class="form" data-list="RLXpxS"><input type="email" required placeholder="Email" aria-label="Email"><button>Join</button></form></div></div></div></div>
+<div class="card"><b>Irons page</b><ul><li>New page /pages/irons (nothing there today, it is a 404).</li><li>Form goes to the existing irons waitlist (RLXpxS).</li><li>Says cast stainless body. Never "forged".</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2>The sign-up lists</h2>
+<p class="sub">Both lists already exist in Klaviyo and the site's forms already post to them. The new pages use the same form, so every sign-up lands on the same list.</p>
+<div class="nums">
+<div class="card"><small>Havoc driver waitlist · QSS5Nm</small><div class="v">2</div><small>Last count, Nov 20</small></div>
+<div class="card"><small>LGI01 irons waitlist · RLXpxS</small><div class="v">3</div><small>Last count, Nov 20</small></div>
+<div class="card"><small>Today's count</small><div class="v wn" style="font-size:28px;line-height:1.2">Not read yet</div><small>Klaviyo isn't signed in in either browser. Sign in once and I fill these in.</small></div>
+</div>
+<p class="sub" style="margin-top:12px">The lists are tiny because nobody has been asked yet. The plan below asks the whole list on Dec 26, and the teaser pages plus the menu start collecting from Dec 9.</p>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2>What to sell besides apparel</h2>
+<div class="rec">
+<div>
+<div class="big">The Gift Set: <em>3 Carver wedges, 52 + 56 + 60, $249</em> with a free head cover.</div>
+<p>Built on the Dec 4 "after Cyber Week" page. It is a set, not a pile of bundles, and it is the only deal on the site until Dec 17.</p>
+<ul>
+<li>52 + 56 + 60 is already the most-bought set (120 orders since Sep 1).</li>
+<li>The 52&deg; is the real overstock: about 2.5 years of stock.</li>
+<li>$249 is about $50 off $297, smaller than Black Friday's $100, so it doesn't train buyers to wait.</li>
+<li>The free cover uses stock we can't sell: 874 mallet covers, 472 blade covers.</li>
+</ul>
+</div>
+<img src="img/lg-two-gold-wedges.jpg" alt="Two gold Carver wedges on the green" loading="lazy">
+</div>
+<div class="alt">
+<div class="card"><b>Apparel: full price</b><br>Hats and polos lead the menu and the emails, no discount. A free towel or divot tool on apparel orders over $60 moves gear we hold for years.</div>
+<div class="card"><b>Not now: bundles of everything</b><br>Mixed bundles split one message into five. One set, one price, one order-by date sells more in two weeks.</div>
+<div class="card"><b>After Dec 17: gift cards</b><br>Too late to ship. Gift cards by email and text only, then "got a gift card?" from Dec 26.</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2>Day by day to Dec 31</h2>
+<p class="sub">Ground cutoff for Christmas is about Dec 17 for a Denver ship. Confirm the exact date with the warehouse before the first email.</p>
+<div class="card days" id="days"></div>
+</section>
+
+<section class="band" style="padding-top:0">
+<h2>Your 5 calls</h2>
+<div class="calls" id="calls"></div>
+</section>
+
+<p class="foot">Sources: live theme on luckygolf.com (checked Dec 5 on desktop 1280, tablet 768, phone 375), Klaviyo list names via Locus, the Dec 4 "Lucky Golf after Cyber Week" page (sets, stock, winter states), brand menus checked Dec 5 (Takomo, Vice, PXG, L.A.B., Good Good, Malbon, Callaway). Form demos on this page send nothing.</p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const M={
+ apparel:{t:'Apparel',p:'Hats and polos that say it for you. New drop coming.',c:[['lg-39.jpg','Hats','$29 · 10 styles','Best stock'],['lg-GoldMirage1.jpg','Polos','$67 · stretch, UPF 50+',''],['lg-DriverHeadCover1.jpg','Gear','Covers, towels, gloves','']]},
+ clubs:{t:'Clubs',p:'Every club we make, in one place.',c:[['lg-card-carver-gold.jpg','Carver 02 wedges','Gold $99 · black $119','Best seller'],['lg-card-mallet.jpg','Eclipse putters','$209',''],['lg-card-stryker.jpg','Stryker hybrid','$219','']]},
+ gifts:{t:'Gifts',p:'Order by Dec 17 for Christmas.',c:[['lg-two-gold-wedges.jpg','The Gift Set','52 + 56 + 60 · $249 + free cover','Gift'],['lg-39.jpg','Under $50','Hats, towels, divot tools',''],['lg-fit-sunset.jpg','Gift cards','Sent by email in a minute','']]},
+ soon:{t:'Coming soon',p:'New clubs in January. Get on the list and buy first.',c:[['lg-bf-tile-havoc.jpg','Havoc driver','Three weights, eight settings','Coming soon','Get on the list'],['lg-bf-tile-lgi01.jpg','LGI01 irons','Hollow body, gold finish','Coming soon','Get on the list']]},
+ story:{t:'Our Story',p:'It\'s better to be lucky.',c:[['lg-walk-off-green.jpg','Our story','Who we are and why gold',''],['lg-fit-sunset.jpg','Reviews','From verified buyers','']]}};
+const order=[['apparel','Apparel'],['clubs','Clubs'],['gifts','Gifts'],['soon','Coming soon'],['story','Our Story']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur='soon';
+const draw=()=>{$('nav').innerHTML=order.map(([k,l])=>`<button type="button" data-k="${k}" class="${k==='soon'?'soon':''}" aria-expanded="${k===cur}">${l}</button>`).join('');
+const m=M[cur];$('mega').innerHTML=`<div class="intro"><h3>${esc(m.t)}</h3><p>${esc(m.p)}</p></div><div class="mcards">${m.c.map(c=>`<div class="mc"><img src="img/${c[0]}" alt="" loading="lazy"><div class="tx">${c[3]?`<span class="tag ${c[3]==='Coming soon'?'':'n'}">${esc(c[3])}</span>`:''}<b>${esc(c[1])}</b><span>${esc(c[2])}</span>${c[4]?`<span class="go">${esc(c[4])} &rarr;</span>`:''}</div></div>`).join('')}</div>`};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;draw()}});draw();
+document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.innerHTML='<p class="ok">You\'re on the list. (Mockup: nothing was sent.)</p>'}));
+const D=[
+['Sat Dec 5','today','Sale words off the site (done). You answer the 5 calls below.',['Site']],
+['Sun Dec 6','','Build the Gift Set in Shopify (one product, 3 lofts picked, free cover in the cart). Gifts page and menu ready on a preview theme.',['Site']],
+['Mon Dec 7','key','Gift Set live. Email to the whole list: "The Gift Set. Order by Dec 17." Holiday Meta ads switch to the set: warm states "still golf season", cold states gift ads.',['Site','Email','Ads']],
+['Tue Dec 8','','Apparel email: hats first, polos in the sizes we have. Free towel over $60.',['Email']],
+['Wed Dec 9','key','New menu live. Driver and irons teasers live. Instagram and TikTok post: one dark Havoc shot, "January. Get on the list."',['Site','Social']],
+['Thu Dec 10','','Text to SMS list: Gift Set + order-by date.',['SMS']],
+['Fri Dec 11','','Whatnot show: Gift Set and hats. Creators post gift-set unboxings (organic).',['Whatnot','Creators']],
+['Mon Dec 14','','Email: "3 days to order for Christmas." Ads add the date to every creative.',['Email','Ads']],
+['Wed Dec 16','','Last-call email and text. Irons teaser goes to Aces and creators.',['Email','SMS','Creators']],
+['Thu Dec 17','key','Order-by cutoff (confirm with warehouse). Gift Set ads off at midnight. Top bar switches to gift cards.',['Ads','Site']],
+['Fri Dec 18','','Gift card email. Meta drops to warm-state evergreen only at a lower budget.',['Email','Ads']],
+['Mon Dec 21','','Gift card text: "lands in their inbox in a minute."',['SMS']],
+['Wed Dec 23','','Last gift card email.',['Email']],
+['Dec 24 to 25','','Quiet. Nothing sends.',[]],
+['Sat Dec 26','key','Email to the whole list: "Got a gift card?" plus the driver waitlist ask. Whatnot run-back show.',['Email','Whatnot']],
+['Mon Dec 28','','Warm-state ads: "New year, new wedges." Gift Set price ends; full price again.',['Ads']],
+['Wed Dec 30','','Waitlist email: "Havoc, one week out" (only if Jan 6 still holds).',['Email']],
+['Thu Dec 31','','Year in review email from Cole, short. Coming soon stays in the menu.',['Email']]];
+$('days').innerHTML=D.map(d=>`<div class="day ${d[1]==='key'?'key':''}"><span class="d">${esc(d[0])}${d[1]==='today'?'<small>today</small>':''}</span><p>${esc(d[2])}</p><span class="lanes">${d[3].map(l=>`<span>${esc(l)}</span>`).join('')}</span></div>`).join('');
+const C=[
+['Menu: Apparel, Clubs, Gifts, Coming soon, Our Story?','Coming soon becomes "New" on launch day.'],
+['Gift Set at $249 with a free head cover?','52 + 56 + 60. Ends Dec 28.'],
+['Swap /pages/havoc to the teaser and hide the price until launch?','The live page says $349 / $379. Your Nov 22 pick was $399 / $449, not decided.'],
+['Do Jan 6 (driver) and Jan 20 (irons) still hold?','Still waiting on stock in Denver, the iron set count and USGA for Havoc. The teasers say "January" either way.'],
+['Reconnect the Shopify connector and sign in to Klaviyo once?','Then I do the 301 redirects and read today\'s waitlist counts.']];
+$('calls').innerHTML=C.map((c,i)=>`<div class="card call"><span class="n">${i+1}</span><div><b>${esc(c[0])}</b><p>${esc(c[1])}</p></div></div>`).join('');
+}
+</script>
+</body></html>

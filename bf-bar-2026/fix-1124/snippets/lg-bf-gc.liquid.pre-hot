@@ -1,0 +1,31 @@
+{%- comment -%} One product card for the BF page's Apparel and Accessories rows. p, retired (comma list of handles), polo_price,
+  off (percent off, Black Friday), bogo (true = buy one get one free, 'half' = second one 50% off, Black Friday), early_off (percent off, Early Black Friday),
+  early_bogo ('' | half | free, Early Black Friday). Both prices render; lg-bfcm.js shows the one for the phase via data-bf-show. {%- endcomment -%}
+{%- assign off = off | default: 0 -%}{%- assign keep = 100 | minus: off -%}{%- assign sale = p.price | times: keep | divided_by: 100.0 | round -%}
+{%- assign early_off = early_off | default: 0 -%}{%- assign ekeep = 100 | minus: early_off -%}{%- assign esale = p.price | times: ekeep | divided_by: 100.0 | round -%}
+{%- assign half = p.price | divided_by: 2 -%}
+{%- assign is_ret = false -%}{%- assign hk = p.handle | append: ',' -%}{%- if retired contains hk -%}{%- assign is_ret = true -%}{%- endif -%}
+{%- capture pv -%}[{%- for v in p.variants -%}{"id":{{ v.id }},"t":{{ v.title | json }},"a":{{ v.available }},"q":{% if v.inventory_management and v.inventory_policy == 'deny' %}{{ v.inventory_quantity | default: 0 }}{% else %}0{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endcapture -%}
+<article class="bf-pc bf-gc">
+  <div class="bf-gc-top">
+  <a class="bf-pc-ph is-photo" href="{{ p.url }}"><img src="{{ p.featured_image | image_url: width: 700 }}" alt="{{ p.title | escape }}" loading="lazy">
+    {%- comment %} Nov 7 (Cole): hover = the product's own close-up (polos: the collar shot, 3rd photo; hats and gear: the 2nd), never a zoom. {% endcomment -%}
+    {%- assign alt_i = 1 -%}{%- if p.handle contains 'polo' and p.images.size > 2 -%}{%- assign alt_i = 2 -%}{%- endif -%}
+    {%- if p.images.size > alt_i %}<img class="is-alt" src="{{ p.images[alt_i] | image_url: width: 700 }}" alt="" loading="lazy">{% endif -%}
+    {%- assign pq = 0 -%}{%- for v in p.variants -%}{%- if v.inventory_policy == 'deny' and v.inventory_quantity > 0 -%}{%- assign pq = pq | plus: v.inventory_quantity -%}{%- endif -%}{%- endfor -%}
+    {%- if p.handle contains 'polo' and pq > 0 and pq <= 30 -%}<i class="bf-low">Low stock</i>{%- endif -%}
+    {%- if is_ret -%}<i class="bf-st is-gold">Last run</i>
+    {%- else -%}
+    {%- endif -%}</a>
+  <button type="button" class="b3-plus" data-b3-plus="{{ pv | escape }}" data-b3-name="{{ p.title | escape }}" data-b3-img="{{ p.featured_image | image_url: width: 700 }}" aria-label="Add {{ p.title | escape }} to bag"><span aria-hidden="true">+</span></button>
+  </div>
+  <div class="bf-pc-bd">
+    <h3><a href="{{ p.url }}">{{ p.title | remove: ' Classic Polo' | remove: ' Blade Polo' }}</a></h3>
+    {%- if is_ret -%}
+    <p class="bf-gp"><b>${{ polo_price }}</b> <s>{{ p.price | money_without_trailing_zeros }}</s></p>
+    {%- else -%}
+    <p class="bf-gp" data-bf-show="early">{% if early_bogo == 'free' %}<b>{{ p.price | money_without_trailing_zeros }}</b><small class="bf-bogo">Buy 1, get 1 free</small>{% elsif early_bogo == 'half' %}<b>{{ p.price | money_without_trailing_zeros }}</b><small class="bf-bogo">Buy 1, get 1 50% off</small>{% elsif early_off > 0 %}<b>{{ esale | money_without_trailing_zeros }}</b> <s>{{ p.price | money_without_trailing_zeros }}</s>{% else %}<b>{{ p.price | money_without_trailing_zeros }}</b>{% endif %}</p>
+    <p class="bf-gp" data-bf-show="mail list live cm over" hidden>{% if bogo == 'half' %}<b>{{ p.price | money_without_trailing_zeros }}</b><small class="bf-bogo">Buy 1, get 1 50% off</small>{% elsif bogo %}<b>{{ p.price | money_without_trailing_zeros }}</b><small class="bf-bogo">Buy 1, get 1 free</small>{% elsif off > 0 %}<b>{{ sale | money_without_trailing_zeros }}</b> <s>{{ p.price | money_without_trailing_zeros }}</s>{% else %}<b>{{ p.price | money_without_trailing_zeros }}</b>{% endif %}</p>
+    {%- endif -%}
+  </div>
+</article>

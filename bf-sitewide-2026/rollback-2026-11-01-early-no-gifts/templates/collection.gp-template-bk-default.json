@@ -1,0 +1,170 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "order": [
+    "head",
+    "photos",
+    "grid",
+    "related",
+    "signoff"
+  ],
+  "sections": {
+    "grid": {
+      "block_order": [
+        "b1"
+      ],
+      "blocks": {
+        "b1": {
+          "settings": {
+            "cta": "Send a gift card",
+            "eyebrow": "Can't decide?",
+            "pos": 7,
+            "title": "Let them pick",
+            "url": "shopify://products/lucky-wedges-gift-card"
+          },
+          "type": "tile"
+        }
+      },
+      "settings": {
+        "card": "item",
+        "empty": "Nothing matches that.",
+        "f_kind": true,
+        "f_stock": true,
+        "kind_map": "Wedges = Wedges\nPutter = Putters\nHybrids = Hybrid\nApparel = Polos\nHAT = Hats\nHead Cover = Covers\nGrip = Grips\nGrips = Grips\nGlove = Gloves",
+        "sort_price": true
+      },
+      "type": "lg-ap-grid"
+    },
+    "head": {
+      "settings": {
+        "eyebrow": "Everything we make",
+        "lede": "The whole shop on one page. Sort it, filter it, or just scroll until something gold catches your eye.",
+        "narrow": true
+      },
+      "type": "lg-ap-head"
+    },
+    "photos": {
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "blocks": {
+        "b1": {
+          "settings": {
+            "image": "shopify://shop_images/lg-two-gold-wedges.webp",
+            "pos": ""
+          },
+          "type": "photo"
+        },
+        "b2": {
+          "settings": {
+            "image": "shopify://shop_images/lg-fit-sunset.webp",
+            "pos": ""
+          },
+          "type": "photo"
+        },
+        "b3": {
+          "settings": {
+            "image": "shopify://shop_images/lg-putt-sunset.webp",
+            "pos": ""
+          },
+          "type": "photo"
+        }
+      },
+      "settings": {
+        "label": "Lucky on the course"
+      },
+      "type": "lg-pband"
+    },
+    "related": {
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "blocks": {
+        "b1": {
+          "settings": {
+            "text": "Clubs",
+            "url": "shopify://collections/lucky-golf-clubs"
+          },
+          "type": "link"
+        },
+        "b2": {
+          "settings": {
+            "text": "Polos",
+            "url": "shopify://collections/polos"
+          },
+          "type": "link"
+        },
+        "b3": {
+          "settings": {
+            "text": "Hats",
+            "url": "shopify://collections/hats"
+          },
+          "type": "link"
+        },
+        "b4": {
+          "settings": {
+            "text": "Gear",
+            "url": "shopify://collections/gear"
+          },
+          "type": "link"
+        },
+        "b5": {
+          "settings": {
+            "icon": "star",
+            "text": "[avg] from [count] club reviews"
+          },
+          "type": "trust"
+        },
+        "b6": {
+          "settings": {
+            "icon": "truck",
+            "text": "Free shipping at $198"
+          },
+          "type": "trust"
+        },
+        "b7": {
+          "settings": {
+            "icon": "rotate-ccw",
+            "text": "Sixty days on clubs"
+          },
+          "type": "trust"
+        }
+      },
+      "settings": {
+        "label": "Keep browsing",
+        "rating_products": [
+          "lucky-golf-lgw02-gold",
+          "signature-gold-putters",
+          "limited-edition-mallet-putter",
+          "lucky-striker-hybrid-limited-edition"
+        ]
+      },
+      "type": "lg-ap-related"
+    },
+    "signoff": {
+      "settings": {
+        "btn2_label": "Back to the top ↑",
+        "btn2_url": "#grid",
+        "eyebrow": "The last word",
+        "heading": "That's the whole <em>shop</em>",
+        "lede": "Sixty days to make up your mind on the clubs, thirty on the rest."
+      },
+      "type": "lg-signoff"
+    }
+  }
+}

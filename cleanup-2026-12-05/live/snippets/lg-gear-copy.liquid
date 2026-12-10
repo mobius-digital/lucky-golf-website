@@ -1,0 +1,13 @@
+{%- comment -%}Approved gear copy (Cole, Nov 18-19). Overrides the product description on the gear template only. Remove a case to fall back to the Shopify description.{%- endcomment -%}
+{%- assign h = product.handle -%}{%- assign t = product.title | downcase -%}
+{%- if h == 'lucky-glove' -%}
+<p>Honestly, just a good golf glove with a lucky clover on it. Soft, white, with gold through the palm and the clover on the strap. No more slipping, and one less excuse.</p><p>Pick the hand you wear it on.</p>
+{%- elsif t contains 'towel' -%}
+<p>No wedge has ever spun off a dirty face. Pick your look, clip it on the bag, and hit the course. That's all there is to it, really. Poker, Gold or Splash Ink.</p>
+{%- elsif t contains 'divot' -%}
+<p>Fix yours, fix the one next to it, and make sure the group saw you do it. Gold divot tool with a ball marker that sits on top. Poker or Gold.</p>
+{%- elsif h contains '-driver-cover' -%}
+<p>Your driver rides on top of the bag where everybody can see it. Might as well give it something to wear. Quilted, with the clover stitched in. Fits a driver or a fairway wood. Five colorways.</p>
+{%- elsif h contains '-putter-cover' -%}
+<p>Cut for the head, with the clover on it. Keeps the face off your irons on the drive home. Six colorways.</p>
+{%- endif -%}

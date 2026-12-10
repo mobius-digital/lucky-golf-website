@@ -1,0 +1,374 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+/*
+ * Club page copy, Takomo pass (approved Nov 13-17). Built by club-copy-2026-11-17/build.py.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "lg-club-main",
+      "settings": {
+        "gal_all": "See all [n] photos",
+        "crumb_label": "Clubs",
+        "crumb_url": "shopify://collections/lucky-golf-clubs",
+        "crumb2_label": "Wedges",
+        "crumb2_url": "/collections/lucky-golf-clubs#wedges",
+        "atc": "Put it in the bag",
+        "in_stock": "In stock · ships in 1 to 2 days",
+        "set_hint": "Two or more and shipping's on us",
+        "set1": "Just the one",
+        "set2": "Gap and sand",
+        "set3": "Gap, sand and lob",
+        "returns_link": "Sixty days to make up your mind",
+        "returns_url": "/pages/faq-lucky-wedges#returns",
+        "delivery_link": "When will it get here?",
+        "ship_link": "Free shipping at $145",
+        "ship_url": "/pages/faq-lucky-wedges#shipping",
+        "helper_title": "Let's find your lofts",
+        "helper_line": "Two quick questions. Keep four to six degrees between your wedges and each one gets its own yardage, instead of two of them going the same distance.",
+        "notify_line": "Drop your email. You'll get one message when it's back, and that's it.",
+        "write_line": "Tell other golfers how it plays: the stars, a few words, and a photo if you've got one. Buy it from us and your review gets the verified badge.",
+        "returns_body": "<h4>How it works</h4><p>Sixty days from delivery on every club. <strong>Contact us before sending anything back</strong>. Club returns need approval and photo verification first, and a club sent back without our OK won't be accepted.</p><p>Refunds are issued after the club comes back and is inspected. Return shipping is the customer's, and original shipping isn't refunded.</p><h4>What you can do with it first</h4><p><strong>Putters</strong> may be used during the sixty days, but must come back in brand-new condition: no face marks, sole wear, scratches, dents, chips, bag chatter or grip wear. No regripping, bending, cutting or altering.</p><p><strong>Wedges</strong>: one wedge per set may be opened and tested, on a turf mat or another non-abrasive surface. Any others stay factory sealed. The tested one must come back with no groove wear, face marks or sole wear.</p><p><strong>Hybrids</strong> must appear completely unused, with no visible wear and no modifications.</p><p>Wear beyond these conditions can mean a partial refund or a declined return.</p><p><a href=\"/pages/faq-lucky-wedges#returns\" title=\"Refund policy\">Read the full refund policy</a></p>",
+        "delivery_body": "<p>Orders leave the warehouse in 1 to 2 business days. Ground delivery takes a few business days after that, and you get a tracking number as soon as the carrier scans it.</p><p>You'll see what shipping costs, and how fast it is, at checkout before you pay. Orders of $145 or more ship free.</p><h4>Where it ships from</h4><p>Our warehouse in Denver, Colorado.</p>",
+        "p_eyebrow": "Forged wedge · LGW02",
+        "p_h1": "Carver <em>02</em>",
+        "p_lede": "The wedge that started it all. The Carver 02 combines responsive feel and consistency with the versatility to play any lie. Forged in a K or S grind, in gold or black, it's still the fan favorite.\nComes with our stock Lucky grip: green on the K grind, white on the S grind.",
+        "p_tag": "Forged 1020",
+        "p_atc": "Put it in the bag",
+        "p_rvl_q": "So nice, I bought it twice.",
+        "p_rvl_n": "JD M.",
+        "p_rvl_l": "read them all",
+        "p_d1_t": "What it's made of",
+        "p_d1_b": "A forged 1020 carbon steel head with CNC-milled grooves on a micro-grooved, sandblasted face. The K grind comes in all six lofts and the S in the 52, 56 and 60.",
+        "p_d2_t": "What's in the box",
+        "p_d2_b": "One wedge in the loft and grind you picked, on the stock shaft and grip. No headcover. It's a wedge, it'll be fine.",
+        "p_d3_t": "Shipping and returns",
+        "p_d3_b": "Orders ship in 1 to 2 business days, and the tracking number shows up as soon as the carrier scans it. Every club gets sixty days from delivery. Talk to us before anything ships back, because club returns need our OK and a few photos first. Return shipping's on you."
+      },
+      "blocks": {
+        "fin_gold": {
+          "type": "finish",
+          "settings": {
+            "value": "Gold",
+            "name": "Gold PVD",
+            "tag": "",
+            "image": "shopify://shop_images/lg-gold-full-cut.webp",
+            "lede": "The wedge that started it all. The Carver 02 combines responsive feel and consistency with the versatility to play any lie. Forged in a K or S grind, in gold or black, it's still the fan favorite."
+          }
+        },
+        "fin_black": {
+          "type": "finish",
+          "settings": {
+            "value": "Black",
+            "name": "Black ED",
+            "tag": "New",
+            "image": "shopify://shop_images/lg-black-full-cut.webp",
+            "lede": "The wedge that started it all. The Carver 02 combines responsive feel and consistency with the versatility to play any lie. Forged in a K or S grind, in gold or black, it's still the fan favorite."
+          }
+        }
+      },
+      "block_order": [
+        "fin_gold",
+        "fin_black"
+      ]
+    },
+    "film": {
+      "type": "lg-club-film",
+      "settings": {
+        "who_label": "Who it's for",
+        "p_eyebrow": "On the course",
+        "p_head": "Spin and control inside <em>100 yards.</em>",
+        "p_body": "Milled grooves and a micro-grooved, sandblasted face grab the ball on full shots, chips and pitches. Six lofts from 50° to 60° cover every distance inside 100 yards.",
+        "p_who": "Every golfer. The K grind suits most swings, and the S grind is for opening the face."
+      },
+      "disabled": true
+    },
+    "grinds": {
+      "type": "lg-club-grinds",
+      "settings": {
+        "p_eyebrow": "Two grinds",
+        "p_head": "Pick your grind.",
+        "p_body": "The difference is all in the sole.",
+        "p_g1_tag": "K grind",
+        "p_g1_h": "K grind: the all-rounder",
+        "p_g1_p": "A wide, flat sole and a standard leading edge, for full swings and square-face shots. The most forgiving of the two, in all six lofts.",
+        "p_g2_tag": "S grind",
+        "p_g2_h": "S grind: for opening the face",
+        "p_g2_p": "A narrower sole and a reshaped leading edge, so the face sits flat when you open it. For flops, bunkers and tight lies. In the 52°, 56° and 60°."
+      },
+      "disabled": true
+    },
+    "wild": {
+      "type": "lg-club-wild",
+      "settings": {
+        "eyebrow": "Tagged",
+        "heading": "Caught in the wild",
+        "sub": "Tag @luckygolfofficial and we'll share it here.",
+        "limit": 8
+      }
+    },
+    "world": {
+      "type": "lg-club-world",
+      "settings": {
+        "eyebrow": "Two finishes",
+        "heading": "Gold or <em>black.</em>",
+        "foot": ""
+      },
+      "blocks": {
+        "wg": {
+          "type": "world",
+          "settings": {
+            "key": "gold",
+            "label": "Gold",
+            "image": "shopify://shop_images/lg-two-gold-wedges.webp",
+            "pos": "object-position:40% 55%",
+            "heading": "Gold PVD, heel to toe.",
+            "body": "The full head in gold, from the face to the sole."
+          }
+        },
+        "wb": {
+          "type": "world",
+          "settings": {
+            "key": "black",
+            "label": "Black",
+            "image": "shopify://shop_images/lg-swing-black-wedge.webp",
+            "pos": "object-position:30% 40%",
+            "heading": "Black",
+            "body": "Black, with gold on the clover, wordmark and stamps."
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "world": "gold",
+            "n": "1",
+            "x": 79,
+            "y": 25,
+            "left": true,
+            "title": "Forged 1020",
+            "text": "Soft feel at impact"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "world": "gold",
+            "n": "2",
+            "x": 26,
+            "y": 44,
+            "left": true,
+            "title": "Micro-grooved face",
+            "text": "More spin on full shots and chips"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "world": "gold",
+            "n": "3",
+            "x": 57,
+            "y": 40,
+            "left": false,
+            "title": "Sandblasted face",
+            "text": "Holds spin when the grass is wet"
+          }
+        },
+        "p4": {
+          "type": "point",
+          "settings": {
+            "world": "gold",
+            "n": "4",
+            "x": 62,
+            "y": 64,
+            "left": false,
+            "title": "Sole and bounce",
+            "text": "8 to 12 degrees, by loft"
+          }
+        },
+        "g1": {
+          "type": "photo",
+          "settings": {
+            "world": "gold",
+            "image": "shopify://shop_images/lg-lucky-carver-gold-address.webp",
+            "alt": "56 at address, first tee",
+            "ratio": "23"
+          }
+        },
+        "g2": {
+          "type": "photo",
+          "settings": {
+            "world": "gold",
+            "image": "shopify://shop_images/lg-gold-wedge-bag.webp",
+            "alt": "Resting on the bag",
+            "ratio": "32"
+          }
+        },
+        "g4": {
+          "type": "photo",
+          "settings": {
+            "world": "gold",
+            "image": "shopify://shop_images/lg-lucky-golfer-address.webp",
+            "alt": "The walk in, 60 in hand",
+            "ratio": "23"
+          }
+        },
+        "g5": {
+          "type": "photo",
+          "settings": {
+            "world": "gold",
+            "image": "shopify://shop_images/11_26414fab-14b8-41ae-8ad7-a801c2f646fb.webp",
+            "alt": "Grooves, after a season",
+            "ratio": "11"
+          }
+        },
+        "g7": {
+          "type": "photo",
+          "settings": {
+            "world": "gold",
+            "image": "shopify://shop_images/lg-lucky-bag-glove.webp",
+            "alt": "Glove, bag, the clover",
+            "ratio": "32"
+          }
+        },
+        "b1": {
+          "type": "photo",
+          "settings": {
+            "world": "black",
+            "image": "shopify://shop_images/lg-swing-black-wedge.webp",
+            "alt": "The Carver 02 Black at the finish",
+            "ratio": "32",
+            "pos": "object-position:30% 40%"
+          }
+        },
+        "b2": {
+          "type": "photo",
+          "settings": {
+            "world": "black",
+            "image": "shopify://shop_images/lg-lucky-golfer-address.webp",
+            "alt": "Over the ball with the Carver 02 Black",
+            "ratio": "23"
+          }
+        }
+      },
+      "block_order": [
+        "wg",
+        "wb",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "g1",
+        "g2",
+        "g4",
+        "g5",
+        "g7",
+        "b1",
+        "b2"
+      ]
+    },
+    "specs": {
+      "type": "lg-club-specs",
+      "settings": {
+        "eyebrow": "The spec sheet",
+        "p_head": "Find your loft.",
+        "p_line": "On the K grind, bounce runs 8° on the 50 and 52, 12° on the 54 and 56, and 10° on the 58 and 60.",
+        "p_note": "The S has more bounce on paper, but the narrower sole means it plays with less when you open the face."
+      }
+    },
+    "pband": {
+      "type": "lg-club-pband",
+      "settings": {
+        "label": "On the course",
+        "p_alt1": "Holding the finish with the Carver 02 Black",
+        "p_alt2": "Walking off the green in the Lucky hat and polo",
+        "p_alt3": "The Nightshade polo and white Lucky hat at sunset"
+      }
+    },
+    "reviews": {
+      "type": "lg-club-reviews",
+      "settings": {
+        "eyebrow": "Reviews",
+        "p_q1_t": "So nice, I bought it twice!",
+        "p_q1_q": "I bought myself a 60 degree last year. I love it so much, and get so many comments/compliments on the look… but the performance speaks even louder!",
+        "p_q1_n": "JD M.",
+        "p_q2_q": "Super great club, love the feel, the sound, the spin, only problem I have is getting under the ball with it but easy fix none the less. Great club!!",
+        "p_q2_n": "James B.",
+        "p_q3_t": "Hard to keep it!",
+        "p_q3_q": "People borrow it in my league- it’s a winner!",
+        "p_q3_n": "Ray O."
+      }
+    },
+    "more": {
+      "type": "lg-club-more",
+      "settings": {
+        "eyebrow": "More from the bag",
+        "heading": "Round out the bag",
+        "link_label": "See every club",
+        "link_url": "shopify://collections/lucky-golf-clubs",
+        "p_m1_product": "signature-gold-putters",
+        "p_m1_name": "Eclipse Blade",
+        "p_m1_line": "Fully milled, and it tells you where you hit it.",
+        "p_m2_product": "limited-edition-mallet-putter",
+        "p_m2_name": "Eclipse Mallet",
+        "p_m2_line": "Holds its line when you miss the middle.",
+        "p_m3_product": "lucky-striker-hybrid-limited-edition",
+        "p_m3_name": "Stryker",
+        "p_m3_line": "High and easy from the rough",
+        "p_m4_product": "white-its-better-to-be-lucky-patch-hat",
+        "p_m4_name": "White It's Better To Be Lucky Hat",
+        "p_m4_line": "Says it before you do"
+      }
+    },
+    "last": {
+      "type": "lg-club-signoff",
+      "settings": {
+        "eyebrow": "The last word",
+        "heading": "“It's better to be <em>lucky.</em>”",
+        "cta": "Put it in the bag",
+        "cta_out": "Tell me when it's back",
+        "p_sign": "Tell them it's your lucky wedge.",
+        "p_signcta": "Pick a loft"
+      },
+      "disabled": true
+    },
+    "tech": {
+      "type": "lg-club-tech",
+      "settings": {
+        "eyebrow": "What's inside",
+        "heading": "What it's <em>made of.</em>",
+        "line": "",
+        "p_points": "Forged | Soft feel at impact.\nMicro-grooved face | More spin on full shots and chips.\nSandblasted face | Holds spin when the grass is wet.\nSame head weight | 300 g in every loft, so every wedge swings the same."
+      },
+      "disabled": true
+    },
+    "copy": {
+      "type": "lg-club-copy",
+      "settings": {
+        "heading": "The Carver 02 combines a forged head with a dual-texture face.",
+        "body": "From the fairway to the fringe, the Carver 02 gets it close. A forged head for a soft feel, a dual-texture face of micro-grooves and sandblasting for consistent spin, and six lofts and two grinds to build your wedges around your game.\nK grind: full shots. A wide, flat sole that sits square behind the ball and moves cleanly through the turf. This grind is for full swings and square-face shots.\nS grind: versatility. A narrower sole that lets you open the face and slide under the ball. This grind is for versatility from any lie.",
+        "list": "Type: Forged wedge\nCharacteristics: Consistent spin and flight, with a responsive feel in any conditions\nDesign: Forged wedge with a dual-texture face, in gold or black.\nFor who: Any golfer. Whether you're a bunker magician or in need of maximum forgiveness, the Carver 02 has you covered.\nHCP range: All"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "copy",
+    "film",
+    "tech",
+    "grinds",
+    "specs",
+    "world",
+    "wild",
+    "pband",
+    "reviews",
+    "more",
+    "last"
+  ]
+}

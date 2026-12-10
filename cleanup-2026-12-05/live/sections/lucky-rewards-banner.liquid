@@ -1,0 +1,26 @@
+<div class="lucky-rewards-banner" style="padding:16px;text-align:center;background:{{ section.settings.background }};color:{{ section.settings.text_color }};">
+  <p style="margin:0 0 8px;font-weight:700;">{{ section.settings.heading }}</p>
+  <p style="margin:0 0 12px;">{{ section.settings.body }}</p>
+  <a data-lucky-signup href="https://luckygolfapp.com/signup?src=site" style="display:inline-block;padding:10px 18px;border-radius:999px;background:{{ section.settings.button_color }};color:#fff;font-weight:700;text-decoration:none;">
+    {{ section.settings.button_label }}
+  </a>
+  <p style="margin:10px 0 0;font-size:12px;opacity:.8;">
+    We use a first-party cookie to connect your store orders to your Lucky Golf account so you earn Clovers.
+    <a href="https://luckygolfapp.com/privacy" style="color:inherit;text-decoration:underline;">Privacy</a>
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "Lucky Rewards banner",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Earn Clovers on every order" },
+    { "type": "text", "id": "body", "label": "Text", "default": "Join the free Lucky Golf app: every $4 you spend here earns 1 Clover for spins and the weekly raffle." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Join Lucky Golf" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#0b2e1a" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "color", "id": "button_color", "label": "Button color", "default": "#16a34a" }
+  ],
+  "presets": [{ "name": "Lucky Rewards banner" }]
+}
+{% endschema %}

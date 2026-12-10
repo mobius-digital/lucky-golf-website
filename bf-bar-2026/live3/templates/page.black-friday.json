@@ -1,0 +1,461 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "lg-bfcm",
+      "blocks": {
+        "h2": {
+          "type": "highlight",
+          "settings": {
+            "key": "gapper",
+            "status": "Live now",
+            "chip": "Most bought",
+            "name": "The Gapper",
+            "line": "Three gold Carvers, three lofts. Every shot inside 100 has a club now.",
+            "pieces": "carver::Gold,carver::Gold,carver::Gold",
+            "phases": "early mail list live cm"
+          }
+        },
+        "h3": {
+          "type": "highlight",
+          "settings": {
+            "key": "updown",
+            "status": "Live now",
+            "chip": "Best value",
+            "name": "Up and Down",
+            "line": "Two gold Carvers to get it close, and the Mallet to knock it in.",
+            "pieces": "carver::Gold,carver::Gold,mallet",
+            "phases": "early mail list live cm"
+          }
+        },
+        "h4": {
+          "type": "highlight",
+          "settings": {
+            "key": "blackout",
+            "status": "Live now",
+            "chip": "Black on black",
+            "name": "Blackout",
+            "line": "Three black Carvers. Nobody notices them until the ball's sitting next to the pin.",
+            "pieces": "carver::Black,carver::Black,carver::Black",
+            "phases": "early mail list live cm"
+          }
+        },
+        "h6": {
+          "type": "highlight",
+          "settings": {
+            "key": "twotone",
+            "status": "Live now",
+            "chip": "Gold and black",
+            "name": "Two-Tone",
+            "line": "Two gold, one black in the middle. Swap them around when you pick lofts.",
+            "pieces": "carver::Gold,carver::Black,carver::Gold",
+            "phases": "early mail list live cm"
+          }
+        },
+        "h5": {
+          "type": "highlight",
+          "settings": {
+            "key": "nightshift",
+            "status": "Black Friday only",
+            "chip": "Black Friday only",
+            "name": "Night Shift",
+            "line": "Two black Carvers and the black Mallet.",
+            "pieces": "carver::Black,carver::Black,blackmallet",
+            "phases": "list live cm"
+          }
+        },
+        "c1": {
+          "type": "club",
+          "settings": {
+            "key": "carver",
+            "group": "wedges",
+            "product": "lucky-golf-lgw02-gold",
+            "finish": "Gold",
+            "name": "Carver 02 Gold",
+            "image": "shopify://shop_images/lg-card-carver-gold.webp",
+            "line": "Forged 1020. Spins like it's mad at the ball."
+          }
+        },
+        "c2": {
+          "type": "club",
+          "settings": {
+            "key": "carver",
+            "group": "wedges",
+            "product": "lucky-golf-lgw02-gold",
+            "finish": "Black",
+            "name": "Carver 02 Black",
+            "line": "Same wedge, blacked out.",
+            "image": "shopify://shop_images/lg-card-carver-black.webp"
+          }
+        },
+        "c3": {
+          "type": "club",
+          "settings": {
+            "key": "mallet",
+            "group": "putters",
+            "product": "limited-edition-mallet-putter",
+            "name": "Eclipse Mallet",
+            "line": "Big head, stupid soft, lines itself up.",
+            "cover": true
+          }
+        },
+        "c4": {
+          "type": "club",
+          "settings": {
+            "key": "blade",
+            "group": "putters",
+            "product": "signature-gold-putters",
+            "name": "Eclipse Blade",
+            "line": "Fully milled. Tells you where you hit it.",
+            "cover": true
+          }
+        },
+        "c5": {
+          "type": "club",
+          "settings": {
+            "key": "stryker",
+            "group": "hybrid",
+            "product": "lucky-striker-hybrid-limited-edition",
+            "name": "Stryker",
+            "line": "Your 4-iron's replacement."
+          }
+        },
+        "p1": {
+          "type": "polo",
+          "settings": {
+            "product": "marble-classic-polo"
+          }
+        },
+        "p2": {
+          "type": "polo",
+          "settings": {
+            "product": "frost-classic-polo"
+          }
+        },
+        "p3": {
+          "type": "polo",
+          "settings": {
+            "product": "swirl-blade-polo"
+          }
+        },
+        "p4": {
+          "type": "polo",
+          "settings": {
+            "product": "contour-classic-polo"
+          }
+        },
+        "v1": {
+          "type": "day",
+          "settings": {
+            "start": "2026-11-01T00:00:00-05:00",
+            "until": "2026-12-01T00:00:00-05:00",
+            "count": "none",
+            "when": "Now",
+            "label": "Club deal",
+            "big": "$50 off 3 clubs",
+            "big_bf": "$100 off 3 clubs",
+            "title": "Mix any clubs",
+            "line": "Or $20 off 2. Any clubs, any mix.",
+            "line_bf": "Or $50 off 2, plus a free towel and divot tool.",
+            "pos": "50% 45%",
+            "pos_m": "50% 40%",
+            "link": "#shop",
+            "btn": "Build your bag",
+            "image": "shopify://shop_images/lg-bf26-tile-clubs.jpg"
+          }
+        },
+        "v2": {
+          "type": "day",
+          "settings": {
+            "start": "2026-11-01T00:00:00-05:00",
+            "until": "2026-12-01T00:00:00-05:00",
+            "count": "none",
+            "when": "Now",
+            "label": "Hybrid",
+            "big": "Save $50",
+            "title": "Stryker hybrid, now $169",
+            "line": "Was $219. Your 4-iron can retire now.",
+            "pos": "55% 55%",
+            "pos_m": "55% 55%",
+            "link": "/products/lucky-striker-hybrid-limited-edition",
+            "btn": "Shop the Stryker",
+            "image": "shopify://shop_images/lg-bf26-tile-stryker.jpg"
+          }
+        },
+        "v3": {
+          "type": "day",
+          "settings": {
+            "start": "2026-11-01T00:00:00-05:00",
+            "until": "2026-12-01T00:00:00-05:00",
+            "count": "none",
+            "when": "Now",
+            "label": "Putters",
+            "big": "Save $20",
+            "big_bf": "Save $60",
+            "title": "Eclipse putters, now $209",
+            "title_bf": "Eclipse putters, now $169",
+            "line": "Was $229. Pick the Blade or the Mallet.",
+            "pos": "68% 50%",
+            "pos_m": "70% 50%",
+            "link": "/collections/putters",
+            "btn": "Shop putters",
+            "image": "shopify://shop_images/lg-bf26-tile-eclipse.jpg"
+          }
+        },
+        "v4": {
+          "type": "day",
+          "settings": {
+            "start": "2026-11-01T00:00:00-05:00",
+            "until": "2026-12-01T00:00:00-05:00",
+            "count": "none",
+            "when": "Now",
+            "label": "Wedges",
+            "big": "From $99",
+            "title": "Carver wedges",
+            "line": "Gold or black. Six lofts, 50° to 60°.",
+            "pos": "62% 55%",
+            "pos_m": "62% 55%",
+            "link": "/products/lucky-golf-lgw02-gold",
+            "btn": "Shop wedges",
+            "image": "shopify://shop_images/lg-bf26-tile-carver.jpg"
+          }
+        },
+        "v5": {
+          "type": "day",
+          "settings": {
+            "start": "2026-11-01T00:00:00-05:00",
+            "until": "2026-12-01T00:00:00-05:00",
+            "count": "none",
+            "when": "Now",
+            "label": "Apparel",
+            "big": "Buy 1, get 1 50% off",
+            "big_bf": "Buy 1, get 1 free",
+            "title": "Polos and hats",
+            "line": "Mix and match any two.",
+            "pos": "58% 30%",
+            "pos_m": "55% 25%",
+            "link": "#apparel",
+            "btn": "Shop apparel",
+            "line_bf": "Mix and match any two.",
+            "image": "shopify://shop_images/lg-bf26-tile-apparel.jpg"
+          }
+        },
+        "v6": {
+          "type": "day",
+          "settings": {
+            "start": "2026-11-01T00:00:00-05:00",
+            "until": "2026-12-01T00:00:00-05:00",
+            "count": "none",
+            "when": "Now",
+            "label": "Accessories",
+            "big": "15% off",
+            "big_bf": "25% off",
+            "title": "Head covers, gloves, grips",
+            "line": "Your putter's been naked long enough.",
+            "product": "lucky-putter-head-cover-mallet-large",
+            "light": true,
+            "link": "#accessories",
+            "btn": "Shop accessories"
+          }
+        },
+        "v7": {
+          "type": "day",
+          "settings": {
+            "label": "Black Friday",
+            "when": "Nov 26",
+            "start": "2026-11-26T00:00:00-05:00",
+            "until": "2026-11-26T00:00:00-05:00",
+            "count": "auto",
+            "big": "Black Friday",
+            "title": "Our biggest deals of the year",
+            "line": "We'll tell you the second it starts.",
+            "pos": "62% 50%",
+            "pos_m": "62% 50%",
+            "image": "shopify://shop_images/lg-bf26-tile-bf.jpg"
+          }
+        },
+        "v8": {
+          "type": "day",
+          "settings": {
+            "label": "New gear",
+            "big": "Pre-order",
+            "title": "Towels, divot tools, gloves and head covers",
+            "line": "Pre-order now. Ships the week of November 23.",
+            "pos": "62% 50%",
+            "pos_m": "60% 50%",
+            "image": "shopify://shop_images/lg-bf26-tile-gear.jpg",
+            "start": "2026-11-13T00:00:00-05:00",
+            "until": "2026-12-01T00:00:00-05:00",
+            "count": "none",
+            "when": "Now",
+            "link": "#accessories",
+            "btn": "Shop the gear",
+            "list": "Vr2EN5"
+          }
+        },
+        "v9": {
+          "type": "day",
+          "settings": {
+            "label": "Driver",
+            "when": "Jan 6",
+            "start": "2027-01-06T00:00:00-05:00",
+            "big": "New driver",
+            "title": "Havoc",
+            "line": "Good luck blending in.",
+            "light": false,
+            "link": "/pages/havoc",
+            "btn": "Meet Havoc",
+            "list": "QSS5Nm",
+            "asset": "lg-bf-tile-havoc.webp",
+            "pos": "58% 50%",
+            "pos_m": "66% 0%"
+          }
+        },
+        "v10": {
+          "type": "day",
+          "settings": {
+            "label": "Irons",
+            "big": "New irons",
+            "title": "LGI01",
+            "line": "Gold irons. Get on the list first.",
+            "light": false,
+            "link": "/pages/lgi01",
+            "btn": "Meet the irons",
+            "when": "Jan 20",
+            "start": "2027-01-20T00:00:00-05:00",
+            "list": "RLXpxS",
+            "asset": "lg-bf-tile-lgi01.webp",
+            "pos": "62% 50%",
+            "pos_m": "75% 0%"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v9",
+        "v10",
+        "v8",
+        "h2",
+        "h4",
+        "h6",
+        "h3",
+        "h5",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "polos_coll": "polos",
+        "hats_coll": "hats",
+        "clock_hours": 120,
+        "gear_title": "Polos and hats",
+        "gear_line": "Buy one, get one free. Mix and match polos and hats. Last-run polos are $39.",
+        "towel_worth": 25,
+        "divot_worth": 12,
+        "cover_worth": 29.95,
+        "gear_off": 25,
+        "acc_1": "head-covers",
+        "acc_2": "gloves",
+        "acc_3": "grips",
+        "acc_title": "Accessories",
+        "acc_line": "25% off head covers, gloves and grips.",
+        "wedge_line": "Three gold Carvers come to $197. That's basically buy two, get one free.",
+        "shop_title": "Shop clubs",
+        "shop_line": "",
+        "deals_line": "Three clubs that go together, with the $50 already off.",
+        "sheet_line": "Pick a finish, hand and loft for each one. The gifts are already in.",
+        "live_deal": "",
+        "list_deal": "",
+        "mail_deal": "Your postcard deal is on: a free towel and divot tool with any club.",
+        "lad_1": "Our everyday price. Already under their sale.",
+        "lad_2": "$50 off, plus a free towel and divot tool.",
+        "lad_3": "$100 off, both gifts, and it ships free.",
+        "app_bogo": true,
+        "deals_title_early": "Ready-made sets",
+        "shop_title_early": "Shop the clubs",
+        "shop_line_early": "",
+        "gear_line_early": "Buy one, get one 50% off. Mix polos and hats however you like. Last-run polos are $39.",
+        "app_bogo_early": "half",
+        "gear_off_early": 15,
+        "acc_line_early": "15% off head covers, gloves and grips.",
+        "up_title": "Coming up",
+        "up_line": "Not on sale yet. Get on the list and you hear first.",
+        "card_bf_line": "",
+        "list_clock_label": "The list opens in",
+        "hero_btn2": "",
+        "early_heading": "Early Black Friday",
+        "early_heading2": "$50 off 3 clubs. $20 off 2.",
+        "next_on": false,
+        "bf_offer": "$50 off two clubs, $100 off three or more, and a free towel and divot tool. Stryker and Eclipse, $169 each.",
+        "early_deal": "2 clubs ship free. Ends Nov 20.",
+        "mail_status": "Postcard early access · live now",
+        "mail_heading": "Black Friday",
+        "mail_heading2": "Build your bag. Get a free wedge.",
+        "list_status": "Early access · live now",
+        "list_heading": "Black Friday",
+        "list_heading2": "Build your bag. Get a free wedge.",
+        "cm_status": "Cyber Monday · last day",
+        "cm_heading": "Cyber Monday",
+        "cm_heading2": "Last day for a free wedge.",
+        "cm_deal": "",
+        "live_heading": "Black Friday",
+        "live_heading2": "Build your bag. Get a free wedge.",
+        "hero_btn": "Shop the deal",
+        "dg_title": "Pick a deal",
+        "band_h_line": "Your 4-iron had a good run. The Stryker gets the ball up in a hurry and goes through thick rough without grabbing, so long approaches finally have a shot.",
+        "band_p_line": "Pick your head. The Blade tells you exactly where you hit it, the Mallet lines it up for you. Both fully milled, both gold, both on sale.",
+        "deals_title": "Ready-made sets",
+        "cal_title": "This week's deals",
+        "cal_line": "",
+        "chips_on": false,
+        "life_on": false,
+        "bands_on": false,
+        "dg_line": "Every one is live right now.",
+        "sets_port": false,
+        "q1": "Does a putter count as a club?",
+        "a1": "Yes. Every club counts toward the deal. Polos, hats and gear have their own deals.",
+        "q2": "Can I mix gold and black?",
+        "a2": "Yes. Any mix of clubs counts toward the deal.",
+        "q3": "Do I need a code?",
+        "a3": "No. The deal comes off in your bag automatically.",
+        "q4": "Where's my towel and divot tool?",
+        "a4": "On Black Friday, they're in the box when you buy 2 or more clubs. One set per order, while they last.",
+        "q5": "When will it get here?",
+        "q6": "What about the driver and irons?",
+        "a6": "The Havoc driver lands Jan 6 and the LGI01 irons land Jan 20. Get on the list up top and you hear first.",
+        "list_start": "2026-11-24T00:00:00-06:00",
+        "early_note": "Ends Nov 20. The big one lands Black Friday.",
+        "klaviyo_list": "TtQy8Y",
+        "clock_label_early": "Ends in",
+        "trust": "Sixty-day returns\nShips in 1 to 2 business days\nFree shipping from $145",
+        "trust_icons": "rotate-ccw,truck,badge-check",
+        "acc_4": "towels",
+        "acc_5": "divot-tools",
+        "proof_title": "Reviews"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

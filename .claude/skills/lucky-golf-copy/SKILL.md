@@ -69,23 +69,22 @@ If a format isn't explicitly covered in `prompt-patterns.md`, use the tone guide
 
 ## Working from inspiration
 
-When the user provides reference copy from another brand (a Takomo ad, a Vice email, a Nike headline) and asks for a Lucky version, load `references/prompt-patterns.md` and follow the "Working from inspiration" section. The core rule: translate the underlying move (angle, hook, structural approach), not the surface language (specific phrases, brand-invented terms, cultural anchors). See the worked example in `prompt-patterns.md` for how to break down a source and produce a Lucky version.
+Lucky's voice IS Takomo's voice. `references/how-we-write.md` has the method: find the Takomo line for the same spot, keep its rhythm and most of its words, swap in our club and our true facts. When the user brings other reference copy (Vice, Nike, a new Takomo ad), do the same. Never carry over the source's facts, numbers, invented terms ("Legacy Tax") or claims that aren't true for Lucky (Finland, low torque, awards).
 
 ## Before you hand it back
 
-The voice lives in `references/how-we-write.md`. Its hard rules are not optional. Beyond those, check six things:
+Run the read-back in `references/how-we-write.md` on every piece:
 
-1. **Would the buddy say it out loud?** Pumped, loose, a little dumb. If it sounds like a brochure, a manual or a clever writer, redo it.
-2. **Is it hype or explanation?** "Grabs the ball and checks it up like it hit a wall" is hype. "It's micro-grooved, so it creates more friction" is a manual. Say the result with energy; don't walk through the mechanism.
-3. **Is the bit new?** One bit per product, done a different way from every other page on the site. Gold-gets-looks and big-names-charge-too-much are not the go-to joke.
-4. **Does every joke land instantly?** If a reader has to stop and work it out, cut it.
-5. **Does it flow?** One opener, a hyped middle in sentences that join up, maybe a light close. Not a joke in every line, not a two-word kicker after every sentence, not a stack of fragments.
-6. **Is every fact in the Product Reference Guide?** If not, cut it or ask.
+1. Put ours next to the Takomo line it came from. Does ours sound as good out loud? If not, it isn't done.
+2. Does any line describe the personality ("stands out", "looks like a trophy") instead of talking in it? Rewrite it.
+3. Does the voice match the finish? Gold loud, black serious, silver clean, everything else everyday.
+4. More than one real joke? Keep the best one.
+5. Is every fact in the Product Reference Guide? If not, cut it or ask.
 
-The approved lines in the tone guide are calibration. Hear them, don't reuse them. "It's better to be lucky" is the tagline and only goes where a tagline belongs.
+"It's better to be lucky" is the tagline and only goes where a tagline belongs.
 
 ## When in doubt
 
-The tone guide has one closing line: *"If a piece of Lucky copy sounds like a person talking to a golfer who already knows the game, it's landing. If it sounds like an ad, if it sounds like a brochure, if it sounds like it's straining — start over."*
+Read it next to the Takomo line it came from. If theirs sounds better, start over.
 
-That's the bar. When any output feels off, ask whether it sounds like a person talking. If not, rewrite.
+That's the bar.

@@ -1,0 +1,22 @@
+{%- comment -%} The deal chips for one club, both stages; CSS shows the one that's on (html[data-sale]).
+  Wedge: the club tiers. Stryker: dollars off. Eclipse: was (Early Black Friday), now (Black Friday). {%- endcomment -%}
+{%- liquid
+  assign t = product.type | downcase
+  assign full = product.price
+  if t contains 'wedge'
+    assign eb = 'Save $' | append: settings.cs_t2 | append: ' on 2 / $' | append: settings.cs_t3 | append: ' on 3+'
+    assign bf = 'Save $' | append: settings.sale_bf_t2 | append: ' on 2 / $' | append: settings.sale_bf_t3 | append: ' on 3+'
+  elsif t contains 'hybrid'
+    assign was = settings.sale_hybrid_was | times: 100
+    assign e_c = settings.sale_hybrid_eb | times: 100
+    assign b_c = settings.sale_hybrid_bf | times: 100
+    assign eb = was | minus: e_c | money_without_trailing_zeros | append: ' Off'
+    assign bf = was | minus: b_c | money_without_trailing_zeros | append: ' Off'
+  elsif t contains 'putter'
+    assign b_c = settings.sale_putter_bf | times: 100
+    assign eb = 'Was $' | append: settings.sale_putter_was
+    assign bf = b_c | money_without_trailing_zeros | prepend: 'Now '
+  endif
+-%}
+{%- if eb != blank -%}<span class="lg-deal cs-badge" data-sale-show="eb">{{ eb }}</span>{%- endif -%}
+{%- if bf != blank and settings.sale_on -%}<span class="lg-deal cs-badge" data-sale-show="bf">{{ bf }}</span>{%- endif -%}

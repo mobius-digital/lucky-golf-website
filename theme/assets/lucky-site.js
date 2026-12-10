@@ -211,7 +211,8 @@
   var hole = null;
   /* the bag shows the product's cut-out when it has one (a lifestyle photo got a grey frame round it) */
   var CUT = LG.cutouts || {};
-  function img(l){ if (CUT[l.handle]) return CUT[l.handle]; return l.image ? l.image + (l.image.indexOf('?') > -1 ? '&' : '?') + 'width=200' : ''; }
+  var VCUT = LG.vcutouts || {};
+  function img(l){ if (VCUT[l.variant_id]) return VCUT[l.variant_id]; if (CUT[l.handle]) return CUT[l.handle]; return l.image ? l.image + (l.image.indexOf('?') > -1 ? '&' : '?') + 'width=200' : ''; }
   function paint(){
     var n = goods().reduce(function(a, l){ return a + l.quantity; }, 0);
     $$('.bagbtn .n').forEach(function(el){ el.textContent = n; el.setAttribute('data-n', n); });
@@ -223,9 +224,7 @@
         + '<a class="lg-btn-line lg-btn-sm" href="' + esc(list.getAttribute('data-empty-url') || R.root) + '">See the clubs</a></div><div class="ups" id="cd-empty-ups" hidden></div>';
       emptyPicks($('#cd-empty-ups'));
     } else {
-      list.innerHTML = cart.items.map(function(l){
-        if (isCover(l)) return '<div class="cd-line cd-cover"><span class="ph"></span><span><b>' + esc(l.product_title) + '</b><span class="lg-hud"><span>Free returns and lost-package cover</span></span></span>'
-          + '<span class="pr">' + money(l.final_line_price) + '<button type="button" class="rm" data-rm="' + esc(l.key) + '">Remove</button></span></div>';
+      list.innerHTML = goods().map(function(l){
         var opts = (l.options_with_values || []).filter(function(o){ return o.value !== 'Default Title'; }).map(function(o){ return o.value; });
         var props = l.properties ? Object.keys(l.properties).filter(function(k){ return k.charAt(0) !== '_' && l.properties[k]; }).map(function(k){ return l.properties[k]; }) : [];
         var hud = opts.concat(props);
@@ -248,7 +247,7 @@
     flagLabels($('#cd-hole'), rw);
     if ($('#cd') && !$('#cd').hidden) upsell($('#cd-ups'), cart);
     extras($('#cd-extra'), cart);
-    var s = $('#cd-sub'); if (s) s.textContent = money(cart.total_price);
+    var s = $('#cd-sub'); if (s) s.textContent = money(cart.total_price - cart.items.filter(isCover).reduce(function(a, l){ return a + l.final_line_price; }, 0));
     var sv = $('#cd-save'), save = savings(cart), sm = BAG.saveMsg || "You're saving {amount}";
     if (sv){ sv.hidden = !save || BAG.saveOn === false; sv.innerHTML = save ? esc(sm).replace('{amount}', '<b>' + money(save) + '</b>') + (sm.indexOf('{amount}') < 0 ? ' <b>' + money(save) + '</b>' : '') : ''; }
     loadCompare(cart);
@@ -471,7 +470,13 @@
   })();
 
   window.LuckySite = { setSticky: function(){} };
-  refresh();
+  /* Loop's Checkout+ puts its cover product in the bag on the way to checkout; a shopper who comes back
+     finds it sitting there. It isn't something you buy, so a page load takes it back out (Loop adds it again at checkout). */
+  refresh().then(function(c){
+    var left = (c.items || []).filter(isCover);
+    if (left.length) left.reduce(function(p, l){ return p.then(function(){ return json(R.change + '.js', { id: l.key, quantity: 0 }); }); }, Promise.resolve())
+      .then(function(){ return refresh(); }).catch(function(){});
+  });
 })();
 
 /* Hat + gear galleries on phones (2026-10-08): the thumbnails ARE the gallery, one full-width photo

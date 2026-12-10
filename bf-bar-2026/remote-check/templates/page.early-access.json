@@ -1,0 +1,128 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "lg-early-access",
+      "blocks": {
+        "clubs": {
+          "type": "deal",
+          "settings": {
+            "big": "$100 off",
+            "title": "Any 3 clubs",
+            "line": "Or $50 off any 2. Mix and match however you want.",
+            "asset": "lg-ea-clubs.webp",
+            "pos": "50% 45%",
+            "pos_m": "50% 40%",
+            "btn": "Shop clubs",
+            "url": "/collections/lucky-golf-clubs"
+          }
+        },
+        "stryker": {
+          "type": "deal",
+          "settings": {
+            "big": "$169",
+            "title": "Stryker hybrid",
+            "line": "Long approaches finally have a shot.",
+            "asset": "lg-ea-stryker.webp",
+            "pos": "55% 55%",
+            "pos_m": "55% 55%",
+            "btn": "Shop the Stryker",
+            "url": "/products/lucky-striker-hybrid-limited-edition"
+          }
+        },
+        "eclipse": {
+          "type": "deal",
+          "settings": {
+            "big": "$169",
+            "title": "Eclipse putters",
+            "line": "Blade or Mallet. Fully milled, both gold.",
+            "asset": "lg-ea-eclipse.webp",
+            "pos": "68% 50%",
+            "pos_m": "70% 50%",
+            "btn": "Mallet",
+            "url": "/products/limited-edition-mallet-putter",
+            "btn2": "Blade",
+            "url2": "/products/signature-gold-putters"
+          }
+        },
+        "carver": {
+          "type": "deal",
+          "settings": {
+            "big": "From $99",
+            "title": "Carver 02 wedges",
+            "line": "Grab three and the club deal takes $100 off the lot.",
+            "asset": "lg-ea-carver.webp",
+            "pos": "62% 55%",
+            "pos_m": "62% 55%",
+            "btn": "Shop wedges",
+            "url": "/products/lucky-golf-lgw02-gold"
+          }
+        },
+        "apparel": {
+          "type": "deal",
+          "settings": {
+            "big": "Buy 1, get 1 free",
+            "title": "Polos and hats",
+            "line": "Mix and match any two.",
+            "asset": "lg-ea-apparel.webp",
+            "pos": "58% 30%",
+            "pos_m": "55% 25%",
+            "btn": "Polos",
+            "url": "/collections/polos",
+            "btn2": "Hats",
+            "url2": "/collections/hats"
+          }
+        },
+        "gear": {
+          "type": "deal",
+          "settings": {
+            "big": "25% off",
+            "title": "Head covers, gloves, grips",
+            "line": "Your putter's been out in the cold. Get it a cover.",
+            "asset": "lg-ea-gear.webp",
+            "pos": "62% 50%",
+            "pos_m": "60% 50%",
+            "btn": "Head covers",
+            "url": "/collections/head-covers",
+            "btn2": "Grips",
+            "url2": "/collections/grips"
+          }
+        },
+        "black": {
+          "type": "deal",
+          "settings": {
+            "big": "50 of each",
+            "title": "Black Eclipse putters",
+            "line": "New. Blade or Mallet in black, cover included. $249.",
+            "asset": "lg-bp-mallet-address-dark.webp",
+            "pos": "50% 55%",
+            "pos_m": "50% 55%",
+            "btn": "See them",
+            "url": "/pages/black-putters"
+          }
+        }
+      },
+      "block_order": [
+        "black",
+        "clubs",
+        "stryker",
+        "eclipse",
+        "carver",
+        "apparel",
+        "gear"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

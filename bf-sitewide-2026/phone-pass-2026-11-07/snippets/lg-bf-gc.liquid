@@ -1,0 +1,32 @@
+{%- comment -%} One product card for the BF page's Apparel and Accessories rows. p, retired (comma list of handles), polo_price,
+  off (percent off, Black Friday), bogo (true = buy one get one free, 'half' = second one 50% off, Black Friday), early_off (percent off, Early Black Friday),
+  early_bogo ('' | half | free, Early Black Friday). Both prices render; lg-bfcm.js shows the one for the phase via data-bf-show. {%- endcomment -%}
+{%- assign off = off | default: 0 -%}{%- assign keep = 100 | minus: off -%}{%- assign sale = p.price | times: keep | divided_by: 100.0 | round -%}
+{%- assign early_off = early_off | default: 0 -%}{%- assign ekeep = 100 | minus: early_off -%}{%- assign esale = p.price | times: ekeep | divided_by: 100.0 | round -%}
+{%- assign half = p.price | divided_by: 2 -%}
+{%- assign is_ret = false -%}{%- assign hk = p.handle | append: ',' -%}{%- if retired contains hk -%}{%- assign is_ret = true -%}{%- endif -%}
+<article class="bf-pc bf-gc">
+  <a class="bf-pc-ph is-photo" href="{{ p.url }}"><img src="{{ p.featured_image | image_url: width: 700 }}" alt="{{ p.title | escape }}" loading="lazy">
+    {%- comment %} Nov 7 (Cole): hover = the product's own close-up (polos: the collar shot, 3rd photo; hats and gear: the 2nd), never a zoom. {% endcomment -%}
+    {%- assign alt_i = 1 -%}{%- if p.handle contains 'polo' and p.images.size > 2 -%}{%- assign alt_i = 2 -%}{%- endif -%}
+    {%- if p.images.size > alt_i %}<img class="is-alt" src="{{ p.images[alt_i] | image_url: width: 700 }}" alt="" loading="lazy">{% endif -%}
+    {%- if is_ret -%}<i class="bf-st is-gold">Last run</i>
+    {%- else -%}
+      <span data-bf-show="early">{% if early_bogo == 'free' %}<i class="bf-st is-gold">Buy 1, get 1 free</i>{% elsif early_bogo == 'half' %}<i class="bf-st is-gold">Buy 1, get 1 50% off</i>{% elsif early_off > 0 %}<i class="bf-st is-gold">{{ early_off }}% off</i>{% endif %}</span>
+      <span data-bf-show="mail list live cm over" hidden>{% if bogo == 'half' %}<i class="bf-st is-gold">Buy 1, get 1 50% off</i>{% elsif bogo %}<i class="bf-st is-gold">Buy 1, get 1 free</i>{% elsif off > 0 %}<i class="bf-st is-gold">{{ off }}% off</i>{% endif %}</span>
+    {%- endif -%}</a>
+  <div class="bf-pc-bd">
+    <h3><a href="{{ p.url }}">{{ p.title | remove: ' Classic Polo' | remove: ' Blade Polo' }}</a></h3>
+    {%- if is_ret -%}
+    <p class="bf-gp"><b>${{ polo_price }}</b> <s>{{ p.price | money_without_trailing_zeros }}</s></p>
+    {%- else -%}
+    <p class="bf-gp" data-bf-show="early">{% if early_bogo == 'free' %}<b>{{ p.price | money_without_trailing_zeros }}</b><small class="bf-bogo">2nd is free</small>{% elsif early_bogo == 'half' %}<b>{{ p.price | money_without_trailing_zeros }}</b><small class="bf-bogo">2nd for {{ half | money_without_trailing_zeros }}</small>{% elsif early_off > 0 %}<b>{{ esale | money_without_trailing_zeros }}</b> <s>{{ p.price | money_without_trailing_zeros }}</s>{% else %}<b>{{ p.price | money_without_trailing_zeros }}</b>{% endif %}</p>
+    <p class="bf-gp" data-bf-show="mail list live cm over" hidden>{% if bogo == 'half' %}<b>{{ p.price | money_without_trailing_zeros }}</b><small class="bf-bogo">2nd for {{ half | money_without_trailing_zeros }}</small>{% elsif bogo %}<b>{{ p.price | money_without_trailing_zeros }}</b><small class="bf-bogo">2nd is free</small>{% elsif off > 0 %}<b>{{ sale | money_without_trailing_zeros }}</b> <s>{{ p.price | money_without_trailing_zeros }}</s>{% else %}<b>{{ p.price | money_without_trailing_zeros }}</b>{% endif %}</p>
+    {%- endif -%}
+    <div class="bf-pick">
+      {%- if p.has_only_default_variant -%}<input type="hidden" value="{{ p.selected_or_first_available_variant.id }}">
+      {%- else -%}<select class="bf-sel" aria-label="{{ p.options.first | default: 'Option' }}">{%- for v in p.variants -%}<option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}{% unless v.available %} · sold out{% endunless %}</option>{%- endfor -%}</select>{%- endif -%}
+      <button type="button" class="bf-add" data-polo-add>Add</button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,121 @@
+{%- comment -%}
+  Early access blocks shared by the Havoc and LGI01 pages (Dec 8 2026 rebuild).
+  render 'll-ea-blocks', block: 'band'|'proof'|'backed', what: 'drivers'|'sets', date: 'January 6', club: 'Havoc'
+  PROOF: add creator videos to the list below (asset or CDN url of a 9:16 mp4, poster webp, name, handle, one line in
+  their words). Empty list = the section does not render. Preview the layout with ?proof=demo on the page URL.
+{%- endcomment -%}
+{%- if block == 'band' -%}
+<style>
+.ea-band{background:#07100b;border-top:1px solid rgba(194,154,43,.4);border-bottom:1px solid rgba(194,154,43,.4);padding:clamp(36px,5vw,64px) 0;color:#F4F3F0}
+.ea-band .lg-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ea-band .tk-eye{color:#C29A2B;margin:0 0 10px;display:block}
+.ea-band h2{margin:0;font-size:clamp(34px,4.4vw,64px);line-height:.95;color:#F4F3F0}
+.ea-band p{margin:14px 0 0;color:rgba(244,243,240,.8);max-width:46ch}
+.ea-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(194,154,43,.35);border:1px solid rgba(194,154,43,.35);border-radius:14px;overflow:hidden}
+.ea-steps div{background:#07100b;padding:22px 20px}
+.ea-steps b{display:block;font-size:clamp(28px,3.2vw,46px);line-height:1;font-weight:800;font-variation-settings:'wdth' 75;color:#F4F3F0}
+.ea-steps span{display:block;margin-top:8px;font-size:13px;line-height:1.35;color:rgba(244,243,240,.78)}
+.ea-steps .now{background:#0d1a12}
+@media(max-width:820px){.ea-band .lg-wrap{grid-template-columns:minmax(0,1fr)}.ea-steps{grid-template-columns:minmax(0,1fr)}.ea-steps div{display:flex;gap:14px;align-items:baseline}.ea-steps span{margin:0}}
+</style>
+<section class="ea-band" id="early" aria-label="Early access"><div class="lg-wrap">
+  <div><span class="tk-eye">Early access</span><h2 class="lg-d2">Not made for everyone. Not <span class="lg-foil-word">yet.</span></h2>
+  <p>You're early. The first run is {{ count }} {{ what }}, and early access picks first. Everyone else gets in on {{ date }}.</p></div>
+  <div class="ea-steps">
+    <div class="now"><b>Now</b><span>Early access only. You're here.</span></div>
+    <div><b>{{ count }}</b><span>{{ what | capitalize }} in the first run</span></div>
+    <div><b>{{ date | split: ' ' | first | slice: 0, 3 }} {{ date | split: ' ' | last }}</b><span>Everyone else gets in</span></div>
+  </div>
+</div></section>
+{%- elsif block == 'proof' -%}
+{%- capture proof_items -%}
+{%- comment -%} one line per video: video_url|poster_url|Name|@handle|What they said {%- endcomment -%}
+{%- endcapture -%}
+{%- assign proof_lines = proof_items | strip | newline_to_br | split: '<br />' -%}
+<style>
+.ea-proof .tk-hd p{max-width:52ch}
+.ea-reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.ea-reel::-webkit-scrollbar{display:none}
+.ea-reel figure{margin:0;scroll-snap-align:start;display:grid;gap:10px}
+.ea-reel .v{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#16261c,#07100b)}
+.ea-reel video,.ea-reel .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ea-reel figcaption b{display:block;font-weight:700}
+.ea-reel figcaption small{color:var(--lg-ink-70)}
+.ea-reel figcaption q{display:block;margin-top:4px;color:var(--lg-ink-70)}
+.ea-reel .demo{display:grid;place-items:center;text-align:center;padding:20px;color:rgba(244,243,240,.7);font-size:13px;letter-spacing:.1em;text-transform:uppercase;border:1px dashed rgba(194,154,43,.5)}
+@media(max-width:820px){.ea-reel{grid-auto-columns:62%}}
+</style>
+<section class="tk-sec ea-proof" id="proof" style="padding-top:0"{% if proof_lines.size == 0 %} hidden data-proof-empty{% endif %}><div class="lg-wrap">
+  <div class="tk-hd"><h2 class="lg-d2">First <span class="lg-foil-word">swings</span></h2><p>We sent {{ club }} to golfers we trust before anyone else. Here's what they said.</p></div>
+  <div class="ea-reel">
+  {%- for l in proof_lines -%}{%- assign p = l | strip | split: '|' -%}{%- if p.size > 4 -%}
+    <figure><div class="v"><video src="{{ p[0] }}" poster="{{ p[1] }}" muted loop playsinline preload="none" controls></video></div>
+    <figcaption><b>{{ p[2] }}</b><small>{{ p[3] }}</small><q>{{ p[4] }}</q></figcaption></figure>
+  {%- endif -%}{%- endfor -%}
+  </div>
+</div></section>
+<script>(function(){var s=document.querySelector('[data-proof-empty]');if(!s||!/[?&]proof=demo/.test(location.search))return;s.hidden=false;
+var r=s.querySelector('.ea-reel'),h='';for(var i=1;i<=4;i++)h+='<figure><div class="v demo">Creator video '+i+'<br>9:16</div><figcaption><b>Creator name</b><small>@handle</small><q>One line in their own words.</q></figcaption></figure>';r.innerHTML=h;})();</script>
+{%- elsif block == 'backed' -%}
+<style>
+.ea-backed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lg-gut)}
+.ea-backed div{border-top:2px solid #C29A2B;padding-top:16px}
+.ea-backed h3{margin:0 0 8px;font-size:clamp(20px,1.8vw,24px);font-weight:800;text-transform:uppercase;font-variation-settings:'wdth' 66;line-height:1.02}
+.ea-backed p{margin:0;color:var(--lg-ink-70)}
+@media(max-width:820px){.ea-backed{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tk-sec" id="backed" style="padding-top:0"><div class="lg-wrap">
+  <div class="tk-hd"><h2 class="lg-d2">We've got your <span class="lg-foil-word">back</span></h2></div>
+  <div class="ea-backed">
+    <div><h3>Two-year warranty</h3><p>If a head cracks, a shaft breaks or something comes loose in normal play, we replace it. Finish wear where the ball and turf hit is normal and isn't covered. Send us a photo and we'll sort it.</p></div>
+    <div><h3>Sixty days to decide</h3><p>{{ returns }} Talk to us before you send anything back.</p></div>
+    <div><h3>Ships from Denver</h3><p>Out the door in 1 to 2 business days. Free shipping over $145.</p></div>
+  </div>
+</div></section>
+{%- elsif block == 'value' -%}
+<style>
+.ea-val{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:center}
+.ea-val h2{margin:0}
+.ea-val p{margin:16px 0 0;color:var(--lg-ink-70);max-width:44ch}
+.ea-bars{display:grid;gap:22px}
+.ea-bars .ea-bar{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+.ea-bar span{display:flex;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lg-ink-70);margin-bottom:8px}
+.ea-bar span b{font-size:clamp(22px,2.2vw,30px);letter-spacing:0;color:var(--lg-ink);font-variation-settings:'wdth' 75}
+.ea-bar i{display:block;height:18px;border-radius:4px;background:rgba(127,127,127,.3);width:var(--w);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.ea-bar.us i{background:linear-gradient(90deg,#8A6A1E,#C29A2B 55%,#EDD27C)}
+.ea-bar.us span b{color:#EDD27C}
+.ea-bars:not(.in) i{transform:scaleX(.04)}
+.ea-save{margin:6px 0 0;font-size:14px;color:var(--lg-ink-70)}
+.ea-save b{color:var(--lg-ink)}
+@media(max-width:820px){.ea-val{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ea-bars:not(.in) i{transform:none}}
+</style>
+<section class="tk-sec" id="value"><div class="lg-wrap"><div class="ea-val">
+  <div><h2 class="lg-d2">Pay for the {{ thing }}. Not the <span class="lg-foil-word">logo.</span></h2>
+  <p>{{ body }}</p>
+  <div class="lg-btn-row"><a class="lg-btn" href="#choose">{{ cta }}</a></div></div>
+  <div class="ea-bars" data-bars>
+    <div class="ea-bar"><span>{{ them_label }} <b>{{ them_price }}</b></span><i style="--w:100%"></i></div>
+    <div class="ea-bar us"><span>{{ us_label }} <b>{{ us_price }}</b></span><i style="--w:{{ us_w }}"></i></div>
+    <p class="ea-save">{{ save }}</p>
+  </div>
+</div></div></section>
+<script>(function(){var b=document.querySelector('[data-bars]');if(!b)return;if(!('IntersectionObserver' in window)){b.classList.add('in');return;}new IntersectionObserver(function(e,o){if(e[0].isIntersecting){b.classList.add('in');o.disconnect();}},{threshold:.4}).observe(b);})();</script>
+{%- elsif block == 'sticky' -%}
+<style>
+.ea-sticky{position:fixed;left:50%;bottom:16px;z-index:40;transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:18px;padding:10px 10px 10px 18px;border-radius:10px;background:rgba(7,16,11,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(194,154,43,.45);box-shadow:0 20px 50px -20px rgba(0,0,0,.8);color:#F4F3F0;white-space:nowrap;max-width:calc(100vw - 24px)}
+.ea-sticky.on{transform:translate(-50%,0)}
+.ea-sticky b{font-weight:800;text-transform:uppercase;font-variation-settings:'wdth' 75;letter-spacing:.02em}
+.ea-sticky small{display:block;font-size:12px;color:rgba(244,243,240,.72);font-weight:600}
+.ea-sticky .lg-btn{padding:12px 22px;min-height:0}
+@media(max-width:640px){.ea-sticky{left:12px;right:12px;bottom:12px;transform:translateY(140%);justify-content:space-between}.ea-sticky.on{transform:none}}
+@media(prefers-reduced-motion:reduce){.ea-sticky{transition:none}}
+</style>
+<div class="ea-sticky" data-sticky aria-hidden="true"><div><b>{{ club }} · {{ price }}</b><small>{{ count }} {{ what }} in the first run · Everyone else {{ date }}</small></div><a class="lg-btn" href="#choose" tabindex="-1">Get yours</a></div>
+<script>(function(){var s=document.querySelector('[data-sticky]');if(!s||!('IntersectionObserver' in window))return;
+var a=s.querySelector('a'),past=false,seen=new Set();
+function d(){var on=past&&seen.size===0;s.classList.toggle('on',on);s.setAttribute('aria-hidden',String(!on));a.tabIndex=on?0:-1;}
+new IntersectionObserver(function(e){past=!e[0].isIntersecting;d();}).observe(document.getElementById('top'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target);});d();});
+['choose','go'].forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el);});})();</script>
+{%- endif -%}

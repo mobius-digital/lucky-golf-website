@@ -1,0 +1,254 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "lg-giveaway",
+      "blocks": {
+        "wedges": {
+          "type": "prize",
+          "settings": {
+            "qty": "3",
+            "title": "Carver 02 wedges",
+            "product": "lucky-golf-lgw02-gold",
+            "line": "Your lofts.",
+            "image": "shopify://shop_images/lg-gold-full-cut.webp",
+            "short": "Wedges",
+            "value": "$297"
+          }
+        },
+        "putter": {
+          "type": "prize",
+          "settings": {
+            "qty": "1",
+            "title": "Eclipse putter",
+            "product": "limited-edition-mallet-putter",
+            "line": "Eclipse Mallet or Blade, your pick.",
+            "image": "shopify://shop_images/lg-mallet-full-cut.webp",
+            "short": "Putter",
+            "value": "$229"
+          }
+        },
+        "hybrid": {
+          "type": "prize",
+          "settings": {
+            "qty": "1",
+            "title": "Stryker hybrid",
+            "product": "lucky-striker-hybrid-limited-edition",
+            "line": "Gets it up in a hurry.",
+            "image": "shopify://shop_images/lg-card-stryker.webp",
+            "short": "Hybrid",
+            "value": "$209"
+          }
+        },
+        "polos": {
+          "type": "prize",
+          "settings": {
+            "qty": "2",
+            "title": "Classic Polos",
+            "line": "Your prints, your sizes.",
+            "image": "shopify://shop_images/lg-polo-signature-black-cut.webp",
+            "short": "Polos",
+            "value": "$134"
+          }
+        },
+        "hats": {
+          "type": "prize",
+          "settings": {
+            "qty": "2",
+            "title": "Lucky hats",
+            "line": "Your pick.",
+            "image": "shopify://shop_images/lg-hat-black-gold-classic-cut.webp",
+            "short": "Hats",
+            "value": "$58"
+          }
+        },
+        "ig": {
+          "type": "next",
+          "settings": {
+            "title": "Tag your three on Instagram",
+            "line": "Follow @luckygolfofficial and tag them on our giveaway post, so nobody in the group can say they didn't see it.",
+            "url": "https://www.instagram.com/luckygolfofficial/",
+            "btn": "Open Instagram",
+            "icon": "instagram",
+            "new_tab": true
+          }
+        },
+        "offer": {
+          "type": "next",
+          "settings": {
+            "title": "Can't wait till Nov 17?",
+            "line": "Buy any club now, add any hat, and use this code: the hat's free. If you win, we refund what you paid for anything that's in the prize.",
+            "code": "FOURSOME",
+            "url": "shopify://collections/lucky-golf-clubs",
+            "btn": "Shop the clubs"
+          }
+        }
+      },
+      "block_order": [
+        "wedges",
+        "putter",
+        "hybrid",
+        "polos",
+        "hats",
+        "ig",
+        "offer"
+      ],
+      "settings": {
+        "list": "WgdRYU",
+        "ends": "2026-11-16T23:59:59-07:00",
+        "phone_bonus": 0,
+        "buddy_bonus": 0,
+        "post_bonus": 1,
+        "post_title": "Bonus: [b] more entry",
+        "post_line": "Post a video on Instagram or TikTok of the clubs you're playing now and why they need replacing. Follow and tag @luckygolfofficial, use #luckygolfgiveaway, then paste the link here. One per person.",
+        "post_ok": "Got it. We check every post before the draw, and yours adds [b] more entry once it's confirmed.",
+        "image": "shopify://shop_images/lg-putt-sunset.webp",
+        "eyebrow": "Fit Your Foursome",
+        "heading": "Win new clubs for your whole <em>foursome</em>",
+        "lede": "One winner, four full sets. Keep one, then hand the other three to your buddies. Over $3,500 in gear, free to enter.",
+        "card_title": "Enter to win",
+        "email_note": "1 entry",
+        "phone_note": "",
+        "btn_label": "Enter free",
+        "done_eyebrow": "You're in",
+        "done_title": "Want one more entry?",
+        "done_line": "There's one way to get it: show us the clubs you're playing now.",
+        "text_label": "Text it to the group",
+        "share_text": "Enter this and if you win we all get new clubs. Use my link:",
+        "prize_badge": "x4",
+        "prize_eyebrow": "The prize: four full sets",
+        "prize_heading": "What each of you gets",
+        "prize_value": "About $927 a set. About $3,700 for all four.",
+        "prize_line": "One winner. You pick the three buddies who get the other sets.",
+        "how_eyebrow": "How it works",
+        "how_heading": "Three steps. One of them is <em>bragging</em>",
+        "step1_t": "Enter free",
+        "step1": "Drop your email for 1 entry.",
+        "step2_t": "Show us your old clubs",
+        "step2": "Post a video of the clubs you're playing now and why they need replacing. Follow and tag @luckygolfofficial, use #luckygolfgiveaway, and paste the link here for 1 more entry.",
+        "step3_t": "We draw Nov 17",
+        "step3": "If it's you, you pick the three buddies who get a set too. Pick wisely. They'll owe you forever.",
+        "focus": "50% 50%",
+        "focus_m": "52% 40%",
+        "strip_label": "Each of you gets"
+      }
+    },
+    "band": {
+      "type": "lg-photo-band",
+      "settings": {
+        "bg": "shopify://shop_images/lg-two-hats-mallet.webp",
+        "bg_pos": "center 60%",
+        "eyebrow": "One winner",
+        "heading": "Four sets. One group chat that never shuts up about it."
+      }
+    },
+    "faq": {
+      "type": "lg-qa",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "q": "Does it cost anything?",
+            "a": "<p>No. It's free to enter and you don't have to buy anything. Buying something won't help your odds either.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "q": "Who can enter?",
+            "a": "<p>Anyone 18 or older who lives in the US.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "q": "How do I get a bonus entry?",
+            "a": "<p>Post a video on Instagram or TikTok of the clubs you're playing now and why they need replacing. Follow and tag @luckygolfofficial, use #luckygolfgiveaway, then paste the link on this page after you enter. That's 1 more entry, one per person. Keep the post public until the draw.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "q": "Do my three have to enter?",
+            "a": "<p>No. If you win, you pick any three people who are 18 or older and live in the US. If they do enter, though, they've got their own shot at picking you.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "q": "Can I buy now and still win?",
+            "a": "<p>Yes. Buying doesn't change your odds. If you win, we refund what you paid for anything that's in the prize and send the rest of your set.</p>"
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "q": "Do Instagram tags count as entries?",
+            "a": "<p>Only inside the video post above. Tagging your buddies on our post is how your three find out, but it doesn't add entries.</p>"
+          }
+        },
+        "q7": {
+          "type": "qa",
+          "settings": {
+            "q": "When's the draw?",
+            "a": "<p>Entries close Nov 16 at 11:59 pm Mountain. We draw on Nov 17 and email the winner, who gets 72 hours to answer and name their three.</p>"
+          }
+        },
+        "q8": {
+          "type": "qa",
+          "settings": {
+            "q": "How will I know if I won?",
+            "a": "<p>We'll email you from support@luckygolf.com after the draw on Nov 17. We'll never ask for a card number or a fee to claim the prize. If an Instagram account DMs you saying you won, it isn't us.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8"
+      ],
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "The <em>fine print</em>, minus the fine"
+      }
+    },
+    "rules": {
+      "type": "lg-giveaway-rules",
+      "settings": {
+        "title": "Official rules"
+      }
+    },
+    "signoff": {
+      "type": "lg-signoff",
+      "settings": {
+        "eyebrow": "Fit Your Foursome",
+        "heading": "It's better to be <em>lucky</em>",
+        "lede": "Better still with three witnesses.",
+        "btn_label": "Enter free",
+        "btn_url": "/pages/giveaway#enter",
+        "btn2_label": "Shop the clubs",
+        "btn2_url": "shopify://collections/lucky-golf-clubs"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "band",
+    "faq",
+    "rules",
+    "signoff"
+  ]
+}

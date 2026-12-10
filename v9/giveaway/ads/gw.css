@@ -1,0 +1,111 @@
+/* Fit Your Foursome v2 ads (gw-*.html). Every ad is its own layout (Takomo's giveaway range: poster, studio, banner,
+   B&W stacked, receipt, chat, card, list, countdown). Each one says GIVEAWAY or WIN + the prize in big type.
+   Real photos and cutouts only.
+   Safe zones (every word, the logo and the button sit inside; checked on load into body[data-safe], #guides draws it):
+   4:5  1080x1350  x 64-1016, y 135-1215
+   9:16 1080x1920  x 64-1016, y 270-1248  (Meta Reels/Stories: 14% top, 35% bottom kept clear) */
+.ad{background:var(--tile)}
+.abs{position:absolute}
+.c{left:64px;right:64px;text-align:center}
+.lg{height:34px;display:block}
+.c .lg{margin:0 auto}
+.giant{font-variation-settings:'wdth' 62;font-weight:800;text-transform:uppercase;line-height:.8;letter-spacing:-.01em}
+.h{font-variation-settings:'wdth' 62;font-weight:800;text-transform:uppercase;line-height:.9}
+.s{font-size:34px;font-weight:600;line-height:1.25}
+.small{font-size:26px;font-weight:600;line-height:1.3}
+.cap{font-variation-settings:'wdth' 78;font-weight:700;text-transform:uppercase;letter-spacing:.26em;font-size:22px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.cta{padding:22px 34px;font-size:28px}
+.on-dark{color:var(--off)}
+.on-dark .s,.on-dark .small{color:rgba(244,243,240,.9)}
+.bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
+.shade{position:absolute;inset:0}
+.cut{position:absolute;filter:drop-shadow(0 18px 22px rgba(23,20,15,.22))}
+.sticker{position:absolute;border-radius:50%;background:var(--foil);display:grid;place-items:center;text-align:center;color:var(--ink);
+  font-variation-settings:'wdth' 62;font-weight:800;text-transform:uppercase;line-height:.88;box-shadow:0 18px 30px -12px rgba(0,0,0,.5)}
+.pill{display:inline-block;border-radius:999px;padding:16px 30px;font-size:26px;font-weight:700;line-height:1.25}
+.dots{font-variation-settings:'wdth' 74;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.dots i{font-style:normal;opacity:.5;margin:0 .45em}
+
+/* 01 poster */
+.poster{background:#050B07}
+.poster .glow{position:absolute;inset:0;background:
+  radial-gradient(ellipse 46% 30% at 50% 60%,rgba(237,210,124,.55) 0%,rgba(194,154,43,.22) 40%,rgba(194,154,43,0) 75%),
+  radial-gradient(ellipse 80% 22% at 50% 78%,rgba(237,210,124,.18) 0%,rgba(0,0,0,0) 70%)}
+.poster .rays{position:absolute;left:150px;right:150px;top:330px;height:560px;opacity:.5;
+  background:repeating-linear-gradient(90deg,rgba(244,243,240,.0) 0 26px,rgba(244,243,240,.16) 26px 28px);
+  -webkit-mask:radial-gradient(ellipse 50% 60% at 50% 55%,#000 0%,transparent 75%);mask:radial-gradient(ellipse 50% 60% at 50% 55%,#000 0%,transparent 75%)}
+.poster .floor{position:absolute;left:0;right:0;top:880px;height:4px;background:linear-gradient(90deg,transparent,rgba(237,210,124,.6),transparent)}
+
+/* 02 studio */
+.studio{background:radial-gradient(ellipse 80% 60% at 50% 45%,#FBFAF8 0%,#E6E3DE 70%,#D8D4CE 100%)}
+.hat{position:absolute;filter:drop-shadow(0 26px 24px rgba(23,20,15,.28))}
+.tag{position:absolute;background:#fff;border:1.5px solid rgba(23,20,15,.15);border-radius:6px;padding:10px 16px 10px 30px;
+  font-variation-settings:'wdth' 74;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:30px;line-height:1;
+  box-shadow:0 10px 18px -10px rgba(23,20,15,.4);white-space:nowrap}
+.tag::before{content:'';position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:#D8D4CE;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+
+/* 03 banner */
+.banner{position:absolute;left:30px;right:30px;background:var(--off);color:var(--ink);padding:26px 40px;transform:rotate(-4deg);
+  box-shadow:0 22px 40px -18px rgba(0,0,0,.6);text-align:center}
+.banner::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:10px;background:var(--foil)}
+
+/* 05 receipt */
+.receipt{position:absolute;background:#fff;padding:30px 40px 34px;box-shadow:0 26px 50px -26px rgba(23,20,15,.45);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/22px 100%;
+  font-family:'Courier New',monospace;color:var(--ink)}
+.receipt .rh{text-align:center;font-family:Archivo,sans-serif;font-variation-settings:'wdth' 74;font-weight:800;letter-spacing:.2em;font-size:22px;
+  text-transform:uppercase;padding-bottom:14px;border-bottom:2px dashed rgba(23,20,15,.3);margin-bottom:6px}
+.receipt .ln{display:flex;justify-content:space-between;gap:20px;padding:7px 0;font-size:27px;font-weight:700}
+.receipt .ln.rule{border-top:2px dashed rgba(23,20,15,.3);margin-top:8px;padding-top:14px}
+.receipt .ln.big{font-size:38px;font-weight:800}
+.receipt .ln.pay{font-size:38px;font-weight:800;color:var(--gold-text)}
+
+/* phone (chat + notes) */
+.phone{position:absolute;background:#fff;border-radius:44px;border:10px solid #17140F;padding:22px 26px;overflow:hidden;
+  box-shadow:0 40px 70px -36px rgba(0,0,0,.6);font-family:-apple-system,'Segoe UI',Archivo,sans-serif;color:#111}
+.bar{text-align:center;padding-bottom:12px;border-bottom:1px solid #e6e6e6;margin-bottom:10px}
+.bar b{display:block;font-size:26px}.bar span{font-size:18px;color:#888}
+.msg{max-width:80%;padding:9px 18px;border-radius:22px;font-size:25px;line-height:1.2;margin:6px 0;clear:both}
+.msg i{display:block;font-style:normal;font-size:17px;color:#888;margin-bottom:2px}
+.msg.in{background:#E9E9EB;float:left}
+.msg.out{background:#0B84FE;color:#fff;float:right}
+.notes{background:#FEF9E7;margin:-22px -26px;padding:34px 40px;height:calc(100% + 44px)}
+.notes p{font-size:34px;line-height:1.3;margin:10px 0;color:#222}
+.notes .nt{font-size:40px;font-weight:800;margin-bottom:20px}
+.notes s{color:#999}
+
+/* 07 scorecard */
+.card{position:absolute;border-collapse:collapse;background:#FBF8EF;transform:rotate(-2deg);box-shadow:0 26px 44px -20px rgba(0,0,0,.7);color:#17140F}
+.card th,.card td{border:1.5px solid #9DB3A4;padding:16px 16px;text-align:center;font-size:24px}
+.card th{text-align:left;font-weight:800;font-variation-settings:'wdth' 74;text-transform:uppercase;letter-spacing:.06em}
+.card td{font-family:'Segoe Print','Bradley Hand',cursive;color:#1B3A8C;font-size:27px}
+.card tr:first-child th,.card tr:first-child td{background:#0B2E1F;color:#F4F3F0;font-family:Archivo,sans-serif;font-weight:700;font-size:20px;letter-spacing:.12em;text-transform:uppercase}
+
+/* 08 entries */
+.ladder{position:absolute;display:grid;gap:16px}
+.ladder .en{display:flex;align-items:center;gap:28px;background:#fff;border:1.5px solid rgba(23,20,15,.12);border-radius:14px;padding:16px 30px}
+.ladder .en b{font-variation-settings:'wdth' 62;font-weight:800;font-size:96px;line-height:1;color:var(--gold-text);min-width:120px}
+.ladder .en p{font-size:32px;font-weight:700;line-height:1.2}
+.ladder .en p span{display:block;font-size:24px;font-weight:600;color:rgba(23,20,15,.6)}
+
+/* 11 list */
+.ls p{font-variation-settings:'wdth' 62;font-weight:800;text-transform:uppercase;font-size:118px;line-height:.92}
+.ls p b{display:inline-block;min-width:150px}
+.ls p.last{margin-top:14px}
+.ls p.last span{background:var(--foil);color:var(--ink);padding:0 18px}
+
+/* 12 countdown */
+.cal{position:absolute;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.cal div{background:#fff;border:1.5px solid rgba(23,20,15,.12);border-radius:12px;text-align:center;padding:14px 0 16px}
+.cal small{display:block;font-size:18px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(23,20,15,.55)}
+.cal b{display:block;font-variation-settings:'wdth' 62;font-weight:800;font-size:64px;line-height:1.05}
+.cal .gone{opacity:.35}
+.cal .gone b{text-decoration:line-through;text-decoration-thickness:4px}
+.cal .end{background:var(--ink);color:var(--off);border-color:var(--ink)}
+.cal .end small{color:rgba(244,243,240,.7)}
+
+/* guides (#guides) */
+.guide{position:absolute;z-index:9;border:4px dashed #ff2d55;pointer-events:none}
+.guide-out{position:absolute;z-index:8;background:rgba(255,45,85,.22);left:0;right:0;pointer-events:none}
+.bad{outline:4px solid #ff2d55!important}

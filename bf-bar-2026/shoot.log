@@ -1,0 +1,63 @@
+retry cart 0 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 0 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 0 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 0 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+saved 375-club-page-0clubs
+saved 375-bag-0clubs
+retry cart 1 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 1 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 1 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 1 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+saved 375-club-page-1clubs
+saved 375-bag-1clubs
+retry cart 2 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 2 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 2 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 2 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+saved 375-club-page-2clubs
+saved 375-bag-2clubs
+retry cart 3 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 3 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 3 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 3 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+saved 375-club-page-3clubs
+saved 375-bag-3clubs
+retry cart 1 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 1 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 1 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+retry cart 1 Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid J
+Traceback (most recent call last):
+  File "C:\Users\wetzl\Lucky Golf\Website\bf-bar-2026\shoot.py", line 71, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\wetzl\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\wetzl\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\wetzl\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\wetzl\Lucky Golf\Website\bf-bar-2026\shoot.py", line 61, in main
+    await go(page, '/pages/black-friday?bf_phase=live')
+  File "C:\Users\wetzl\Lucky Golf\Website\bf-bar-2026\shoot.py", line 39, in go
+    await page.wait_for_function('window.LuckyBag && window.LG_DEAL', timeout=20000)
+  File "C:\Users\wetzl\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\playwright\async_api\_generated.py", line 21121, in wait_for_function
+    await self._impl_obj.wait_for_function(
+    ...<4 lines>...
+    )
+  File "C:\Users\wetzl\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\playwright\_impl\_page.py", line 1158, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wetzl\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\playwright\_impl\_frame.py", line 945, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "C:\Users\wetzl\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\wetzl\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.

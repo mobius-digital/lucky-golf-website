@@ -1,0 +1,257 @@
+<title>Lucky BF Game Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* layout: one reading column, mock screens break out into a wrapping row */
+:root{--bg:#F6F4EE;--card:#FFFFFF;--fg:#17201B;--mut:#5C665F;--line:#DDD8CB;--green:#0F3D2A;--gold:#A9801C;--ok:#1B7A46;--no:#A6402B;
+  --m-black:#0E0E0C;--m-gold:#E6C767;--m-gold2:#C39A2E;--m-cream:#F4F3F0;--m-grey:#F1EFEA;--m-ink:#15140F;--m-mut:#77736A;--m-green:#0F2E22;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121613;--card:#1B211D;--fg:#EEF0EA;--mut:#A3ADA5;--line:#2F3832;--green:#7FCBA3;--gold:#E0BD5C;--ok:#63C38D;--no:#EE8E78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121613;--card:#1B211D;--fg:#EEF0EA;--mut:#A3ADA5;--line:#2F3832;--green:#7FCBA3;--gold:#E0BD5C;--ok:#63C38D;--no:#EE8E78;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--f);padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:760px;margin:0 auto;display:grid;gap:18px}
+.wide{max-width:1080px;margin:0 auto}
+.eye{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font:900 clamp(34px,7vw,58px)/1 var(--f);font-variation-settings:"wdth" 70;text-transform:uppercase;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font:800 26px/1.1 var(--f);font-variation-settings:"wdth" 75;text-transform:uppercase;margin:34px 0 0;text-wrap:balance}
+h3{font:700 15px/1.3 var(--f);margin:0}
+p{margin:0;max-width:66ch}
+.lead{font-size:19px;line-height:1.45}
+.mut{color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px}
+.rows{display:grid;gap:0}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row b{font-weight:700}
+.row>*{min-width:0}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:3px}}
+.pay{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid currentColor}
+.tag.y{color:var(--ok)}.tag.n{color:var(--no)}.tag.g{color:var(--gold)}
+ol,ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:66ch}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:14px 0}
+details>div{padding:0 0 16px;display:grid;gap:10px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- mock screens (fixed site colours on purpose: they show the store, not this page) */
+.mocks{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:6px}
+.mk{width:300px;max-width:100%;display:grid;gap:8px;align-content:start}
+.mk>figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ph{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--m-grey);color:var(--m-ink);font-family:var(--f);box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.hd{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font:900 15px/1 var(--f);font-variation-settings:"wdth" 72;text-transform:uppercase;color:var(--m-ink)}
+.band{background:radial-gradient(120% 90% at 100% 100%,rgba(195,154,46,.42),transparent 60%),var(--m-black);color:var(--m-cream);padding:14px 14px 16px;display:grid;gap:9px}
+.k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--m-gold)}
+.t{font:900 20px/1.05 var(--f);font-variation-settings:"wdth" 68;text-transform:uppercase}
+.t i{font-style:normal;color:var(--m-gold)}
+.sub{font-size:12px;color:#C9C4B6}
+.sub u{color:var(--m-cream);text-underline-offset:2px}
+.trk{position:relative;height:12px;border-radius:99px;background:#34322C;margin:14px 0 2px}
+.trk i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,var(--m-gold2),var(--m-gold))}
+.trk b{position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--m-gold);color:var(--m-black);font:800 10px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.cps{display:flex;justify-content:space-between;font-size:11px;color:#A8A395}
+.cps b{display:block;font:800 12px/1.2 var(--f);font-variation-settings:"wdth" 75;text-transform:uppercase;color:var(--m-gold)}
+.cps span:last-child{text-align:right}
+.sels{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sel{background:#fff;color:var(--m-ink);border-radius:10px;overflow:hidden;display:grid}
+.sel .im{height:74px;background:linear-gradient(160deg,#2A2A26,#0E0E0C);display:grid;place-items:center}
+.wedge{width:44px;height:30px;border-radius:60% 40% 55% 45%/65% 60% 40% 35%;background:linear-gradient(135deg,#F3DC8C,#B8891F);transform:rotate(-18deg);position:relative}
+.wedge::after{content:"";position:absolute;left:-4px;top:-26px;width:5px;height:30px;background:linear-gradient(#B8891F,#F3DC8C);border-radius:3px;transform:rotate(-14deg)}
+.wedge.bk{background:linear-gradient(135deg,#55534C,#1B1A17);outline:1px solid #6A675E}
+.wedge.bk::after{background:#3A3832}
+.sel .tx{padding:8px 9px 3px;font:800 12px/1.15 var(--f);font-variation-settings:"wdth" 75;text-transform:uppercase}
+.sel .tx small{display:block;font:600 11px/1.3 var(--f);text-transform:none;color:var(--m-gold2);font-variation-settings:"wdth" 100}
+.sel .go{margin:6px 8px 8px;background:var(--m-black);color:#fff;text-align:center;font:800 11px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;padding:9px 0;border-radius:6px}
+.keep{font-size:11.5px;color:#C9C4B6;text-align:center}
+.keep u{color:var(--m-cream)}
+.del{padding:10px 14px 2px;font-size:12px;color:var(--m-ink)}
+.del b{font-weight:800}
+.lines{padding:8px 10px 10px;display:grid;gap:8px}
+.ln{background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 14px rgba(0,0,0,.07);padding:10px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center}
+.ln .im{width:54px;height:54px;border-radius:8px;background:linear-gradient(160deg,#2A2A26,#0E0E0C);display:grid;place-items:center;overflow:hidden}
+.ln .im .wedge{transform:rotate(-18deg) scale(.7)}
+.ln h4{margin:0;font:900 13px/1.1 var(--f);font-variation-settings:"wdth" 72;text-transform:uppercase}
+.ln small{display:block;font-size:11px;color:var(--m-mut)}
+.st{display:inline-flex;gap:10px;border:1px solid #D9D5CA;border-radius:6px;padding:2px 8px;font-size:12px;margin-top:5px}
+.pr{font:800 14px/1.2 var(--f);text-align:right;font-variant-numeric:tabular-nums}
+.pr s{display:block;font-weight:500;font-size:11px;color:var(--m-mut)}
+.pr.free{color:var(--m-gold2)}
+.gift{outline:2px solid var(--m-gold)}
+.gift h4::before{content:"Your free wedge";display:block;font:800 9.5px/1 var(--f);letter-spacing:.12em;color:var(--m-gold2);margin-bottom:4px;font-variation-settings:"wdth" 100}
+.add{background:#fff;border:1px dashed #C9C4B6;border-radius:12px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.add b{font-weight:800}
+.add span.btn{background:var(--m-black);color:#fff;font:800 10px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.ft{background:#fff;border-top:1px solid #E3DFD4;padding:12px 14px;display:grid;gap:6px}
+.sb{display:flex;justify-content:space-between;font:800 15px/1.2 var(--f);font-variant-numeric:tabular-nums}
+.sv{font-size:12px;color:#1B7A46;font-weight:700}
+.co{background:linear-gradient(90deg,var(--m-gold2),var(--m-gold));color:var(--m-black);text-align:center;font:800 12px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;padding:13px 0;border-radius:8px}
+.tr{font-size:10.5px;color:var(--m-mut);text-align:center}
+/* desktop band mock */
+.desk{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.14);font-family:var(--f)}
+.strip{background:var(--m-black);color:var(--m-cream);text-align:center;padding:9px 12px;font:900 15px/1.2 var(--f);font-variation-settings:"wdth" 72;text-transform:uppercase}
+.strip i{font-style:normal;color:var(--m-gold)}
+.strip small{font:600 12px/1 var(--f);font-variation-settings:"wdth" 100;text-transform:none;color:#C9C4B6;margin-left:8px;white-space:nowrap}
+.nav{background:var(--m-green);color:var(--m-cream);padding:12px 18px;font:800 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:18px;flex-wrap:wrap}
+.nav span:first-child{letter-spacing:.3em}
+.dband{background:radial-gradient(70% 160% at 85% 120%,rgba(195,154,46,.45),transparent 60%),var(--m-black);color:var(--m-cream);padding:16px 18px;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:center}
+.dband>div{min-width:0}
+.dband .l{display:grid;gap:4px}
+.dband .r{flex:0 1 420px;min-width:240px}
+.pdp{background:#fff;color:var(--m-ink);padding:16px 18px;display:grid;gap:10px}
+.pdp .nm{font:900 30px/1 var(--f);font-variation-settings:"wdth" 68;text-transform:uppercase}
+.unl{background:var(--m-black);color:var(--m-cream);border-radius:8px;padding:12px 14px;text-align:center;font:900 15px/1.2 var(--f);font-variation-settings:"wdth" 72;text-transform:uppercase}
+.unl i{font-style:normal;color:var(--m-gold)}
+.unl small{font:600 12px/1 var(--f);font-variation-settings:"wdth" 100;text-transform:none;margin-left:8px;white-space:nowrap}
+</style>
+
+<div class="w">
+  <div class="eye">Lucky Golf · Black Friday · audit and game plan · Nov 19</div>
+  <h1>Buy 2 clubs. <em>Get a free wedge.</em></h1>
+  <p class="lead">That is the deal, and it is the line your ads already run. The site I built says "free wedge with 3 clubs", which reads like buy 3 and get a 4th. That was my miss. Everything below fixes it without touching a discount.</p>
+
+  <h2>The deal, said one way</h2>
+  <div class="box">
+    <div class="rows">
+      <div class="row"><b>Headline, everywhere</b><span>Buy 2 clubs, get a free wedge.</span></div>
+      <div class="row"><b>Line under it</b><span>Or take $50 off instead. Ships free.</span></div>
+      <div class="row"><b>1 club in the bag</b><span>Add 1 more club to unlock your free wedge.</span></div>
+      <div class="row"><b>2 clubs in the bag</b><span>Free wedge unlocked. Pick yours. (Small: or keep $50 off.)</span></div>
+      <div class="row"><b>Wedge picked</b><span>Free wedge added. Ships free.</span></div>
+    </div>
+  </div>
+  <p>It is your second option: at 2 clubs they choose a free wedge or $50 off. It runs on the two discounts already in Shopify ($50 off 2 clubs, $100 off 3). The free gold Carver is $99 and the discount is $100, so the claim is true. The black Carver is $119, so it shows as +$20.</p>
+  <div class="box pay">
+    <h3>What they pay</h3>
+    <div class="rows">
+      <div class="row"><span>2 Carvers, take $50 off</span><b>$148</b></div>
+      <div class="row"><span>2 Carvers + free wedge (3 wedges)</span><b>$197</b></div>
+      <div class="row"><span>Putter + hybrid, take $50 off</span><b>$288</b></div>
+      <div class="row"><span>Putter + hybrid + free wedge</span><b>$337</b></div>
+    </div>
+    <p class="mut">"$100 off 3 clubs" in the emails is the same thing: 2 clubs you pay for plus the free one. Ads, emails and site now all agree.</p>
+  </div>
+
+  <h2>Free shipping: $145 or $195</h2>
+  <p>The store ships free at $145 today. I tested the live checkout this morning: a $178 order ships free, a $130 order pays $18 UPS Ground. $195 was the Nov 2 number. It was lowered to $145 on Nov 15 so 2 clubs after $50 off ($148) still ship free.</p>
+  <p><b>My call: keep $145.</b> At $195, anyone who buys 2 wedges and takes $50 off pays $18 shipping, which kills that offer. And shipping comes off the bar as a step. It was the first checkpoint, which made it look like a 1-club reward. Now it is one quiet line: 2 clubs always ship free.</p>
+
+  <h2>Tiers</h2>
+  <p>One step, not three. Takomo needs three because they give three different clubs away. We give one, so the bar has one goal: 2 clubs. Short bar, big payoff, nothing to work out.</p>
+  <p>If you want a second step, the clean one is <b>3 clubs you pay for: free wedge plus a free hat</b>. It needs a new discount and a hat stock check, so I would hold it for Cyber Monday as the last-day push instead of launch.</p>
+</div>
+
+<div class="wide">
+  <div class="w"><h2>What it will look like</h2><p class="mut">Drawn mockups of the new wording and layout, not screenshots. Real screens follow once built on the preview theme.</p></div>
+  <div class="mocks">
+    <figure class="mk"><div class="ph">
+      <div class="hd"><span>Your bag</span><span>×</span></div>
+      <div class="band"><div class="k">Black Friday deal</div><div class="t">Add 1 more club. <i>Get a free wedge.</i></div>
+        <div class="trk"><i style="width:50%"></i><b style="left:50%">1 club</b></div>
+        <div class="cps"><span>&nbsp;</span><span><b>Free wedge</b>2 clubs · ships free</span></div>
+        <div class="sub">Or take $50 off instead. <u>How it works</u></div></div>
+      <div class="del">Ships in <b>1 to 2 business days</b></div>
+      <div class="lines">
+        <div class="ln"><div class="im"><div class="wedge"></div></div><div><h4>Carver 02</h4><small>Right hand · 56° K · Gold</small><span class="st">− 1 +</span></div><div class="pr">$99</div></div>
+        <div class="add"><span><b>Add the 52° K</b><br>Unlocks your free wedge</span><span class="btn">Add $99</span></div>
+      </div>
+      <div class="ft"><div class="sb"><span>Subtotal</span><span>$99</span></div><div class="co">Check out →</div><div class="tr">60 days to try any club · Free returns</div></div>
+    </div><figcaption>1 club. One goal, and a one-tap next loft.</figcaption></figure>
+
+    <figure class="mk"><div class="ph">
+      <div class="hd"><span>Your bag</span><span>×</span></div>
+      <div class="band"><div class="k">Black Friday deal</div><div class="t"><i>Free wedge unlocked.</i> Pick yours.</div>
+        <div class="trk"><i style="width:100%"></i><b style="left:86%">2 clubs</b></div>
+        <div class="sels">
+          <div class="sel"><div class="im"><div class="wedge"></div></div><div class="tx">Carver 02 Gold<small>Free</small></div><div class="go">Select</div></div>
+          <div class="sel"><div class="im"><div class="wedge bk"></div></div><div class="tx">Carver 02 Black<small>+$20</small></div><div class="go">Select</div></div>
+        </div>
+        <div class="keep">No wedge? You keep <u>$50 off</u>.</div></div>
+      <div class="del">Ships free in <b>1 to 2 business days</b></div>
+      <div class="lines">
+        <div class="ln"><div class="im"><div class="wedge"></div></div><div><h4>Carver 02</h4><small>Right hand · 56° K · Gold</small><span class="st">− 1 +</span></div><div class="pr">$99</div></div>
+        <div class="ln"><div class="im"><div class="wedge"></div></div><div><h4>Carver 02</h4><small>Right hand · 52° K · Gold</small><span class="st">− 1 +</span></div><div class="pr">$99</div></div>
+      </div>
+      <div class="ft"><div class="sb"><span>Black Friday</span><span>−$50</span></div><div class="sb"><span>Subtotal</span><span>$148</span></div><div class="co">Check out →</div></div>
+    </div><figcaption>2 clubs. They choose: free wedge, or keep $50 off.</figcaption></figure>
+
+    <figure class="mk"><div class="ph">
+      <div class="hd"><span>Your bag</span><span>×</span></div>
+      <div class="band"><div class="t" style="font-size:16px"><i>✓ Free wedge added.</i> Ships free.</div></div>
+      <div class="del">Ships free in <b>1 to 2 business days</b></div>
+      <div class="lines">
+        <div class="ln"><div class="im"><div class="wedge"></div></div><div><h4>Carver 02</h4><small>Right hand · 56° K · Gold</small><span class="st">− 1 +</span></div><div class="pr">$99</div></div>
+        <div class="ln"><div class="im"><div class="wedge"></div></div><div><h4>Carver 02</h4><small>Right hand · 52° K · Gold</small><span class="st">− 1 +</span></div><div class="pr">$99</div></div>
+        <div class="ln gift"><div class="im"><div class="wedge"></div></div><div><h4>Carver 02</h4><small>Right hand · 60° K · Gold</small><small><u>Change loft</u></small></div><div class="pr free">Free<s>$99</s></div></div>
+        <div class="add"><span><b>Gold towel</b><br>25% off this weekend</span><span class="btn">Add $21</span></div>
+      </div>
+      <div class="ft"><div class="sb"><span>Subtotal</span><span>$197</span></div><div class="sv">You're saving $100</div><div class="co">Check out →</div><div class="tr">60 days to try any club · Free returns</div></div>
+    </div><figcaption>Wedge picked. The band folds away, the wedge shows as free.</figcaption></figure>
+  </div>
+
+  <div class="mocks"><figure class="mk" style="width:100%"><div class="desk">
+    <div class="strip">Black Friday · Buy 2 clubs, <i>get a free wedge</i><small>ⓘ Learn more</small></div>
+    <div class="nav"><span>LUCKY</span><span>Black Friday</span><span>Wedges</span><span>Putters</span><span>Hybrid</span><span>Apparel</span></div>
+    <div class="dband"><div class="l"><div class="k">Black Friday deal</div><div class="t">Add 1 more club. <i>Get a free wedge.</i></div><div class="sub">ⓘ <u>Learn more</u></div></div>
+      <div class="r"><div class="trk"><i style="width:50%"></i><b style="left:50%">1 club</b></div><div class="cps"><span>&nbsp;</span><span><b>Free wedge</b>2 clubs · ships free</span></div></div></div>
+    <div class="pdp"><div class="nm">Carver 02</div><div><b>$99</b></div>
+      <div class="unl">Add this club to unlock <i>your free wedge</i><small>ⓘ Learn more</small></div></div>
+  </div><figcaption>Desktop club page with 1 club in the bag. One strip line, a tighter band, Learn more in all three spots.</figcaption></figure></div>
+</div>
+
+<div class="w">
+  <h2>Why 2 clubs is the whole game</h2>
+  <div class="box pay">
+    <div class="rows">
+      <div class="row"><span>Orders with 1 club (last 30 days, 278 site orders)</span><b>59% · $148 average</b></div>
+      <div class="row"><span>Orders with 2 clubs</span><b>18% · $230 average</b></div>
+      <div class="row"><span>Orders with 3 clubs</span><b>12% · $301 average</b></div>
+      <div class="row"><span>One wedge and nothing else</span><b>103 orders · 93% paid shipping, mostly $18</b></div>
+      <div class="row"><span>Last Black Friday week (779 orders)</span><b>73% bought 1 club</b></div>
+      <div class="row"><span>Most common 2 and 3 club orders</span><b>2 wedges (35) · 3 wedges (24)</b></div>
+    </div>
+    <p class="mut">Source: Triple Whale, Shopify web orders Oct 20 to Nov 18. Most buyers take one wedge and pay $18 to ship it. Every one we move to 2 wedges gets free shipping and a free third. That is the pitch at 1 club, and it is why the next-loft tap matters more than anything else in the bag.</p>
+  </div>
+
+  <h2>The audit: where it leaks</h2>
+  <div class="box"><div class="rows">
+    <div class="row"><b>The deal reads wrong</b><span>"Free wedge with 3 clubs" sounds like a 4th club. Ads say buy 2. Fix: the wording above, on the strip, band, price box, bag, Black Friday page and early access page.</span></div>
+    <div class="row"><b>Shipping looked like a tier</b><span>"Ships free, $46 to go" sat first on the bar. Off the bar. One line under the delivery date.</span></div>
+    <div class="row"><b>No Learn more</b><span>Takomo has ⓘ Learn more on the strip, the band and the price box. Ours has none. Add all three. It opens a short "How it works" panel with a link to the Black Friday page, so nobody leaves the club page to understand the deal.</span></div>
+    <div class="row"><b>Deal said three times, three ways</b><span>On a club page the strip, the band and the price box each had different words stacked in one screen. The strip drops to one line and all three use the same sentence.</span></div>
+    <div class="row"><b>Bag lines look flat</b><span>Takomo's are white cards with a soft shadow on a grey floor. Ours are a plain list with hairlines. Rebuild as cards. Take "$74 was $99" and the green "early access" text off every line. The discount shows once, at the bottom.</span></div>
+    <div class="row"><b>The total jumps with no reason given</b><span>Picking the free wedge moves the total from $148 to $197. Today nothing says why. New: the $50 off is a visible row at 2 clubs, and "No wedge? You keep $50 off" sits under the picker, so it reads as a swap.</span></div>
+    <div class="row"><b>Desktop band too wide</b><span>Our bar stretches across the whole screen with labels far apart. Takomo's sits in the middle at about 600px. Tighten to match.</span></div>
+    <div class="row"><b>"Early Black Friday" card on the photo</b><span>Goes away. It belongs to the sale that ends tomorrow night. From Nov 21 the only deal box on a club page is the black "Add this club to unlock your free wedge" one, like Takomo.</span></div>
+    <div class="row"><b>One wedge pays $18 shipping</b><span>A single $99 Carver is $117 at checkout. That is the biggest drop-off risk on the site and the best reason to push the second club hard at 1 club.</span></div>
+    <div class="row"><b>Checkout shows the $100 split</b><span>Shopify shows about $33 off each of the 3 clubs, same total. A true $0 wedge line needs the discount app changed. Not for this week.</span></div>
+  </div></div>
+
+  <h2>What I'd add to the bag</h2>
+  <ul>
+    <li><b>Next loft, one tap.</b> With a 56° in the bag, offer the 52° and 60°. It is the fastest road to club 2 and it helps them gap their wedges.</li>
+    <li><b>Delivery line</b> with the ship date, like Takomo's "Estimated delivery".</li>
+    <li><b>Towel and divot tool</b> at 25% off, only after the wedge is picked, so it never competes with the free wedge.</li>
+    <li><b>Trust row</b> under checkout: 60 days to try any club, free returns.</li>
+    <li><b>Change loft</b> on the free wedge line, so nobody removes it to fix a loft.</li>
+  </ul>
+
+  <h2>Needs your yes</h2>
+  <div class="box"><div class="rows">
+    <div class="row"><b>The wording</b><span>"Buy 2 clubs, get a free wedge. Or take $50 off instead." <span class="tag g">I build on this unless you say no</span></span></div>
+    <div class="row"><b>Shipping stays $145</b><span>Not $195. <span class="tag g">My call: keep</span></span></div>
+    <div class="row"><b>Publish v7.5 + take the bf-gift tag off 7 products</b><span>After you have seen the rebuilt screens. <span class="tag n">Waits on your typed yes</span></span></div>
+    <div class="row"><b>Free hat at 3 paid clubs</b><span>New discount. <span class="tag n">Only if you want it</span></span></div>
+  </div></div>
+
+  <details><summary>Build order (preview theme only)</summary><div>
+    <ol>
+      <li>Rewrite every deal line to the one sentence: strip, band, price box, bag, Black Friday page, early access page.</li>
+      <li>Bar: one goal at 2 clubs. Shipping off the bar.</li>
+      <li>Learn more in three spots with the How it works panel.</li>
+      <li>Bag: card lines, discount row, free wedge line, next-loft tap, delivery and trust rows.</li>
+      <li>Desktop band tightened to Takomo's width.</li>
+      <li>New screenshots at phone, iPad and desktop beside Takomo's, then your yes to publish.</li>
+    </ol>
+  </div></details>
+</div>

@@ -1,0 +1,47 @@
+[
+{
+"src": "ll-havoc-hero-m.webp",
+"cls": "",
+"par": "tk-hero hv-hero",
+"w": 375,
+"h": 698,
+"y": 99,
+"fit": "cover",
+"pos": "70% 50%",
+"nw": 1200,
+"nh": 1600,
+"pw": 375,
+"ph": 0,
+"bg": "rgba(0, 0, 0, 0)"
+},
+{
+"src": "ll-havoc-tile-adapter-real.webp",
+"cls": "",
+"par": "hv-vid",
+"w": 335,
+"h": 209,
+"y": 3963,
+"fit": "cover",
+"pos": "50% 50%",
+"nw": 1086,
+"nh": 1448,
+"pw": 335,
+"ph": 209,
+"bg": "rgba(0, 0, 0, 0)"
+},
+{
+"src": "ll-swing-black-wedge.webp",
+"cls": "",
+"par": "tk-cta",
+"w": 375,
+"h": 400,
+"y": 5532,
+"fit": "cover",
+"pos": "50% 30%",
+"nw": 2400,
+"nh": 1600,
+"pw": 375,
+"ph": 400,
+"bg": "rgb(11, 25, 17)"
+}
+]

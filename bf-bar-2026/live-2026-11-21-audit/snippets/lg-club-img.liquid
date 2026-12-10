@@ -1,0 +1,16 @@
+{%- comment -%}
+  An image from Content > Files (or a product's media file) by its file name, with a srcset.
+  {% render 'lg-club-img', name: 'lg-gold-full-cut.webp', alt: '', w: 1200, sizes: '50vw', lazy: true, style: '' %}
+  Output only the URL: {% render 'lg-club-img', name: n, w: 2000, url_only: true %}
+{%- endcomment -%}
+{%- liquid
+  assign u = name | file_url
+  assign j = '?'
+  if u contains '?'
+    assign j = '&'
+  endif
+  assign w = w | default: 1200
+-%}
+{%- if url_only -%}{{ u }}{{ j }}width={{ w }}{%- else -%}
+<img src="{{ u }}{{ j }}width={{ w }}" srcset="{{ u }}{{ j }}width=500 500w, {{ u }}{{ j }}width=800 800w, {{ u }}{{ j }}width=1200 1200w, {{ u }}{{ j }}width=1800 1800w, {{ u }}{{ j }}width=2400 2400w" sizes="{{ sizes | default: '100vw' }}" alt="{{ alt | escape }}"{% if lazy %} loading="lazy"{% endif %}{% if style != blank %} style="{{ style }}"{% endif %}>
+{%- endif -%}

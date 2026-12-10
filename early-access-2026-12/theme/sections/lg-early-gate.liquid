@@ -1,0 +1,11 @@
+{%- comment -%} Early access lock on a club product page (Dec 2026). Same lock and passwords as the launch pages: snippets/lg-early-gate. {%- endcomment -%}
+{%- if section.settings.on -%}{% render 'lg-early-gate', club: section.settings.club %}{%- endif -%}
+{% schema %}
+{
+  "name": "Early access lock",
+  "settings": [
+    {"type": "checkbox", "id": "on", "label": "Lock this page with the early access password", "default": true},
+    {"type": "select", "id": "club", "label": "Club", "default": "havoc", "options": [{"value": "havoc", "label": "Havoc driver"}, {"value": "irons", "label": "LGI01 irons"}]}
+  ]
+}
+{% endschema %}

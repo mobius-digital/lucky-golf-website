@@ -1,0 +1,132 @@
+{
+  "sections": {
+    "early_lock": {
+      "type": "lg-early-gate",
+      "settings": {
+        "on": true,
+        "club": "havoc"
+      }
+    },
+    "main": {
+      "type": "lg-club-main",
+      "settings": {
+        "gal_all": "See all [n] photos",
+        "crumb_label": "Clubs",
+        "crumb_url": "shopify://collections/lucky-golf-clubs",
+        "crumb2_label": "Drivers",
+        "atc": "Put it in the bag",
+        "in_stock": "In stock \u00b7 ships in 1 to 2 days",
+        "set_hint": "Two or more and shipping's on us",
+        "set1": "Just the one",
+        "set2": "Gap and sand",
+        "set3": "Gap, sand and lob",
+        "returns_link": "Sixty days to make up your mind",
+        "returns_url": "/pages/faq-lucky-wedges#returns",
+        "delivery_link": "When will it get here?",
+        "ship_link": "Free shipping at $145",
+        "ship_url": "/pages/faq-lucky-wedges#shipping",
+        "helper_title": "Let's find your lofts",
+        "helper_line": "Two quick questions. Keep four to six degrees between your wedges and each one gets its own yardage, instead of two of them going the same distance.",
+        "notify_line": "Drop your email. You'll get one message when it's back, and that's it.",
+        "write_line": "Tell other golfers how it plays: the stars, a few words, and a photo if you've got one. Buy it from us and your review gets the verified badge.",
+        "returns_body": "<h4>How it works</h4><p>Sixty days from delivery on every club. <strong>Contact us before sending anything back</strong>. Club returns need approval and photo verification first, and a club sent back without our OK won't be accepted.</p><p>Refunds are issued after the club comes back and is inspected. Return shipping is the customer's, and original shipping isn't refunded.</p><h4>What you can do with it first</h4><p><strong>Putters</strong> may be used during the sixty days, but must come back in brand-new condition: no face marks, sole wear, scratches, dents, chips, bag chatter or grip wear. No regripping, bending, cutting or altering.</p><p><strong>Wedges</strong>: one wedge per set may be opened and tested, on a turf mat or another non-abrasive surface. Any others stay factory sealed. The tested one must come back with no groove wear, face marks or sole wear.</p><p><strong>Hybrids</strong> must appear completely unused, with no visible wear and no modifications.</p><p>Wear beyond these conditions can mean a partial refund or a declined return.</p><p><a href=\"/pages/faq-lucky-wedges#returns\" title=\"Refund policy\">Read the full refund policy</a></p>",
+        "delivery_body": "<p>Orders leave the warehouse in 1 to 2 business days. Ground delivery takes a few business days after that, and you get a tracking number as soon as the carrier scans it.</p><p>You'll see what shipping costs, and how fast it is, at checkout before you pay. Orders of $145 or more ship free.</p><h4>Where it ships from</h4><p>Our warehouse in Denver, Colorado.</p>",
+        "p_lede": "Let it rip. The Havoc driver is built for players who value speed and consistency, even on off-center strikes. Featuring a titanium face and moveable weights, Lucky's new driver delivers easy launch and more forgiveness, tuned to your swing.\nReliable off the face. No big-name price. Gold from every angle.\nComes with your choice of the Lucky stock shaft (R or S) or the KBS PGW 60 (S or X), plus a headcover and a wrench."
+      }
+    },
+    "wild": {
+      "type": "lg-club-wild",
+      "settings": {
+        "eyebrow": "Tagged",
+        "heading": "Caught in the wild",
+        "sub": "Tag @luckygolfofficial and we'll share it here.",
+        "limit": 8
+      }
+    },
+    "reviews": {
+      "type": "lg-club-reviews",
+      "settings": {
+        "eyebrow": "Reviews"
+      }
+    },
+    "more": {
+      "type": "lg-club-more",
+      "settings": {
+        "eyebrow": "More from the bag",
+        "heading": "Round out the bag",
+        "link_label": "See every club",
+        "link_url": "shopify://collections/lucky-golf-clubs",
+        "p_m1_product": "lucky-golf-lgw02-gold",
+        "p_m1_name": "Carver 02 Gold",
+        "p_m1_line": "The forged wedge everybody asks about.",
+        "p_m2_product": "limited-edition-mallet-putter",
+        "p_m2_name": "Eclipse Mallet",
+        "p_m2_line": "Solid off the face, gold all over.",
+        "p_m3_product": "signature-gold-putters",
+        "p_m3_name": "Eclipse Blade",
+        "p_m3_line": "Fully milled, and it tells you where you hit it.",
+        "p_m4_product": "white-its-better-to-be-lucky-patch-hat",
+        "p_m4_name": "White It's Better To Be Lucky Hat",
+        "p_m4_line": "Says it before you do."
+      }
+    },
+    "tiles": {
+      "type": "lg-club-tiles",
+      "settings": {
+        "heading": "The Havoc keeps off-center strikes in play."
+      },
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "title": "A face designed for forgiveness.",
+            "body": "A variable-thickness face with bulge and roll keeps off-center strikes consistent and closer to the fairway."
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "title": "Speed across the face.",
+            "body": "An SP700 titanium face gives you more ball speed on the drives you flush, and less speed lost on the ones you don't."
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "title": "Optimized weighting.",
+            "body": "Three interchangeable weights increase MOI for greater forgiveness. Move the heavy weight toward the heel or toe to tune your ball flight."
+          }
+        },
+        "t4": {
+          "type": "tile",
+          "settings": {
+            "title": "Fully customizable for your game.",
+            "body": "Eight adapter settings change loft, lie and face angle in seconds."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "disabled": true
+    },
+    "copy": {
+      "type": "lg-club-copy",
+      "settings": {
+        "list": "Type: Driver\nCharacteristics: Forgiveness, speed and adjustability\nDesign: Matte gold. Your buddies will want a rip.\nFor who: Golfers who want tee shots to feel more repeatable and less like a prayer.\nHCP range: Low to mid"
+      }
+    }
+  },
+  "order": [
+    "early_lock",
+    "main",
+    "tiles",
+    "copy",
+    "wild",
+    "reviews",
+    "more"
+  ]
+}

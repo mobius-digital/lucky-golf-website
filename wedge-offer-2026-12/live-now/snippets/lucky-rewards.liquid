@@ -1,0 +1,48 @@
+{%- comment -%}
+  Lucky Golf rewards: connects luckygolf.com orders to Lucky Golf app members so they get Clovers.
+  Paste into layout/theme.liquid just before </body>:   {% render 'lucky-rewards' %}
+{%- endcomment -%}
+<script>
+(function () {
+  var YEAR = 60 * 60 * 24 * 365;
+  var REF_RE = /^[A-Za-z0-9]{16}$/;
+  var SID_RE = /^[A-Za-z0-9_-]{16,64}$/;
+  function getCookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  function setCookie(name, value, maxAge) {
+    document.cookie = name + '=' + encodeURIComponent(value) + '; Max-Age=' + maxAge + '; Path=/; SameSite=Lax; Secure';
+  }
+  function newSid() {
+    var a = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+
+  var sid = getCookie('lg_sid');
+  if (!sid || !SID_RE.test(sid)) sid = newSid();
+  setCookie('lg_sid', sid, YEAR);
+
+  var ref = null;
+  try { ref = new URLSearchParams(window.location.search).get('lg'); } catch (e) {}
+  if (ref && REF_RE.test(ref)) setCookie('lg_ref', ref, 60 * 60 * 24 * 60);
+  else ref = getCookie('lg_ref');
+  if (ref && !REF_RE.test(ref)) ref = null;
+
+  window.LuckyRewards = { sid: sid, ref: ref };
+
+  var attributes = { lg_sid: sid };
+  if (ref) attributes.lg_ref = ref;
+  fetch('/cart/update.js', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ attributes: attributes })
+  }).catch(function () {});
+
+  document.querySelectorAll('[data-lucky-signup]').forEach(function (a) {
+    a.href = 'https://luckygolfapp.com/signup?src=site&sid=' + encodeURIComponent(sid);
+  });
+})();
+</script>

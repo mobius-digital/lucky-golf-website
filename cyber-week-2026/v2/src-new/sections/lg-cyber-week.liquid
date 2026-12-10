@@ -1,0 +1,234 @@
+{%- comment -%}
+  Cyber Week page v3, Dec 1 2026 (Cole: "look how good Takomo's looks", do it all).
+  Built 1:1 on Takomo's /pages/cyber-monday: photo hero (our real night-shoot Carver, nothing generated), "Deal ends in" bar,
+  product cards (badges, club on a light card with a pinstripe band, was/now, who it's for, Shop), help line,
+  "Warehouse clearout" story with a real night photo, FAQ. Gold foil from the site tokens on one word per headline.
+  No stock counts (Cole). The 3-wedge $59 deal is gone: Buy 2 Get 1 slot shows only when the "b2g1" setting is on.
+  Prices read live (price + compare-at) so the cards always match the cart.
+{%- endcomment -%}
+{%- assign carver = all_products['lucky-golf-lgw02-gold'] -%}
+{%- assign stryker = all_products['lucky-striker-hybrid-limited-edition'] -%}
+{%- assign blade = all_products['signature-gold-putters'] -%}
+{%- assign mallet = all_products['limited-edition-mallet-putter'] -%}
+{%- assign gold_v = nil -%}{%- assign black_v = nil -%}
+{%- for v in carver.variants -%}
+  {%- if v.title contains 'Black' -%}{%- if black_v == nil -%}{%- assign black_v = v -%}{%- endif -%}
+  {%- else -%}{%- if gold_v == nil -%}{%- assign gold_v = v -%}{%- endif -%}{%- endif -%}
+{%- endfor -%}
+{%- capture hero_d -%}{{ 'lg-cw-hero-d.jpg' | asset_url }}{%- endcapture -%}
+{%- capture hero_m -%}{{ 'lg-cw-hero-m.jpg' | asset_url }}{%- endcapture -%}
+
+<style>
+.cw{--bg:#f4f3f0;--ink:#0b0b0b;--mut:rgba(11,11,11,.64);--line:rgba(11,11,11,.12);--green:#0b2e1f;
+  --foil:linear-gradient(96deg,#C29A2B 0%,#EDD27C 50%,#C29A2B 100%);--foil-text:linear-gradient(178deg,#C29A2B 0%,#EDD27C 46%,#EDD27C 56%,#C29A2B 100%);
+  background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+.cw *{box-sizing:border-box}
+.cw-in{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cw h1,.cw h2,.cw h3{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 62;text-transform:uppercase;margin:0;font-weight:700;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+.cw-foil{background:var(--foil-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* hero: real photo behind, type on the dark side */
+.cw-hero{position:relative;min-height:clamp(440px,46vw,620px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#0d0d0c}
+.cw-hero picture,.cw-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.cw-hero .cw-in{position:relative;width:100%}
+.cw-hero-txt{max-width:560px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.cw-tagline{display:inline-flex;align-items:stretch;font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 62;font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.6vw,30px);line-height:1}
+.cw-tagline span:first-child{background:var(--foil);color:#0b0b0b;padding:6px 10px 4px;letter-spacing:.14em;font-size:.62em;display:flex;align-items:center}
+.cw-tagline span:last-child{padding:4px 10px;border:2px solid #EDD27C;border-left:0;color:#fff}
+.cw-hero h1{font-size:clamp(52px,6.4vw,92px)}
+.cw-hero p{margin:0;font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.82);max-width:40ch}
+.cw-hero p b{color:#EDD27C;font-weight:600}
+.cw-btn{appearance:none;border:0;display:inline-flex;align-items:center;gap:10px;justify-content:center;background:var(--foil);color:#0b0b0b;font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;padding:15px 24px 14px;border-radius:3px;cursor:pointer;text-decoration:none;line-height:1;transition:transform .15s ease,filter .15s ease}
+.cw-btn:active{transform:scale(.98)}
+@media (hover:hover){.cw-btn:hover{filter:brightness(1.06)}}
+.cw-btn.is-dark{background:var(--green);color:#fff}
+.cw-btn.is-sm{font-size:14px;padding:12px 16px 11px}
+.cw-btn:focus-visible,.cw-card a:focus-visible{outline:2px solid #C29A2B;outline-offset:3px}
+
+/* deal bar */
+.cw-bar{background:#0b0b0b;color:#fff;text-align:center;padding:12px 16px;font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:clamp(20px,2.2vw,26px);line-height:1;display:flex;justify-content:center;align-items:baseline;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.cw-bar small{font-size:.62em;opacity:.7;margin-left:3px;letter-spacing:.06em}
+.cw-bar b{font-weight:700}
+
+/* cards */
+.cw-cards{padding:48px 0 16px}
+.cw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cw-card{position:relative;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#fbfbfa 0%,#e7e5e0 100%);min-width:0;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.cw-tags{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.cw-tag{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;padding:7px 8px 6px;background:#0b0b0b;color:#f2f2f2}
+.cw-tag.is-foil{background:var(--foil);color:#0b0b0b}
+.cw-tag.is-rate{margin-left:auto;background:var(--green);color:#fff}
+.cw-ph{position:relative;aspect-ratio:1/1;margin-top:44px;overflow:hidden}
+.cw-ph::before{content:"";position:absolute;left:0;right:0;top:18%;height:58%;background:repeating-linear-gradient(135deg,rgba(0,0,0,.045) 0 1px,transparent 1px 14px);border-top:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06)}
+.cw-ph img{position:relative;display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.cw-card:hover .cw-ph img{transform:scale(1.035)}}
+.cw-txt{padding:4px 20px 22px;display:grid;gap:6px;align-content:start;flex:1}
+.cw-pr{display:flex;flex-direction:column;font-variant-numeric:tabular-nums;line-height:1.2}
+.cw-pr s{font-size:14px;color:var(--mut)}
+.cw-pr b{font-size:20px;font-weight:600}
+.cw-card h3{font-size:clamp(30px,2.8vw,40px);margin-top:4px}
+.cw-card p{margin:0;font-size:15px;color:var(--mut);line-height:1.4}
+.cw-card .cw-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cw-card .cw-alt{font-size:14px;font-weight:600;color:var(--ink);align-self:center;text-decoration:underline;text-underline-offset:3px}
+
+.cw-help{text-align:center;padding:40px 0 8px}
+.cw-help h2{font-size:clamp(30px,3.6vw,44px)}
+.cw-help p{margin:10px auto 18px;color:var(--mut);max-width:52ch}
+
+/* Buy 2 Get 1 slot (off until Cole sets the terms) */
+.cw-b2g1{margin:24px 0 0;border-radius:10px;background:var(--green);color:#fff;padding:28px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cw-b2g1 h2{font-size:clamp(32px,4vw,48px)}
+.cw-b2g1 p{margin:6px 0 0;color:rgba(255,255,255,.8)}
+
+/* story */
+.cw-story{display:grid;grid-template-columns:1fr 1fr;margin:56px 0 0;border-radius:10px;overflow:hidden;background:#fff}
+.cw-story img{display:block;width:100%;height:100%;object-fit:cover;min-height:360px}
+.cw-story-txt{padding:48px 44px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.cw-eye{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#9c7420}
+.cw-story-txt h2{font-size:clamp(40px,5vw,64px)}
+.cw-story-txt p{margin:0;color:var(--mut);max-width:44ch}
+
+/* faq */
+.cw-faq{max-width:760px;margin:64px auto 0;padding-bottom:72px}
+.cw-faq h2{text-align:center;font-size:clamp(34px,4.4vw,50px);margin-bottom:16px}
+.cw-faq details{border-bottom:1px solid var(--line)}
+.cw-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 70;font-size:20px;font-weight:600}
+.cw-faq summary::-webkit-details-marker{display:none}
+.cw-faq summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none}
+.cw-faq details[open] summary::after{transform:rotate(225deg)}
+.cw-faq details p{margin:0 0 18px;color:var(--mut)}
+
+@media (max-width:1000px){.cw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .cw-hero{min-height:0;align-items:flex-start;padding:40px 0 300px}
+  .cw-hero img{object-position:50% 100%}
+  .cw-story{grid-template-columns:1fr}.cw-story img{min-height:0;aspect-ratio:1/1}.cw-story-txt{padding:30px 22px}
+  .cw-txt{padding:2px 16px 18px}.cw-tags{top:10px;left:10px;right:10px}.cw-tag{font-size:10px;padding:6px 6px 5px}
+  .cw-ph{margin-top:36px}
+}
+@media (max-width:420px){.cw-grid{gap:10px}.cw-card h3{font-size:26px}.cw-card p{font-size:13px}.cw-card .cw-btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.cw-ph img,.cw-btn{transition:none}}
+</style>
+
+<div class="cw">
+  <section class="cw-hero">
+    <picture>
+      <source media="(max-width:760px)" srcset="{{ hero_m }}">
+      <img src="{{ hero_d }}" alt="" width="2400" height="1100" fetchpriority="high">
+    </picture>
+    <div class="cw-in">
+      <div class="cw-hero-txt">
+        <div class="cw-tagline"><span>Cyber</span><span>Week</span></div>
+        <h1>The <span class="cw-foil">gold</span> clubs are on sale</h1>
+        <p>Carver wedges <b>$77</b>. Gold Eclipse putters and the Stryker <b>$149</b>. Through Friday, while they last.</p>
+        <a class="cw-btn" href="#cw-shop">Shop Cyber Week <span aria-hidden="true">&darr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cw-bar" data-cw-clock><span class="cw-foil">Deal ends in:</span>
+    <span><b data-d>3</b><small>days</small></span><span><b data-h>00</b><small>hrs</small></span><span><b data-m>00</b><small>min</small></span><span><b data-s>00</b><small>sec</small></span>
+  </div>
+
+  <div class="cw-in">
+    <section class="cw-cards" id="cw-shop">
+      <div class="cw-grid">
+        <article class="cw-card">
+          <div class="cw-tags"><span class="cw-tag">Best seller</span><span class="cw-tag is-foil">Sale</span><span class="cw-tag is-rate">4.8 &#9733;</span></div>
+          <a class="cw-ph" href="{{ carver.url }}?finish=Gold" tabindex="-1" aria-hidden="true"><img src="{{ 'lg-cw-gold.webp' | asset_url }}" alt="" width="1000" height="1000" loading="lazy"></a>
+          <div class="cw-txt">
+            <div class="cw-pr"><s>{{ gold_v.compare_at_price | money_without_trailing_zeros }}</s><b>{{ gold_v.price | money_without_trailing_zeros }}</b></div>
+            <h3>Carver 02 Gold</h3>
+            <p>The original forged wedge. Every loft, 50 to 60.</p>
+            <div class="cw-row"><a class="cw-btn is-dark is-sm" href="{{ carver.url }}?finish=Gold">Shop gold</a></div>
+          </div>
+        </article>
+        <article class="cw-card">
+          <div class="cw-tags"><span class="cw-tag">Final batch</span><span class="cw-tag is-foil">Sale</span></div>
+          <a class="cw-ph" href="{{ carver.url }}?finish=Black" tabindex="-1" aria-hidden="true"><img src="{{ 'lg-cw-black.webp' | asset_url }}" alt="" width="1000" height="1000" loading="lazy"></a>
+          <div class="cw-txt">
+            <div class="cw-pr"><s>{{ black_v.compare_at_price | money_without_trailing_zeros }}</s><b>{{ black_v.price | money_without_trailing_zeros }}</b></div>
+            <h3>Carver 02 Black</h3>
+            <p>The same forged head, finished in black. The biggest drop here.</p>
+            <div class="cw-row"><a class="cw-btn is-dark is-sm" href="{{ carver.url }}?finish=Black">Shop black</a></div>
+          </div>
+        </article>
+        <article class="cw-card">
+          <div class="cw-tags"><span class="cw-tag">Original gold</span><span class="cw-tag is-foil">Sale</span></div>
+          <a class="cw-ph" href="{{ blade.url }}" tabindex="-1" aria-hidden="true"><img src="{{ 'lg-cw-blade.webp' | asset_url }}" alt="" width="1000" height="1000" loading="lazy"></a>
+          <div class="cw-txt">
+            <div class="cw-pr"><s>{{ blade.compare_at_price | money_without_trailing_zeros }}</s><b>{{ blade.price | money_without_trailing_zeros }}</b></div>
+            <h3>Eclipse Putters</h3>
+            <p>Fully milled, in gold. Pick the shape you aim best with.</p>
+            <div class="cw-row"><a class="cw-btn is-dark is-sm" href="{{ blade.url }}">Shop blade</a><a class="cw-alt" href="{{ mallet.url }}">or the mallet</a></div>
+          </div>
+        </article>
+        <article class="cw-card">
+          <div class="cw-tags"><span class="cw-tag">Final batch</span><span class="cw-tag is-foil">Sale</span></div>
+          <a class="cw-ph" href="{{ stryker.url }}" tabindex="-1" aria-hidden="true"><img src="{{ 'lg-cw-stryker.webp' | asset_url }}" alt="" width="1000" height="1000" loading="lazy"></a>
+          <div class="cw-txt">
+            <div class="cw-pr"><s>{{ stryker.compare_at_price | money_without_trailing_zeros }}</s><b>{{ stryker.price | money_without_trailing_zeros }}</b></div>
+            <h3>Stryker Hybrid</h3>
+            <p>Easy launch from the fairway or the rough. Replaces your long irons.</p>
+            <div class="cw-row"><a class="cw-btn is-dark is-sm" href="{{ stryker.url }}">Shop Stryker</a></div>
+          </div>
+        </article>
+      </div>
+
+      {%- if section.settings.b2g1 -%}
+      <div class="cw-b2g1">
+        <div><h2>{{ section.settings.b2g1_head }}</h2><p>{{ section.settings.b2g1_line }}</p></div>
+        <a class="cw-btn" href="{{ carver.url }}">Build your wedges</a>
+      </div>
+      {%- endif -%}
+    </section>
+
+    <section class="cw-help">
+      <h2>Not sure which loft?</h2>
+      <p>Tell us what you hit into the green and we'll point you to the right Carver.</p>
+      <a class="cw-btn is-dark" href="{{ carver.url }}#help-me-pick">Help me pick</a>
+    </section>
+
+    <section class="cw-story">
+      <img src="{{ 'lg-cw-story.jpg' | asset_url }}" alt="A golfer under the range lights at night with his gold Lucky clubs" width="1200" height="1200" loading="lazy">
+      <div class="cw-story-txt">
+        <div class="cw-eye">Cyber Week | Dec 1 to 4</div>
+        <h2>Warehouse <span class="cw-foil">clearout</span></h2>
+        <p>New clubs land in January, and the gold has to make room. So for four days, the Carver, the gold Eclipse and the Stryker are priced to go. When a loft sells out, it's gone.</p>
+        <a class="cw-btn is-dark" href="#cw-shop">Shop the clubs</a>
+      </div>
+    </section>
+
+    <section class="cw-faq">
+      <h2>Questions</h2>
+      <details><summary>What is the Cyber Week offer?</summary><p>Tue Dec 1 12:00am to Fri Dec 4 11:59pm Central. Carver 02 wedges, gold and black, are $77. The gold Eclipse Blade and Mallet putters and the Stryker hybrid are $149. No code needed.</p></details>
+      <details><summary>What does the crossed-out price mean?</summary><p>It is our regular price on luckygolf.com.</p></details>
+      <details><summary>Are the black Eclipse putters on sale?</summary><p>No. They are new and stay at their regular price.</p></details>
+      <details><summary>Do you have lefty?</summary><p>Yes. Every club here comes in right and left hand.</p></details>
+      <details><summary>Is shipping free?</summary><p>{{ section.settings.ship_line }}</p></details>
+      <details><summary>Can I return it?</summary><p>Yes. Sixty days on clubs, same as always.</p></details>
+      <details><summary>Can I add a code on top?</summary><p>No. The Cyber Week prices are the deal.</p></details>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var end=Date.parse('2026-12-05T00:00:00-06:00'),c=document.querySelector('[data-cw-clock]');
+  if(!c)return;var t=function(n){return (n<10?'0':'')+n};
+  function tick(){var s=Math.max(0,Math.floor((end-Date.now())/1000));
+    c.querySelector('[data-d]').textContent=Math.floor(s/86400);c.querySelector('[data-h]').textContent=t(Math.floor(s%86400/3600));
+    c.querySelector('[data-m]').textContent=t(Math.floor(s%3600/60));c.querySelector('[data-s]').textContent=t(s%60);}
+  tick();setInterval(tick,1000);
+})();
+</script>
+
+{% schema %}
+{ "name": "Cyber Week",
+  "settings": [
+    { "type": "text", "id": "ship_line", "label": "Free shipping answer", "default": "Free on orders of $145 or more, so any 2 clubs ship free." },
+    { "type": "checkbox", "id": "b2g1", "label": "Show the wedge deal block", "default": false },
+    { "type": "text", "id": "b2g1_head", "label": "Wedge deal headline", "default": "Buy 2 wedges, get 1 free" },
+    { "type": "text", "id": "b2g1_line", "label": "Wedge deal line", "default": "Any 3 Carver wedges, gold or black. The free one comes off in the bag." }
+  ] }
+{% endschema %}

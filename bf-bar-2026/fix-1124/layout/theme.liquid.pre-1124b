@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+{% render 'fudge-head-start' %}
+{% render 'replo-head' %}
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0B2E1F">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  <title>
+    {{- page_title -}}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+  {%- if page_description %}
+  <meta name="description" content="{{ page_description | escape }}">
+  {%- endif %}
+  {%- if template.name == 'page' and page.handle == 'home' or template.suffix == 'early-access' %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+  {% render 'meta-tags' %}
+
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  {{ 'lucky.css' | asset_url | stylesheet_tag }}
+  {{ 'lucky-site.css' | asset_url | stylesheet_tag }}
+  <style>:root{--lg-contour-day:url({{ 'lucky-contour-day.webp' | asset_url }});--lg-contour-tw:url({{ 'lucky-contour-tw.webp' | asset_url }})}</style>
+  {%- comment -%} lucky brand overrides {%- endcomment -%}
+{%- capture lg_brand -%}
+{%- assign v = settings.lg_c_page | downcase -%}{%- if settings.lg_c_page != blank and v != '#ffffff' -%}--lg-page:{{ settings.lg_c_page }};{%- endif -%}
+{%- assign v = settings.lg_c_tile | downcase -%}{%- if settings.lg_c_tile != blank and v != '#f4f2ee' -%}--lg-tile:{{ settings.lg_c_tile }};{%- endif -%}
+{%- assign v = settings.lg_c_ink | downcase -%}{%- if settings.lg_c_ink != blank and v != '#17140f' -%}--lg-ink:{{ settings.lg_c_ink }};{%- endif -%}
+{%- assign v = settings.lg_c_dark | downcase -%}{%- if settings.lg_c_dark != blank and v != '#0b2e1f' -%}--lg-dark:{{ settings.lg_c_dark }};{%- endif -%}
+{%- assign v = settings.lg_c_night | downcase -%}{%- if settings.lg_c_night != blank and v != '#06110b' -%}--lg-night:{{ settings.lg_c_night }};{%- endif -%}
+{%- assign v = settings.lg_c_on_dark | downcase -%}{%- if settings.lg_c_on_dark != blank and v != '#f4f3f0' -%}--lg-on-dark:{{ settings.lg_c_on_dark }};{%- endif -%}
+{%- assign v = settings.lg_c_gold | downcase -%}{%- if settings.lg_c_gold != blank and v != '#c29a2b' -%}--lg-gold:{{ settings.lg_c_gold }};{%- endif -%}
+{%- assign v = settings.lg_c_gold_hi | downcase -%}{%- if settings.lg_c_gold_hi != blank and v != '#edd27c' -%}--lg-gold-hi:{{ settings.lg_c_gold_hi }};{%- endif -%}
+{%- assign v = settings.lg_c_gold_text | downcase -%}{%- if settings.lg_c_gold_text != blank and v != '#8a6a1c' -%}--lg-gold-text:{{ settings.lg_c_gold_text }};{%- endif -%}
+{%- assign v = settings.lg_c_gold_display | downcase -%}{%- if settings.lg_c_gold_display != blank and v != '#a8821c' -%}--lg-gold-display:{{ settings.lg_c_gold_display }};{%- endif -%}
+{%- assign v = settings.lg_c_star | downcase -%}{%- if settings.lg_c_star != blank and v != '#9a7619' -%}--lg-star:{{ settings.lg_c_star }};{%- endif -%}
+{%- assign v = settings.lg_c_clover | downcase -%}{%- if settings.lg_c_clover != blank and v != '#0b5130' -%}--lg-clover:{{ settings.lg_c_clover }};{%- endif -%}
+{%- assign v = settings.lg_c_ok | downcase -%}{%- if settings.lg_c_ok != blank and v != '#008340' -%}--lg-ok:{{ settings.lg_c_ok }};{%- endif -%}
+{%- assign v = settings.lg_c_ink | downcase -%}{%- if settings.lg_c_ink != blank and v != '#17140f' -%}--lg-ink-70:{{ settings.lg_c_ink | color_modify: 'alpha', 0.70 }};--lg-ink-64:{{ settings.lg_c_ink | color_modify: 'alpha', 0.64 }};--lg-ink-38:{{ settings.lg_c_ink | color_modify: 'alpha', 0.38 }};--lg-rule:{{ settings.lg_c_ink | color_modify: 'alpha', 0.14 }};--lg-rule-08:{{ settings.lg_c_ink | color_modify: 'alpha', 0.08 }};{%- endif -%}
+{%- assign g1 = settings.lg_c_gold | downcase -%}{%- assign g2 = settings.lg_c_gold_hi | downcase -%}{%- if g1 != '#c29a2b' or g2 != '#edd27c' -%}--lg-foil:linear-gradient(96deg,{{ settings.lg_c_gold }} 0%,{{ settings.lg_c_gold_hi }} 50%,{{ settings.lg_c_gold }} 100%);--lg-foil-text:linear-gradient(178deg,{{ settings.lg_c_gold }} 0%,{{ settings.lg_c_gold_hi }} 46%,{{ settings.lg_c_gold_hi }} 56%,{{ settings.lg_c_gold }} 100%);{%- endif -%}
+{%- assign f = settings.lg_font | strip -%}{%- if f != blank and f != 'Archivo' -%}--lg-font:'{{ f }}';{%- endif -%}
+{%- endcapture -%}
+{%- if lg_brand != blank -%}<style>:root{ {{- lg_brand -}} }</style>{%- endif -%}
+{%- assign f = settings.lg_font | strip -%}{%- if f != blank and f != 'Archivo' -%}<link href="https://fonts.googleapis.com/css2?family={{ f | replace: ' ', '+' }}:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">{%- endif -%}
+
+
+  {{ content_for_header }}
+  {% render 'lg-cs' %}
+
+  {% render 'lg-jsonld' %}
+</head>
+<body class="lg lg-t-{{ template.name }}{% if template.name == 'product' and template.suffix == blank %} lg-t-gear{% endif %}{% if template.suffix %} lg-t-{{ template.suffix | handle }}{% assign sfx = template.suffix | handle %}{% if sfx contains 'club-' %} lg-t-club{% endif %}{% endif %}">
+  {%- comment -%} the bag button opens the drawer even if it's tapped before lucky-site.js has loaded (slow phones, heavy app stack): hold the tap and open the drawer the moment it's ready {%- endcomment -%}
+  <script>(function(){document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cart-open]');if(!t||window.LuckyBag)return;e.preventDefault();t.setAttribute('aria-busy','true');var n=0;(function w(){if(window.LuckyBag){t.removeAttribute('aria-busy');LuckyBag.open();return}if(++n>80){location.href=t.getAttribute('href')||'/cart';return}setTimeout(w,100)})()},true)})();</script>
+  {%- comment -%} PostPilot mailer (Nov 2026): the postcard's QR visit is remembered, so the bag adds its free Gold towel and divot tool
+  (lucky-site.js) and the Black Friday page keeps showing the postcard deal through Nov 30, after Black Friday starts too {%- endcomment -%}
+  <script>(function(){try{var e=Date.parse('2026-12-01T05:59:00Z');if(Date.now()>e)return;var q=new URLSearchParams(location.search),c=document.cookie.match(/(?:^|;\s*)discount_code=([^;]*)/);if((q.get('utm_source')||'').toLowerCase()==='postpilot'||(q.get('code')||'').toUpperCase()==='LUCKYMAIL'||(c&&decodeURIComponent(c[1]).toUpperCase().split(',').indexOf('LUCKYMAIL')>-1))localStorage.setItem('lg_mail','1');if(localStorage.getItem('lg_mail')==='1'&&!/bf_phase=/.test(location.search))window.BF_REVIEW_PHASE='mail'}catch(x){}})();</script>
+  <a class="lg-skip sr" href="#main">Skip to content</a>
+  {% sections 'header-group' %}
+
+  <main id="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+  {% render 'lg-cart-drawer' %}
+
+  <script>
+    window.Lucky = window.Lucky || {};
+    Lucky.mags = { ink: {{ 'lg-mags-ink.webp' | file_url | json }}, light: {{ 'lg-mags-light.webp' | file_url | json }} };
+    {%- comment -%} Pre-order (Nov 13): the new gear ships the week of Nov 23. Same list in sections/lg-ap-gearp.liquid. Off after Nov 30. {%- endcomment -%}
+    window.LG_PRE = false ? { line: "Pre-order. Ships the week of November 23.", handles: "lucky-golf-towel,lucky-divot-tool,lucky-glove,lucky-driver-cover,lucky-blade-putter-cover,lucky-mallet-putter-cover,white-gold-mallet-putter-cover,poker-mallet-putter-cover,white-green-mallet-putter-cover,green-white-mallet-putter-cover,gold-white-mallet-putter-cover,black-gold-mallet-putter-cover,white-gold-blade-putter-cover,poker-blade-putter-cover,white-green-blade-putter-cover,green-white-blade-putter-cover,gold-white-blade-putter-cover,black-gold-blade-putter-cover,white-gold-driver-cover,white-green-driver-cover,green-white-driver-cover,gold-white-driver-cover,black-gold-driver-cover,gold-golf-towel,poker-golf-towel,splash-ink-golf-towel,gold-divot-tool,poker-divot-tool".split(',') } : null;
+    window.LG = {
+      routes: { root: {{ routes.root_url | json }}, cart: {{ routes.cart_url | json }}, add: {{ routes.cart_add_url | json }}, change: {{ routes.cart_change_url | json }}, update: {{ routes.cart_update_url | json }}, collections: {{ routes.all_products_collection_url | json }} },
+      freeShipping: {{ settings.lg_free_shipping | default: 145 | json }},
+      bag: {
+        tiers: [{%- for i in (1..3) -%}{%- assign k = 'lg_t' | append: i -%}{%- assign k_on = k | append: '_on' -%}{%- assign k_at = k | append: '_at' -%}{%- assign k_lb = k | append: '_label' -%}{%- assign k_ms = k | append: '_msg' -%}{%- assign k_gf = k | append: '_gift' -%}{%- assign g = settings[k_gf] -%}
+          { "on": {{ settings[k_on] | json }}, "at": {{ settings[k_at] | default: 0 | json }}, "label": {{ settings[k_lb] | json }}, "msg": {{ settings[k_ms] | json }},
+            "gift": {% if g != blank and g.selected_or_first_available_variant.available %}{{ g.selected_or_first_available_variant.id }}{% else %}null{% endif %}, "giftHandle": {{ g.handle | json }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}],
+        shipMsg: {{ settings.lg_ship_msg | default: "more and shipping's on us." | json }},
+        allMsg: {{ settings.lg_all_msg | default: "Shipping's on us." | json }},
+        ups: { on: {{ settings.lg_ups_on | json }}, title: {{ settings.lg_ups_title | json }}, collection: {{ settings.lg_ups_collection.handle | default: 'gear' | json }}, max: {{ settings.lg_ups_max | default: 3 | json }} },
+        ship: {{ settings.lg_bag_ship | json }}, trust: {{ settings.lg_bag_trust | json }}, payin4: {{ settings.lg_bag_payin4 | json }},
+        saveOn: {{ settings.lg_save_on | json }}, saveMsg: {{ settings.lg_save_msg | json }},
+        emptyTitle: {{ settings.lg_empty_title | json }}, emptyCol: {{ settings.lg_empty_collection.handle | default: 'lucky-golf-clubs' | json }}
+      },
+      stock: {% render 'lg-stock-map' %},
+      stockMsg: {{ settings.lg_stock_msg | json }},
+      cutouts: { {%- for p in collections.all.products limit: 80 -%}{%- assign cu = p.metafields.custom.cutout.value -%}{%- if cu != blank -%}{{ p.handle | json }}:{{ cu | image_url: width: 240 | json }},{%- endif -%}{%- endfor -%}"_": "" },
+      {%- comment -%} a variant with its own photo (Carver 02 Black) shows that in the bag, not the product cutout {%- endcomment -%}
+      vcutouts: { {%- for p in collections.all.products limit: 80 -%}{%- if p.metafields.custom.cutout.value != blank -%}{%- for v in p.variants -%}{%- if v.featured_image -%}"{{ v.id }}":{{ v.featured_image | image_url: width: 240 | json }},{%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}"_": "" },
+      coverage: {{ settings.lg_coverage_product.selected_or_first_available_variant.id | default: 'null' }},
+      mail: { end: "2026-12-01T05:59:00Z", codes: ["LUCKYMAIL", "LUCKYMAILTOWEL", "LUCKYMAILDIVOT"], gifts: [50402391425301, 50402391523605],
+        clubs: [{%- for p in collections['lucky-golf-clubs'].products -%}{{ p.id }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}] },
+      /* Nov 22: putters ship with the old Signature White cover as a $0 line (lucky-site.js coverJobs) */
+      putterCover: { blade: [8882491162901, 9670780780821], mallet: [8973333496085, 9670780911893], bladeCover: 39278277066823, malletRH: 50019147546901, malletLH: 50019147579669,
+        black: { '9670780780821': 50402391228693, '9670780911893': 50402390966549 } },
+      money: {{ shop.money_format | json }},
+      klaviyo: {{ settings.lg_klaviyo_public_key | json }},
+      klaviyoList: {{ settings.lg_klaviyo_list | json }},
+      magsBag: { ink: {{ 'lg-mags-bag-ink.webp' | file_url | json }}, light: {{ 'lg-mags-bag-light.webp' | file_url | json }} }
+    };
+  </script>
+  <script src="{{ 'lucky.js' | asset_url }}" defer></script>
+  <script src="{{ 'lucky-site.js' | asset_url }}" defer></script>
+  {% render 'lg-preview-links' %}
+  {% render 'lucky-rewards' %}
+  {% render 'lg-dealbar' %}
+{%- comment %} Nov 15: shoppers who open a club from the Black Friday page get a way back to the deal. {% endcomment -%}
+<style>.lg-bfback{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:#0e0f0e;color:#f2d98c;border:1px solid rgba(225,189,92,.7);box-shadow:0 10px 30px rgba(0,0,0,.35);font:800 13px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}.lg-bfback[hidden]{display:none}</style>
+<style>@media (max-width:749px){.lg-t-product .lg-bfback{padding:9px 13px;font-size:11.5px;transition:bottom .15s}}</style>
+<a class="lg-bfback" href="/pages/black-friday#b3-shop" data-bfback hidden>&larr; Back to Black Friday deals</a>
+<script>(function(){var a=document.querySelector('[data-bfback]'),t=0;if(!a)return;function f(){t=0;var sb=document.querySelector('.stickybar'),r=sb&&sb.getBoundingClientRect();a.style.bottom=(r&&r.height>0&&r.top<innerHeight&&r.bottom>innerHeight-24&&r.top>innerHeight/2)?(innerHeight-r.top+10)+'px':'';}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f);},{passive:true});addEventListener('resize',f);addEventListener('load',f);f();})();</script>
+<script>(function(){try{var q=new URLSearchParams(location.search);if(q.get('from')==='bf')sessionStorage.setItem('lg_from_bf',String(Date.now()));var t=+sessionStorage.getItem('lg_from_bf')||0;if(t&&Date.now()-t<3600000&&/\/products\//.test(location.pathname)){var a=document.querySelector('[data-bfback]');if(a)a.hidden=false;}}catch(e){}})();</script>
+</body>
+</html>

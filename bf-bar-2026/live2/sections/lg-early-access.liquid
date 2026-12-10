@@ -1,0 +1,216 @@
+{%- comment -%}
+  Black Friday early access (/pages/early-access). Unlisted: only Rebel's emails link here; noindex comes from
+  layout/theme.liquid (template.suffix early-access) and the page's seo.hidden metafield keeps it out of the sitemap.
+  The stage comes from the visitor's clock (Central time), like snippets/lg-cs.liquid, so nobody edits it on the day:
+  soon (before open: no prices, sign-ups through the Alia pop-up) -> early (open to the list) -> all (Black Friday
+  for everyone) -> over. <div data-ea-stage> carries the answer; pieces carry data-ea-show="soon early" etc.
+  Display only: the prices and discounts are scheduled in Shopify. Preview on an unpublished theme with ?ea=soon|early|all|over
+  (sticks for the tab; ?ea=live goes back to the clock).
+  Alia: set "Alia campaign ID" and the button opens that pop-up (window.alia.open). Its targeting lives in Alia's app.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign hero = s.hero_image
+-%}
+<div class="bf-page ea-page" data-ea data-ea-stage="soon"
+  data-open="{{ s.open_at | escape }}" data-all="{{ s.all_at | escape }}" data-end="{{ s.end_at | escape }}">
+
+<section class="bf-hero ea-hero">
+  <div class="bf-hero-ph">
+    {%- if hero != blank -%}
+      {{ hero | image_url: width: 2400 | image_tag: alt: '', loading: 'eager', fetchpriority: 'high', widths: '750,1200,1600,2400', sizes: '100vw' }}
+    {%- else -%}
+      <img src="{{ 'lg-ea-hero-1200.webp' | asset_url }}" srcset="{{ 'lg-ea-hero-1200.webp' | asset_url }} 1200w, {{ 'lg-ea-hero-2400.webp' | asset_url }} 2160w" sizes="100vw" alt="" loading="eager" fetchpriority="high" width="2160" height="2700">
+    {%- endif -%}
+  </div>
+  <div class="lg-wrap bf-hero-in">
+    {%- assign stages = 'soon,early,all,over' | split: ',' -%}
+    {%- for k in stages -%}
+      {%- assign st_key = k | append: '_status' -%}{%- assign h_key = k | append: '_h1' -%}{%- assign h2_key = k | append: '_h2' -%}{%- assign d_key = k | append: '_line' -%}
+      <div data-ea-show="{{ k }}"{% unless k == 'soon' %} hidden{% endunless %}>
+        {%- if s[st_key] != blank %}<p class="bf-live{% if k == 'soon' %} is-soon{% elsif k == 'over' %} is-off{% endif %}"><i></i>{{ s[st_key] }}</p>{% endif -%}
+        <{% if k == 'soon' %}h1{% else %}h2{% endif %} class="bf-h1"><span class="bf-big1">{{ s[h_key] }}</span><span class="bf-big">{{ s[h2_key] }}</span></{% if k == 'soon' %}h1{% else %}h2{% endif %}>
+        {%- if s[d_key] != blank %}<p class="bf-deal">{{ s[d_key] }}</p>{% endif -%}
+      </div>
+    {%- endfor -%}
+
+    <div class="bf-go" data-ea-show="soon">
+      {%- if s.alia_id != blank -%}<button type="button" class="lg-btn" data-ea-join>{{ s.soon_btn }}</button>{%- endif -%}
+    </div>
+    <div class="bf-go" data-ea-show="early all" hidden><a class="lg-btn" href="#deals">{{ s.shop_btn }}</a></div>
+    <div class="bf-go" data-ea-show="over" hidden><a class="lg-btn" href="{{ s.over_url | default: '/collections/lucky-golf-clubs' }}">{{ s.over_btn }}</a></div>
+
+    <p class="bf-when ea-when" data-ea-clock hidden><span data-ea-clock-l></span> <b data-ea-clock-t></b></p>
+  </div>
+</section>
+
+{%- if s.steps_title != blank -%}
+<section class="lg-wrap bf-sec ea-steps" data-ea-show="soon" aria-labelledby="ea-steps-h">
+  <div class="bf-hd"><h2 class="bf-h" id="ea-steps-h">{{ s.steps_title }}</h2></div>
+  <ol class="ea-steps-l">
+    {%- for i in (1..3) -%}{%- assign t = 'step' | append: i | append: '_t' -%}{%- assign l = 'step' | append: i | append: '_l' -%}
+    {%- if s[t] != blank %}<li><b class="ea-n">{{ i }}</b><h3>{{ s[t] }}</h3>{% if s[l] != blank %}<p>{{ s[l] }}</p>{% endif %}</li>{% endif -%}
+    {%- endfor -%}
+  </ol>
+</section>
+{%- endif -%}
+
+{%- comment %} The deals. Nothing here renders for the soon stage: CSS hides it, and the HTML is built only once the page opens. {% endcomment -%}
+<section class="lg-wrap bf-sec bf-vts ea-deals" id="deals" data-ea-show="early all" hidden aria-labelledby="ea-deals-h">
+  <div class="bf-hd">
+    <h2 class="bf-h" id="ea-deals-h">{{ s.deals_title }}</h2>
+    {%- if s.deals_line != blank %}<p class="bf-l">{{ s.deals_line }}</p>{% endif -%}
+  </div>
+  <template data-ea-deals>
+  <div class="ea-grid">
+    {%- for block in section.blocks -%}{%- assign b = block.settings -%}
+    <article class="bf-vt" {{ block.shopify_attributes }}>
+      <div class="bf-vt-ph" style="--pos:{{ b.pos | default: '60% 50%' }};--pos-m:{{ b.pos_m | default: b.pos | default: '60% 40%' }}">
+        {%- if b.image != blank -%}{{ b.image | image_url: width: 1400 | image_tag: alt: '', loading: 'lazy', widths: '600,900,1200,1400', sizes: '(min-width: 750px) 50vw, 92vw' }}
+        {%- elsif b.asset != blank -%}<img src="{{ b.asset | asset_url }}" alt="" loading="lazy">{%- endif -%}
+      </div>
+      <div class="bf-vt-tx">
+        {%- if b.big != blank %}<p class="bf-vt-big">{{ b.big }}</p>{% endif -%}
+        <h3 class="bf-vt-h">{{ b.title }}</h3>
+        {%- if b.line != blank %}<p class="bf-vt-l">{{ b.line }}</p>{% endif -%}
+        <div class="bf-day-go ea-go">
+          {%- if b.url != blank %}<a class="lg-btn" href="{{ b.url }}">{{ b.btn | default: 'Shop it' }}</a>{% endif -%}
+          {%- if b.url2 != blank %}<a class="lg-btn ea-btn2" href="{{ b.url2 }}">{{ b.btn2 | default: 'Shop it' }}</a>{% endif -%}
+        </div>
+      </div>
+    </article>
+    {%- endfor -%}
+  </div>
+  </template>
+  {%- if s.deals_note != blank %}<p class="ea-note">{{ s.deals_note }}</p>{% endif -%}
+</section>
+
+</div>
+
+<script>
+(function(){
+  var root = document.querySelector('[data-ea]'); if (!root) return;
+  var T = { open: Date.parse(root.dataset.open), all: Date.parse(root.dataset.all), end: Date.parse(root.dataset.end) };
+  var main = !(window.Shopify && Shopify.theme && Shopify.theme.role && Shopify.theme.role !== 'main');
+  var force = '';
+  try {
+    var q = location.search.match(/[?&]ea=(soon|early|all|over|live)\b/);
+    if (!main) { if (q) sessionStorage.setItem('lg-ea', q[1]); force = sessionStorage.getItem('lg-ea') || ''; }
+  } catch (e) {}
+  if (force === 'live') force = '';
+  function stage(){
+    if (force) return force;
+    var t = Date.now();
+    return t >= T.end ? 'over' : t >= T.all ? 'all' : t >= T.open ? 'early' : 'soon';
+  }
+  var tpl = root.querySelector('template[data-ea-deals]');
+  var clock = root.querySelector('[data-ea-clock]');
+  var labels = { soon: {{ s.soon_clock | json }}, early: {{ s.early_clock | json }}, all: {{ s.all_clock | json }} };
+  var two = function(n){ return (n < 10 ? '0' : '') + n; };
+  var fmt = function(ms){ var m = Math.floor(ms / 60000); return Math.floor(m / 1440) + 'd ' + two(Math.floor(m % 1440 / 60)) + 'h ' + two(m % 60) + 'm'; };
+  var was = '';
+  function paint(){
+    var s = stage();
+    if (s !== was) {
+      was = s; root.setAttribute('data-ea-stage', s);
+      [].forEach.call(root.querySelectorAll('[data-ea-show]'), function(el){ el.hidden = el.getAttribute('data-ea-show').split(' ').indexOf(s) < 0; });
+      if ((s === 'early' || s === 'all') && tpl) { tpl.parentNode.insertBefore(tpl.content.cloneNode(true), tpl); tpl.remove(); tpl = null; }
+    }
+    var to = s === 'soon' ? T.open : s === 'early' ? T.all : s === 'all' ? T.end : 0;
+    var left = to - Date.now();
+    if (clock) {
+      var show = labels[s] && left > 0;
+      clock.hidden = !show;
+      if (show) { clock.querySelector('[data-ea-clock-l]').textContent = labels[s]; clock.querySelector('[data-ea-clock-t]').textContent = fmt(left); }
+    }
+  }
+  paint(); setInterval(paint, 20000);
+  /* Nov 17: VIP early access runs on the LUCKYMAIL code (same club deal); it goes on the cart here */
+  if (stage() === 'early') { fetch('/discount/LUCKYMAIL', { credentials: 'same-origin' }).catch(function(){}); try { sessionStorage.setItem('lg_bf_code', 'LUCKYMAIL'); sessionStorage.setItem('lg_vip', '1'); } catch (e) {} }
+
+  /* the sign-up pop-up is an Alia campaign; its own targeting decides if it also opens by itself */
+  var join = root.querySelector('[data-ea-join]');
+  if (join) join.addEventListener('click', function(){
+    var id = {{ s.alia_id | strip | json }};
+    if (window.alia && typeof window.alia.open === 'function') window.alia.open(id);
+    else { window.alia = window.alia || []; if (window.alia.push) window.alia.push({ type: 'open', triggerID: id }); }
+  });
+})();
+</script>
+
+{{ 'lg-bfcm.css' | asset_url | stylesheet_tag }}
+{{ 'lg-early-access.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "Early access",
+  "tag": "section",
+  "class": "lg-ea-section",
+  "settings": [
+    { "type": "paragraph", "content": "The stage switches by the visitor's clock. Times are Central (-06:00). Preview on an unpublished theme with ?ea=soon, early, all or over." },
+    { "type": "text", "id": "open_at", "label": "Early access opens", "default": "2026-11-24T00:00:00-06:00" },
+    { "type": "text", "id": "all_at", "label": "Black Friday for everyone", "default": "2026-11-26T18:00:00-06:00" },
+    { "type": "text", "id": "end_at", "label": "Black Friday ends", "default": "2026-12-01T00:00:00-06:00" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero photo (blank = the Black Friday photo)" },
+    { "type": "header", "content": "Before it opens" },
+    { "type": "text", "id": "alia_id", "label": "Alia campaign ID" },
+    { "type": "paragraph", "content": "The button only shows when an Alia campaign ID is set. Alia > the campaign > its ID." },
+    { "type": "text", "id": "soon_status", "label": "Status", "default": "Early access" },
+    { "type": "text", "id": "soon_h1", "label": "Heading", "default": "You're early." },
+    { "type": "text", "id": "soon_h2", "label": "Big line", "default": "Nov 24" },
+    { "type": "textarea", "id": "soon_line", "label": "Line", "default": "Black Friday opens here two days before everyone else. Get on the list and you're in." },
+    { "type": "text", "id": "soon_btn", "label": "Button", "default": "Get early access" },
+    { "type": "text", "id": "soon_clock", "label": "Countdown label", "default": "Opens in" },
+    { "type": "text", "id": "steps_title", "label": "Steps heading", "default": "How it works" },
+    { "type": "text", "id": "step1_t", "label": "Step 1", "default": "Get on the list" },
+    { "type": "text", "id": "step1_l", "label": "Step 1 line", "default": "Drop your email in the pop-up. That's it." },
+    { "type": "text", "id": "step2_t", "label": "Step 2", "default": "We email you Nov 24" },
+    { "type": "text", "id": "step2_l", "label": "Step 2 line", "default": "Midnight Central, the second it opens." },
+    { "type": "text", "id": "step3_t", "label": "Step 3", "default": "Shop before everyone" },
+    { "type": "text", "id": "step3_l", "label": "Step 3 line", "default": "Two full days before the rest of the group chat finds out." },
+    { "type": "header", "content": "Early access (open)" },
+    { "type": "text", "id": "early_status", "label": "Status", "default": "Early access is open" },
+    { "type": "text", "id": "early_h1", "label": "Heading", "default": "You're in" },
+    { "type": "text", "id": "early_h2", "label": "Big line", "default": "early." },
+    { "type": "textarea", "id": "early_line", "label": "Line", "default": "$50 off 2 clubs, $100 off 3 or more, and the rest of Black Friday below. Everyone else waits till Thursday at 6pm Central." },
+    { "type": "text", "id": "early_clock", "label": "Countdown label", "default": "Everyone else gets in" },
+    { "type": "text", "id": "shop_btn", "label": "Button", "default": "Shop the deals" },
+    { "type": "header", "content": "Black Friday for everyone" },
+    { "type": "text", "id": "all_status", "label": "Status", "default": "Black Friday is on" },
+    { "type": "text", "id": "all_h1", "label": "Heading", "default": "Black Friday" },
+    { "type": "text", "id": "all_h2", "label": "Big line", "default": "is on." },
+    { "type": "textarea", "id": "all_line", "label": "Line", "default": "Same deals, and now everybody's here. Ends Nov 30." },
+    { "type": "text", "id": "all_clock", "label": "Countdown label", "default": "Ends in" },
+    { "type": "header", "content": "After it ends" },
+    { "type": "text", "id": "over_status", "label": "Status", "default": "Black Friday's over" },
+    { "type": "text", "id": "over_h1", "label": "Heading", "default": "That's a" },
+    { "type": "text", "id": "over_h2", "label": "Big line", "default": "wrap." },
+    { "type": "textarea", "id": "over_line", "label": "Line", "default": "Thanks for showing up early. The clubs are still here." },
+    { "type": "text", "id": "over_btn", "label": "Button", "default": "Shop clubs" },
+    { "type": "url", "id": "over_url", "label": "Button link" },
+    { "type": "header", "content": "The deals" },
+    { "type": "text", "id": "deals_title", "label": "Heading", "default": "The deals" },
+    { "type": "text", "id": "deals_line", "label": "Line", "default": "Every one is live for you right now." },
+    { "type": "text", "id": "deals_note", "label": "Small print", "default": "No code. It all comes off in your bag." }
+  ],
+  "blocks": [
+    {
+      "type": "deal",
+      "name": "Deal tile",
+      "settings": [
+        { "type": "text", "id": "big", "label": "Big line", "default": "$100 off" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Any 3 clubs" },
+        { "type": "text", "id": "line", "label": "Line" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "asset", "label": "Or a theme asset (WebP)" },
+        { "type": "text", "id": "pos", "label": "Photo focus, desktop", "default": "60% 50%" },
+        { "type": "text", "id": "pos_m", "label": "Photo focus, phone", "default": "60% 40%" },
+        { "type": "text", "id": "btn", "label": "Button", "default": "Shop it" },
+        { "type": "url", "id": "url", "label": "Button link" },
+        { "type": "text", "id": "btn2", "label": "Second button" },
+        { "type": "url", "id": "url2", "label": "Second button link" }
+      ]
+    }
+  ]
+}
+{% endschema %}

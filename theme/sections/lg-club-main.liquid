@@ -78,18 +78,24 @@
         {%- assign lz = 'lazy' -%}{%- if tiles == 0 %}{% assign lz = 'eager' %}{% endif -%}
         {%- assign tiles = tiles | plus: 1 -%}
         {%- assign more = '' -%}{%- if tiles > 5 %}{% assign more = ' is-more' %}{% endif -%}
+        {%- comment -%} A photo belongs to a finish when the alt text before its first comma names it
+          ("Carver 02 Black, face on"). A finish with photos of its own shows only those; the rest show the untagged ones. {%- endcomment -%}
+        {%- assign mf = '' -%}
+        {%- if fi > -1 -%}{%- assign ahead = m.alt | split: ',' | first | downcase -%}
+          {%- for fv in product.options_with_values[fi].values -%}{%- assign fvd = fv | downcase -%}{%- if ahead contains fvd %}{% assign mf = fv %}{% endif -%}{%- endfor -%}
+        {%- endif -%}
         {%- case m.media_type -%}
           {%- when 'image' -%}
-          <figure class="{% if m.aspect_ratio > 1.2 %}wide{% endif %}{{ more }}" data-mid="{{ m.id }}" data-zoom="{{ m | image_url: width: 2000 }}">{{ m | image_url: width: 1200 | image_tag: alt: alt, loading: lz, widths: '500,800,1200,1600', sizes: '(max-width: 749px) 86vw, (max-width: 980px) 50vw, 30vw' }}</figure>
+          <figure class="{% if m.aspect_ratio > 1.2 %}wide{% endif %}{{ more }}" data-mid="{{ m.id }}"{% if mf != blank %} data-fin="{{ mf | escape }}"{% endif %} data-zoom="{{ m | image_url: width: 2000 }}">{{ m | image_url: width: 1200 | image_tag: alt: alt, loading: lz, widths: '500,800,1200,1600', sizes: '(max-width: 749px) 86vw, (max-width: 980px) 50vw, 30vw' }}</figure>
           {%- when 'video' -%}
-          <figure class="wide is-video{{ more }}">{{ m | video_tag: controls: true, muted: true, playsinline: true, preload: 'metadata', image_size: '1200x' }}</figure>
+          <figure class="wide is-video{{ more }}"{% if mf != blank %} data-fin="{{ mf | escape }}"{% endif %}>{{ m | video_tag: controls: true, muted: true, playsinline: true, preload: 'metadata', image_size: '1200x' }}</figure>
           {%- when 'external_video' -%}
-          <figure class="wide is-video{{ more }}">{{ m | external_video_tag }}</figure>
+          <figure class="wide is-video{{ more }}"{% if mf != blank %} data-fin="{{ mf | escape }}"{% endif %}>{{ m | external_video_tag }}</figure>
         {%- endcase -%}
       {%- endfor -%}
     </div>
     <div class="dots" data-dots aria-hidden="true">{%- if cut != blank %}<i></i>{% endif -%}{%- for m in product.media -%}<i></i>{%- endfor -%}</div>
-    {%- if tiles > 5 -%}<button type="button" class="lg-btn-line gal-all" data-gal-all aria-expanded="false">{{ s.gal_all | default: 'See all [n] photos' | replace: '[n]', tiles }}</button>{%- endif -%}
+    {%- if tiles > 5 -%}<button type="button" class="lg-btn-line gal-all" data-gal-all aria-expanded="false" data-tpl="{{ s.gal_all | default: 'See all [n] photos' | escape }}">{{ s.gal_all | default: 'See all [n] photos' | replace: '[n]', tiles }}</button>{%- endif -%}
   </div>
 
   <div class="buy" id="buy">
@@ -322,15 +328,24 @@ document.addEventListener('DOMContentLoaded', function(){
     function unit(){ var v = find(state.picked[0]); return v ? v.p : finPrice(state.fin); }
     var CHECK = '<svg class="lc-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
-    /* the finish leads the gallery with its own photo (the variants' image); the cutout leads otherwise */
-    var gal = $('[data-gal]'), cutFig = gal && $('figure[data-mid="cut"]', gal), promoted = null, lead = null;
+    /* the gallery follows the finish (2026-10-12): photos tagged with a finish (data-fin, from the alt text) show
+       only under that finish; untagged ones show under finishes with no photos of their own. The finish's own
+       photo (the variants' image) leads, whole club in frame like the cutout; the cutout leads otherwise. */
+    var gal = $('[data-gal]'), cutFig = gal && $('figure[data-mid="cut"]', gal), promoted = null, lead = null, galAll = $('[data-gal-all]');
     function leadFor(f){
       if (!gal || f === lead) return; var first = lead === null; lead = f;
       if (promoted){ promoted.className = promoted.getAttribute('data-cls'); promoted = null; }
-      if (cutFig) cutFig.style.display = '';
+      var figs = [].slice.call(gal.children), own = figs.some(function(x){ return x.getAttribute('data-fin') === f; });
+      figs.forEach(function(x){ var t = x.getAttribute('data-fin'); x.style.display = (own ? t === f : !t) ? '' : 'none'; });
       var vi = D.variants.filter(function(v){ return finOf(v) === f && v.i; })[0];
       var fig = vi && $('figure[data-mid="' + vi.i + '"]', gal);
-      if (fig){ fig.setAttribute('data-cls', fig.className); fig.className = (fig.className.replace('is-more', '') + ' is-lead wide').trim(); promoted = fig; if (cutFig) cutFig.style.display = 'none'; }
+      if (fig){ fig.setAttribute('data-cls', fig.className); fig.style.display = ''; fig.className = (fig.className.replace('is-more', '') + ' is-lead wide cut').trim(); promoted = fig; if (cutFig) cutFig.style.display = 'none'; }
+      var shown = figs.filter(function(x){ return x.style.display !== 'none' && x !== promoted; });
+      if (promoted) shown.unshift(promoted);
+      shown.forEach(function(x, k){ x.classList.toggle('is-more', k >= 5); });
+      if (galAll){ galAll.textContent = (galAll.getAttribute('data-tpl') || '').replace('[n]', shown.length);
+        if (!gal.classList.contains('is-all')) galAll.hidden = shown.length <= 5; }
+      gal.dispatchEvent(new CustomEvent('lg:gal'));
       if (!first) gal.scrollLeft = 0;
     }
 
@@ -477,10 +492,11 @@ document.addEventListener('DOMContentLoaded', function(){
   (function(){ var g = $('[data-gal]'), d = $('[data-dots]'); if (!g || !d || !d.children.length) return;
     var vis = function(){ return [].filter.call(g.children, function(x){ return x.style.display !== 'none'; }).length; };
     /* more than eight photos: a "1 / 21" counter instead of a row of dots (2026-10-08) */
-    var many = d.children.length > 8; if (many){ d.innerHTML = ''; d.classList.add('is-count'); }
+    var many = false;
+    function build(){ var n = vis(); many = n > 8; d.classList.toggle('is-count', many); d.innerHTML = many ? '' : new Array(n + 1).join('<i></i>'); mark(); }
     function mark(){ var n = vis(), i = Math.min(n - 1, Math.round(g.scrollLeft / (g.scrollWidth / n)));
       if (many) d.textContent = (i + 1) + ' / ' + n; else [].forEach.call(d.children, function(x, k){ x.classList.toggle('on', k === i); }); }
-    mark(); g.addEventListener('scroll', mark, { passive: true }); })();
+    build(); g.addEventListener('scroll', mark, { passive: true }); g.addEventListener('lg:gal', build); })();
 
   /* the gallery shows five; the button opens the rest */
   var ga = $('[data-gal-all]');

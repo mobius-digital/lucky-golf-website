@@ -53,22 +53,22 @@ document.addEventListener('DOMContentLoaded', function(){
   var money = function(c){ var n = c / 100; return '$' + (c % 100 ? n.toFixed(2) : Math.round(n)); };
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var CUT = (window.LG || {}).cutouts || {};
-  var pic = function(u, h){ if (h && CUT[h]) return CUT[h]; return u ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=260' : ''; };
+  var VCUT = (window.LG || {}).vcutouts || {};
+  var pic = function(u, h, vid){ if (vid && VCUT[vid]) return VCUT[vid]; if (h && CUT[h]) return CUT[h]; return u ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=260' : ''; };
   function paint(c){
     var B = window.LuckyBag, wasOf = function(l){ return B && B.was ? B.was(l) : l.original_line_price; };
     var lines = c.items || [], goods = lines.filter(function(l){ return l.handle !== COVER; });
     var t = goods.reduce(function(a, l){ return a + l.final_line_price; }, 0);
     $('#empty').hidden = !!goods.length;
-    $('#lines').innerHTML = !goods.length ? '' : goods.concat(lines.filter(function(l){ return l.handle === COVER; })).map(function(l){
-      if (l.handle === COVER) return '<div class="ln is-cover"><span><b>' + esc(l.product_title) + '</b><span class="cv">Free returns and lost-package cover</span></span>'
-        + '<span class="pr">' + money(l.final_line_price) + '<button type="button" class="rm" data-rm="' + esc(l.key) + '">Remove</button></span></div>';
+    var cover = lines.filter(function(l){ return l.handle === COVER; }).reduce(function(a, l){ return a + l.final_line_price; }, 0);
+    $('#lines').innerHTML = !goods.length ? '' : goods.map(function(l){
       var opts = (l.options_with_values || []).filter(function(o){ return o.value !== 'Default Title'; }).map(function(o){ return o.value; });
       var props = l.properties ? Object.keys(l.properties).filter(function(k){ return k.charAt(0) !== '_' && l.properties[k]; }).map(function(k){ return l.properties[k]; }) : [];
       var hud = opts.concat(props);
-      if (l.properties && l.properties._lucky_gift) return '<div class="ln is-gift"><a class="ph" href="' + esc(l.url) + '">' + (l.image ? '<img src="' + esc(pic(l.image, l.handle)) + '" alt="">' : '') + '</a>'
+      if (l.properties && l.properties._lucky_gift) return '<div class="ln is-gift"><a class="ph" href="' + esc(l.url) + '">' + (l.image ? '<img src="' + esc(pic(l.image, l.handle, l.variant_id)) + '" alt="">' : '') + '</a>'
         + '<span><a class="nm" href="' + esc(l.url) + '"><b>' + esc(l.product_title) + '</b></a><span class="lg-hud"><span class="gift-tag">Free gift</span>' + hud.map(function(h){ return '<span>' + esc(h) + '</span>'; }).join('') + '</span></span>'
         + '<span class="pr">' + (l.final_line_price ? money(l.final_line_price) : 'Free') + (l.original_line_price > l.final_line_price ? '<s>' + money(l.original_line_price) + '</s>' : '') + '</span></div>';
-      return '<div class="ln"><a class="ph" href="' + esc(l.url) + '">' + (l.image ? '<img src="' + esc(pic(l.image, l.handle)) + '" alt="">' : '') + '</a>'
+      return '<div class="ln"><a class="ph" href="' + esc(l.url) + '">' + (l.image ? '<img src="' + esc(pic(l.image, l.handle, l.variant_id)) + '" alt="">' : '') + '</a>'
         + '<span><a class="nm" href="' + esc(l.url) + '"><b>' + esc(l.product_title) + '</b></a>'
         + (hud.length ? '<span class="lg-hud">' + hud.map(function(h){ return '<span>' + esc(h) + '</span>'; }).join('') + '</span>' : '')
         + '<span class="cd-qty"><button type="button" data-qty="' + esc(l.key) + '" data-to="' + (l.quantity - 1) + '" aria-label="One fewer">&minus;</button><span>' + l.quantity + '</span><button type="button" data-qty="' + esc(l.key) + '" data-to="' + (l.quantity + 1) + '" aria-label="One more">+</button></span>'
@@ -87,8 +87,8 @@ document.addEventListener('DOMContentLoaded', function(){
     if (B && B.flagLabels) B.flagLabels($('#hole'), rw);
     if (B && B.upsell) B.upsell($('#ups'), c);
     if (B && B.extras) B.extras($('#c-extra'), c);
-    $('#sub').textContent = money(c.total_price || 0);
-    $('#tot').textContent = money(c.total_price || 0);
+    $('#sub').textContent = money((c.total_price || 0) - cover);
+    $('#tot').textContent = money((c.total_price || 0) - cover);
     $('#go').setAttribute('aria-disabled', String(!goods.length));
   }
   try { paint(JSON.parse($('#lgc-cart-data').textContent)); } catch (e) {}

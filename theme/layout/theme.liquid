@@ -92,6 +92,8 @@
       stock: {% render 'lg-stock-map' %},
       stockMsg: {{ settings.lg_stock_msg | json }},
       cutouts: { {%- for p in collections.all.products limit: 80 -%}{%- assign cu = p.metafields.custom.cutout.value -%}{%- if cu != blank -%}{{ p.handle | json }}:{{ cu | image_url: width: 240 | json }},{%- endif -%}{%- endfor -%}"_": "" },
+      {%- comment -%} a variant with its own photo (Carver 02 Black) shows that in the bag, not the product cutout {%- endcomment -%}
+      vcutouts: { {%- for p in collections.all.products limit: 80 -%}{%- if p.metafields.custom.cutout.value != blank -%}{%- for v in p.variants -%}{%- if v.featured_image -%}"{{ v.id }}":{{ v.featured_image | image_url: width: 240 | json }},{%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}"_": "" },
       coverage: {{ settings.lg_coverage_product.selected_or_first_available_variant.id | default: 'null' }},
       money: {{ shop.money_format | json }},
       klaviyo: {{ settings.lg_klaviyo_public_key | json }},

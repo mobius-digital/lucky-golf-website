@@ -1,0 +1,85 @@
+{%- comment -%}
+  Club tiles (Nov 17, Takomo copy pass): a heading and up to four tiles, each a title line and one short
+  paragraph, with an optional silent loop (video URL) or photo on top. Words live in the template, so this
+  section never reads or writes product data. No media on any tile = text cards (Havoc, until the renders land).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+{%- assign has_media = false -%}{%- for b in section.blocks -%}{%- if b.settings.vid != blank or b.settings.image != blank or b.settings.media_n > 0 -%}{%- assign has_media = true -%}{%- endif -%}{%- endfor -%}
+<section class="lg-sec ctiles{% if has_media %} is-media{% endif %}" id="tiles" {{ section.shopify_attributes }}><div class="lg-wrap">
+  <div class="ctiles-hd">{%- if s.eyebrow != blank %}<p class="lg-eyebrow">{{ s.eyebrow }}</p>{% endif -%}{% render 'lg-h', text: s.heading, tag: 'h2', cls: 'lg-d2' %}</div>
+  <div class="ctiles-grid n{{ section.blocks.size }}">
+    {%- for b in section.blocks -%}{%- assign t = b.settings -%}
+    <article class="ctile" {{ b.shopify_attributes }}>
+      {%- if has_media -%}
+      <div class="ctile-media">
+        {%- if t.vid != blank -%}
+        <video class="ctile-vid" muted playsinline loop preload="none" data-src="{{ t.vid }}"{% if t.poster != blank %} poster="{{ t.poster }}"{% endif %} aria-label="{{ t.title | escape }}"></video>
+        {%- elsif t.image != blank -%}
+        {{ t.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: t.title, widths: '500,800,1200', sizes: '(max-width: 749px) 100vw, 33vw' }}
+        {%- elsif t.media_n > 0 -%}{%- assign mi = t.media_n | minus: 1 -%}{%- assign pm = product.media[mi].preview_image -%}
+        {%- if pm != blank %}{{ pm | image_url: width: 1200 | image_tag: loading: 'lazy', alt: t.title, widths: '500,800,1200', sizes: '(max-width: 749px) 100vw, 33vw' }}{% endif -%}
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+      <div class="ctile-bd"><h3>{{ t.title }}</h3>{%- if t.body != blank %}<p>{{ t.body }}</p>{% endif %}</div>
+    </article>
+    {%- endfor -%}
+  </div>
+  {%- if has_media -%}
+  <script>
+  (function(){
+    var sec = document.currentScript.closest('section'); if (!sec) return;
+    var vids = sec.querySelectorAll('.ctile-vid');
+    if (!('IntersectionObserver' in window)) { vids.forEach(function(v){ v.src = v.getAttribute('data-src'); }); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var el = e.target;
+      if (e.isIntersecting){ if (!el.src) el.src = el.getAttribute('data-src'); var p = el.play(); if (p && p.catch) p.catch(function(){}); }
+      else el.pause();
+    }); }, { threshold: 0.35 });
+    vids.forEach(function(v){ io.observe(v); });
+  })();
+  </script>
+  {%- endif -%}
+</div></section>
+<style>
+.lg-t-club section.ctiles{display:block;margin-top:0}
+.lg-t-club .ctiles-hd{margin-bottom:clamp(18px,2.5vw,28px);max-width:60ch}
+.lg-t-club .ctiles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.lg-t-club .ctiles-grid.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lg-t-club .ctiles-grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lg-t-club .ctile{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lg-t-club .ctiles:not(.is-media) .ctile{padding:clamp(16px,2vw,22px);border:1px solid var(--lg-rule);border-radius:var(--lg-r-card);background:var(--lg-tile)}
+.lg-t-club .ctile-media{position:relative;aspect-ratio:16/9;border-radius:var(--lg-r-card);overflow:hidden;background:#0B0D0C}
+.lg-t-club .ctile-media video,.lg-t-club .ctile-media img{display:block;width:100%;height:100%;object-fit:cover}
+.lg-t-club .ctile-bd h3{margin:2px 0 6px;font-family:var(--lg-font,'Archivo'),sans-serif;font-variation-settings:'wdth' 66;font-weight:800;text-transform:uppercase;font-size:22px;line-height:1.05}
+.lg-t-club .ctile-bd p{margin:0;color:var(--lg-ink-70);font-size:var(--lg-fs-base);line-height:1.5}
+@media (max-width:1000px){ .lg-t-club .ctiles-grid.n4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:749px){ .lg-t-club .ctiles-grid,.lg-t-club .ctiles-grid.n4,.lg-t-club .ctiles-grid.n2{grid-template-columns:1fr;gap:20px} .lg-t-club .ctiles.is-media .ctiles-grid{gap:28px} }
+</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Club: tiles",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading (a word in em tags turns gold)" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title line" },
+        { "type": "textarea", "id": "body", "label": "Text" },
+        { "type": "text", "id": "vid", "label": "Video loop (URL)", "info": "Silent loop that plays when the tile scrolls into view" },
+        { "type": "text", "id": "poster", "label": "Video poster (URL)" },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Used when there is no video" },
+        { "type": "number", "id": "media_n", "label": "Or the product's photo number", "info": "1 = the first product photo. 0 = none", "default": 0 }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

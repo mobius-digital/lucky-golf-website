@@ -1,0 +1,284 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "image_with_text_jPkNJG": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_6dAixn": {
+          "type": "heading",
+          "settings": {
+            "heading": "St. Patrick's Day Sale",
+            "heading_size": "h1"
+          }
+        },
+        "text_NmPFNa": {
+          "type": "text",
+          "settings": {
+            "text": "<p>You don't need to find a four-leaf clover or chase down leprechauns for a stroke of luck this season. At Lucky Golf, we're bringing the Irish fortune straight to your game with our biggest green sale of the year. While everyone else is hunting for pots of gold, savvy golfers are pocketing 30% savings on equipment that actually improves their score. Consider it your own personal rainbow leading to better performance on the green—no blarney required.</p><p></p><p>SIGN UP BELOW!</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_6dAixn",
+        "text_NmPFNa"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Creative_4_-_Lucky_Golf_-_Square.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "color_scheme": "background-1",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_7jJYJe": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"klaviyo-form-QTVk7d\"></div>",
+        "color_scheme": "background-1",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "featured_collection_rpTQbk": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "STOCK WEDGES",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "stock-wedges",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "featured_product_f3dThP": {
+      "type": "featured-product",
+      "blocks": {
+        "text_yLrQUG": {
+          "type": "text",
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title_A4G3gJ": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_eUHCby": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_cxYLtY": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "quantity_selector_bQemcR": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_Y4w4RJ": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "share_bJg68r": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "text_yLrQUG",
+        "title_A4G3gJ",
+        "price_eUHCby",
+        "variant_picker_cxYLtY",
+        "quantity_selector_bQemcR",
+        "buy_buttons_Y4w4RJ",
+        "share_bJg68r"
+      ],
+      "settings": {
+        "product": "lucky-striker-hybrid-limited-edition",
+        "color_scheme": "inverse",
+        "secondary_background": false,
+        "media_position": "left",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "featured_collection_BFefJT": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "STOCK PUTTERS",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "putters",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "featured_product_eXWcAM": {
+      "type": "featured-product",
+      "blocks": {
+        "text_eeYBjd": {
+          "type": "text",
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title_xwaWX8": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_gn4kJF": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_eLc3HE": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "quantity_selector_TadEYY": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_HXTVUP": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "share_zpXzTL": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "text_eeYBjd",
+        "title_xwaWX8",
+        "price_gn4kJF",
+        "variant_picker_eLc3HE",
+        "quantity_selector_TadEYY",
+        "buy_buttons_HXTVUP",
+        "share_zpXzTL"
+      ],
+      "settings": {
+        "product": "lucky-gold-driver-pre-order_",
+        "color_scheme": "inverse",
+        "secondary_background": false,
+        "media_position": "right",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "featured_collection_wERJkM": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "LUCKY HATS",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "hats",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_jPkNJG",
+    "custom_liquid_7jJYJe",
+    "featured_collection_rpTQbk",
+    "featured_product_f3dThP",
+    "featured_collection_BFefJT",
+    "featured_product_eXWcAM",
+    "featured_collection_wERJkM"
+  ],
+  "layout": "theme.legacy"
+}

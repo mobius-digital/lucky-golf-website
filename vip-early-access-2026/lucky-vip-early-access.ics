@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lucky Golf//VIP Early Access//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lucky-vip-early-access-2026@luckygolf.com
+DTSTAMP:20261112T200000Z
+DTSTART:20261124T140000Z
+DTEND:20261124T143000Z
+SUMMARY:Lucky Golf VIP early access opens
+DESCRIPTION:Your password lands at 8am CT by text and email. First 100 orders with 2+ clubs get a free polo.
+Shop: https://luckygolf.com/pages/black-friday
+URL:https://luckygolf.com/pages/black-friday
+LOCATION:luckygolf.com/pages/black-friday
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lucky VIP early access opens in 15 minutes
+TRIGGER:-PT15M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lucky VIP early access is open
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

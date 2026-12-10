@@ -1,0 +1,27 @@
+{%- comment -%} The official rules: the page's own body text (edit it in Online Store > Pages), folded shut. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<div class="lg-scope"><section class="lg-sec" style="padding-top:0"><div class="lg-wrap">
+  <details class="lg-fq lgg-rules" id="rules">
+    <summary>{{ s.title }}</summary>
+    <div class="lg-fq-a lgg-rules-a">{%- if page.content != blank -%}{{ page.content }}{%- else -%}<p>Add the official rules to this page's text in Online Store &gt; Pages.</p>{%- endif -%}</div>
+  </details>
+</div></section></div>
+<style>
+  .lgg-rules summary{font-family:var(--lg-font,'Archivo'),sans-serif;font-variation-settings:'wdth' 78;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12.8px}
+  .lgg-rules-a{max-width:78ch;font-size:14px;line-height:1.6}
+  .lgg-rules-a h3{font-size:14px;margin:18px 0 4px}
+</style>
+<script>
+  (function(){var d=document.getElementById('rules');function o(){if(location.hash==='#rules'&&d){d.open=true;d.scrollIntoView({block:'start'});}}
+  window.addEventListener('hashchange',o);document.addEventListener('click',function(e){var a=e.target.closest('a[href="#rules"]');if(a&&d){e.preventDefault();d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}});o();})();
+</script>
+
+{% schema %}
+{
+  "name": "Giveaway rules",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Official rules" }
+  ],
+  "presets": [{ "name": "Giveaway rules" }]
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Havoc early access walkthrough</title>
+<meta name="claude:search" content="A walkthrough of the Havoc driver early access page, section by section, with a screenshot and a short note under each. It ends with a warranty comparison across golf brands and a recommendation to approve.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a club pro walking you down the page, short and plain
+   IDEA: a printed proof sheet of the page, each shot with a margin note
+   PICTURE: the real screenshots, large
+   COLOUR and TYPE: Lucky green #0B1911, gold #C29A2B, white; Archivo condensed heads
+   LAYOUT: one column of shots, note beside each above 900px */
+:root{color-scheme:light dark;--bg:light-dark(#F6F4EF,#0B1911);--ink:light-dark(#0B1911,#F4F3F0);--mute:light-dark(#4b554f,#b9c0bb);--card:light-dark(#fff,#12241a);--rule:light-dark(#dcd7cc,#24392c);--gold:#C29A2B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-variation-settings:'wdth' 70;font-weight:800;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
+.top{background:#0B1911;color:#F4F3F0;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.top p{max-width:62ch;color:#cfd5d1;margin:14px 0 0}
+.top a{color:#EDD27C}
+.top .g{color:#EDD27C}
+.dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.dec div{border-top:2px solid var(--gold);padding-top:10px}
+.dec b{display:block;color:#EDD27C;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.dec span{font-size:15px;color:#e4e8e5}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.sec{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:28px;align-items:start;padding:32px 0;border-bottom:1px solid var(--rule)}
+.sec img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--rule)}
+.sec .n{font-size:13px;color:var(--gold);font-weight:800}
+.sec p{margin:8px 0 0;color:var(--mute)}
+.sec p b{color:var(--ink)}
+.band{padding:clamp(28px,4vw,56px) 0}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+tr.us td{background:light-dark(#fbf3dc,#1d2a17)}
+.rec{margin-top:22px;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:22px}
+.rec p{margin:8px 0 0}
+.rec q{display:block;margin-top:12px;padding-left:14px;border-left:3px solid var(--gold);font-style:normal;color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}.dec{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.dec{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;white-space:normal}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="top">
+  <h1>Havoc early access, <span class="g">top to bottom</span></h1>
+  <p>Every section of the page as it sits on the preview right now, with what it does and why. The irons page uses the same blocks. Warranty comparison and my pick are at the bottom.</p>
+  <div class="dec">
+    <div><b>Look</b><span>Light page, dark hero and dark film. Gold foil back on one word per headline.</span></div>
+    <div><b>Why not all dark</b><span>Your Sept 27 rule: no gold type on dark. Foil only works on light. Takomo's pages are light too.</span></div>
+    <div><b>Urgency</b><span>100 in the first run, Jan 6 for everyone else. Said in the band, the buy cards and the bar that follows you.</span></div>
+    <div><b>Still missing</b><span>People swinging it, an unboxing, launch monitor numbers, creator clips.</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="list"></main>
+
+<section class="wrap band" id="warranty">
+  <h2>Warranty: what other brands do</h2>
+  <p class="note">Today we have no warranty. Our Terms of Service say products are sold "as is". Returns already match the page: driver unused, irons hit the 7-iron on a mat.</p>
+  <table class="stack" style="margin-top:16px">
+    <thead><tr><th>Brand</th><th>Warranty</th><th>Doesn't cover</th><th>Returns</th></tr></thead>
+    <tbody id="wt"></tbody>
+  </table>
+  <div class="rec">
+    <h3>My pick: two years, defects only</h3>
+    <p>Matches Takomo and the big brands, beats Sub 70, Stix and Bettinardi. It costs us little: real defects are rare, and the expensive claim (gold wearing off) is excluded, like every brand does.</p>
+    <q>Two-year warranty. If a head cracks, a shaft breaks or something comes loose in normal play, we replace it. It doesn't cover finish wear where the ball and turf hit, rust, bag chatter, misuse, or clubs that have been reshafted, regripped or bent. Send us a photo and we'll sort it.</q>
+    <p class="note">If you approve: I add a Warranty page, link it from the FAQ, and add one line to the Terms ("except the product warranty on our Warranty page"). Covers every club, not just Havoc and the irons.</p>
+  </div>
+</section>
+
+<script>{
+const S=[
+['01.jpg','Hero','"Let it rip." plus the Havoc line you locked on Nov 17. <b>RIP is in gold foil.</b> Dark, the head lit like a product shot. Three quick facts under the button.'],
+['02.jpg','Early access band','Tells them why they are here: they got the password, first pick, 100 in the first run, everyone else Jan 6. <b>No live stock counter</b>, on purpose: a counter that sits at 97 for a week kills urgency. If they sell fast I can add "Going fast" by hand.'],
+['03.jpg','Scroll film','The 60-frame film you already have: the head turns as you scroll. The one dark, cinematic moment. Gold bar at the bottom shows the buy bar that follows you from here down.'],
+['04.jpg','Price bars','"Pay for the driver. Not the logo." The bars fill in as you reach them: big-name titanium driver $600+, Havoc $449. One joke on the page lives here.'],
+['05.jpg','Three tech tiles','Weights, face, sleeve. Real renders, the weight clip moves and labels draw in on the ports.'],
+['06.jpg','First swings (creators)','Built for the creators you are sending it to. <b>Hidden until there is a clip</b>; this shot is the sample layout. Each card: their video, name, handle, one line in their words. I add one line per video.'],
+['07.jpg','On the grass','Chris\'s course photos, one big and two small. Only real photos here. Your two Havoc shots in Downloads could replace the weakest one.'],
+['08.jpg','Pick your shaft','Two cards instead of a long table. Lucky shaft outlined in gold, "Ships now". Button shows "Opening soon" only because Shopify stock is 0 until Arin counts.'],
+['09.jpg','The numbers','Five big numbers, full table opens under "Every spec". <b>Loft now reads 10.5°</b>, the way it ships, with "9.5° to 12.5° with the sleeve" under it (before, the range wrapped onto two lines).'],
+['10.jpg','What\'s your miss?','Tap Slice, Hook, Too low, Too high or Pretty straight. <b>The real sole photo</b>, a gold ring pulses on the port where the 9 g goes, and the sleeve setting shows beside it. Settings need Tina\'s yes before launch.'],
+['11.jpg','In the box','Box photo and the list. The photo shows head and wrench, no headcover yet.'],
+['12.jpg','We\'ve got your back','Warranty, sixty days, ships from Denver. Warranty text waits on your approval below.'],
+['13.jpg','Closing','"Get yours before January 6." Chris\'s crown photo, fades in as you arrive.'],
+['14.jpg','Irons hero','Same blocks on the irons page: light, foil, 100 sets, Jan 20.'],
+['15.jpg','Phone','Miss picker, shaft cards and the irons price bars on a phone.']];
+document.getElementById('list').innerHTML=S.map((s,i)=>`<section class="sec"><img src="${s[0]}" alt="${s[1]}" loading="lazy"><div><span class="n">${String(i+1).padStart(2,'0')}</span><h2>${s[1]}</h2><p>${s[2]}</p></div></section>`).join('');
+const W=[['Takomo','2 years, defects','Wear, cosmetic damage from use, misuse, changes','30 days. 7-iron only for irons, driver unused'],
+['Big brands (Callaway, TaylorMade)','2 years, defects','Paint scratches, cosmetic wear','Through the shop you bought from'],
+['Sub 70','1 year, normal play','Any changes','30 days, play them, 10% fee'],
+['Stix','1 year, defects','Any changes','30 days, used clubs judged on return'],
+['Bettinardi','1 year, workmanship','Damage, abuse, changes','14 days, unused only, 20% fee if opened'],
+['Haywood','No set length','Raw finish wear','30 days, 7-iron only, 10% fee'],
+['Lucky now','None','Terms say "as is"','60 days. Driver unused, irons 7-iron on a mat, no fee']];
+document.getElementById('wt').innerHTML=W.map((r,i)=>`<tr class="${i==W.length-1?'us':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}</script>
+</body></html>

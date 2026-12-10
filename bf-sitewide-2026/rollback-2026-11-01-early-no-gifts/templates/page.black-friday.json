@@ -1,0 +1,226 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "lg-bfcm",
+      "blocks": {
+        "h1": {
+          "type": "highlight",
+          "settings": {
+            "key": "eclipse",
+            "status": "Live now",
+            "chip": "Limited",
+            "name": "Eclipse, in black",
+            "line": "The Blade and the Mallet, blacked out. First time on sale, and it will sell out.",
+            "save_line": "Counts as a club. Cover on us.",
+            "kit": "Mallet or Blade, in black|Free head cover|First look Nov 24",
+            "price": "From $229",
+            "link": "#shop",
+            "btn": "See the putters",
+            "phases": "early mail list live cm",
+            "soon_phases": "early mail",
+            "soon_status": "Coming Nov 24",
+            "soon_btn": "Tell me when"
+          }
+        },
+        "h2": {
+          "type": "highlight",
+          "settings": {
+            "key": "gapper",
+            "status": "Live now",
+            "chip": "Most bought",
+            "name": "The Gapper",
+            "line": "Three gold Carvers, three lofts. Every shot inside 100 has a club now.",
+            "pieces": "carver::Gold,carver::Gold,carver::Gold",
+            "phases": "early mail list live cm"
+          }
+        },
+        "h3": {
+          "type": "highlight",
+          "settings": {
+            "key": "updown",
+            "status": "Live now",
+            "chip": "Best value",
+            "name": "Up and Down",
+            "line": "Two gold Carvers to get it close, and the Mallet to knock it in.",
+            "pieces": "carver::Gold,carver::Gold,mallet",
+            "phases": "early mail list live cm"
+          }
+        },
+        "h4": {
+          "type": "highlight",
+          "settings": {
+            "key": "blackout",
+            "status": "Live now",
+            "chip": "Black on black",
+            "name": "Blackout",
+            "line": "Three black Carvers. Nobody notices them until the ball's sitting next to the pin.",
+            "pieces": "carver::Black,carver::Black,carver::Black",
+            "phases": "early mail list live cm"
+          }
+        },
+        "h6": {
+          "type": "highlight",
+          "settings": {
+            "key": "twotone",
+            "status": "Live now",
+            "chip": "Gold and black",
+            "name": "Two-Tone",
+            "line": "Two gold, one black in the middle. Swap them around when you pick lofts.",
+            "pieces": "carver::Gold,carver::Black,carver::Gold",
+            "phases": "early mail list live cm"
+          }
+        },
+        "h5": {
+          "type": "highlight",
+          "settings": {
+            "key": "nightshift",
+            "status": "Black Friday only",
+            "chip": "Black Friday only",
+            "name": "Night Shift",
+            "line": "Two black Carvers and the black Mallet.",
+            "pieces": "carver::Black,carver::Black,blackmallet",
+            "phases": "list live cm"
+          }
+        },
+        "c1": {
+          "type": "club",
+          "settings": {
+            "key": "carver",
+            "group": "wedges",
+            "product": "lucky-golf-lgw02-gold",
+            "finish": "Gold",
+            "name": "Carver 02 Gold",
+            "image": "shopify://shop_images/lg-card-carver-gold.webp",
+            "line": "Forged 1020. Spins like it's mad at the ball."
+          }
+        },
+        "c2": {
+          "type": "club",
+          "settings": {
+            "key": "carver",
+            "group": "wedges",
+            "product": "lucky-golf-lgw02-gold",
+            "finish": "Black",
+            "name": "Carver 02 Black",
+            "line": "Same wedge, blacked out.",
+            "image": "shopify://shop_images/lg-card-carver-black.webp"
+          }
+        },
+        "c3": {
+          "type": "club",
+          "settings": {
+            "key": "mallet",
+            "group": "putters",
+            "product": "limited-edition-mallet-putter",
+            "name": "Eclipse Mallet",
+            "line": "Big head, stupid soft, lines itself up.",
+            "cover": true
+          }
+        },
+        "c4": {
+          "type": "club",
+          "settings": {
+            "key": "blade",
+            "group": "putters",
+            "product": "signature-gold-putters",
+            "name": "Eclipse Blade",
+            "line": "Fully milled. Tells you where you hit it.",
+            "cover": true
+          }
+        },
+        "c5": {
+          "type": "club",
+          "settings": {
+            "key": "stryker",
+            "group": "hybrid",
+            "product": "lucky-striker-hybrid-limited-edition",
+            "name": "Stryker",
+            "line": "Your 4-iron's replacement."
+          }
+        },
+        "p1": {
+          "type": "polo",
+          "settings": {
+            "product": "marble-classic-polo"
+          }
+        },
+        "p2": {
+          "type": "polo",
+          "settings": {
+            "product": "frost-classic-polo"
+          }
+        },
+        "p3": {
+          "type": "polo",
+          "settings": {
+            "product": "swirl-blade-polo"
+          }
+        },
+        "p4": {
+          "type": "polo",
+          "settings": {
+            "product": "contour-classic-polo"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h4",
+        "h6",
+        "h3",
+        "h5",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "polos_coll": "polos",
+        "hats_coll": "hats",
+        "clock_hours": 120,
+        "gear_title": "Apparel",
+        "gear_line": "Buy one, get one free on every polo and hat. Mix them however you want. The last-run polos are $39.",
+        "towel_worth": 25,
+        "divot_worth": 12,
+        "cover_worth": 29.95,
+        "gear_off": 25,
+        "acc_1": "head-covers",
+        "acc_2": "gloves",
+        "acc_3": "grips",
+        "acc_title": "Accessories",
+        "acc_line": "Head covers, gloves and grips, all 25% off. Towels and divot tools join the party when they land.",
+        "wedge_line": "Three gold Carvers come to $197. That's basically buy two, get one free.",
+        "shop_title": "Build your own",
+        "shop_line": "Mix any clubs you want. The deal climbs as you add.",
+        "deals_line": "Pick a set, pick your lofts, done. Swap gold for black anywhere.",
+        "sheet_line": "Pick a finish, hand and loft for each one. The gifts are already in.",
+        "live_deal": "Our everyday price already beats the big names' Black Friday price. Once a year we beat our own. This is the weekend.",
+        "list_deal": "Our everyday price already beats the big names' Black Friday price. Once a year we beat our own, and you're in two days early.",
+        "mail_deal": "Our everyday price already beats the big names' Black Friday price. You got the postcard, so you get a month on everyone.",
+        "lad_1": "Our everyday price. Already under their sale.",
+        "lad_2": "$50 off, plus a free towel and divot tool.",
+        "lad_3": "$100 off, both gifts, and it ships free.",
+        "app_bogo": true,
+        "deals_title_early": "Early Black Friday deals"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

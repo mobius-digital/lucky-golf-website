@@ -1,0 +1,67 @@
+{%- comment -%}
+  Club main section + quick list (Nov 17, Takomo copy pass). Takomo's shape: a headline and a few short
+  paragraphs on the left, the quick list (Type, Characteristics, Design, For who, HCP range) on the right.
+  Paragraphs: one per line. Quick list: one row per line, "Label: value". Words live in the template only.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign paras = s.body | newline_to_br | split: '<br />' -%}
+{%- assign rows = s.list | newline_to_br | split: '<br />' -%}
+{%- assign cimg = blank -%}{%- if s.image != blank -%}{%- assign cimg = s.image -%}{%- elsif s.media_n > 0 -%}{%- assign mi = s.media_n | minus: 1 -%}{%- assign cimg = product.media[mi].preview_image -%}{%- endif -%}
+{%- assign has_text = false -%}{%- if s.heading != blank or s.body != blank -%}{%- assign has_text = true -%}{%- endif -%}
+{%- if has_text or s.list != blank -%}
+<section class="lg-sec ccopy{% unless has_text %} is-list-only{% endunless %}{% if cimg != blank %} has-img{% endif %}" id="about" {{ section.shopify_attributes }}><div class="lg-wrap">
+  <div class="ccopy-in">
+    {%- if has_text -%}
+    <div class="ccopy-txt">
+      {%- if s.eyebrow != blank %}<p class="lg-eyebrow">{{ s.eyebrow }}</p>{% endif -%}
+      {%- if s.heading != blank %}{% render 'lg-h', text: s.heading, tag: 'h2', cls: 'lg-d2' %}{% endif -%}
+      {%- for p in paras -%}{%- assign pp = p | strip -%}{%- if pp != blank %}<p class="lg-body">{{ pp }}</p>{% endif -%}{%- endfor -%}
+    </div>
+    {%- endif -%}
+    {%- if s.list != blank -%}
+    <dl class="ccopy-list">
+      {%- for r in rows -%}{%- assign rr = r | strip -%}{%- assign kv = rr | split: ':' -%}{%- if kv.size > 1 -%}
+      <div><dt>{{ kv[0] | strip }}</dt><dd>{{ rr | remove_first: kv[0] | remove_first: ':' | strip }}</dd></div>
+      {%- endif -%}{%- endfor -%}
+    </dl>
+    {%- endif -%}
+    {%- if cimg != blank -%}
+    <figure class="ccopy-img">{{ cimg | image_url: width: 1400 | image_tag: loading: 'lazy', alt: cimg.alt, widths: '600,900,1200,1400', sizes: '(max-width: 900px) 100vw, 46vw' }}</figure>
+    {%- endif -%}
+  </div>
+</div></section>
+<style>
+.lg-t-club .ccopy{border-top:1px solid var(--lg-rule)}
+.lg-t-club .ccopy-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start}
+.lg-t-club .ccopy.is-list-only .ccopy-in{grid-template-columns:minmax(0,1fr);max-width:720px}
+.lg-t-club .ccopy-txt .lg-d2{margin-bottom:clamp(12px,1.6vw,18px)}
+.lg-t-club .ccopy-txt .lg-body{margin:0 0 14px;max-width:62ch}
+.lg-t-club .ccopy-txt .lg-body:last-child{margin-bottom:0}
+.lg-t-club .ccopy-list{margin:0;border-top:1px solid var(--lg-rule)}
+.lg-t-club .ccopy-list>div{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--lg-rule)}
+.lg-t-club .ccopy-list dt{margin:0;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--lg-ink);padding-top:2px}
+.lg-t-club .ccopy-list dd{margin:0;color:var(--lg-ink-70);font-size:var(--lg-fs-base);line-height:1.5}
+.lg-t-club .ccopy.has-img .ccopy-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"txt img" "list img";row-gap:clamp(20px,2.4vw,32px);align-items:start}
+.lg-t-club .ccopy.has-img .ccopy-txt{grid-area:txt}
+.lg-t-club .ccopy.has-img .ccopy-list{grid-area:list}
+.lg-t-club .ccopy-img{grid-area:img;margin:0;border-radius:var(--lg-r-card);overflow:hidden;aspect-ratio:1/1;background:#0B0D0C}
+.lg-t-club .ccopy-img img{display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:901px){ .lg-t-club .ccopy-img{position:sticky;top:110px} }
+@media (max-width:749px){ .lg-t-club .ccopy-list>div{grid-template-columns:132px minmax(0,1fr)} .lg-t-club .ccopy-list dt{font-size:11px;letter-spacing:.06em} }
+@media (max-width:900px){ .lg-t-club .ccopy-in{grid-template-columns:1fr} .lg-t-club .ccopy.has-img .ccopy-in{grid-template-columns:1fr;grid-template-areas:"txt" "img" "list"} }
+</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Club: main + quick list",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Headline (a word in em tags turns gold)" },
+    { "type": "textarea", "id": "body", "label": "Main section", "info": "One paragraph per line" },
+    { "type": "textarea", "id": "list", "label": "Quick list", "info": "One row per line, Label: value" },
+    { "type": "image_picker", "id": "image", "label": "Photo on the right", "info": "A real photo, whole club head in frame" },
+    { "type": "number", "id": "media_n", "label": "Or the product's photo number", "info": "1 = the first product photo. 0 = none", "default": 0 }
+  ]
+}
+{% endschema %}

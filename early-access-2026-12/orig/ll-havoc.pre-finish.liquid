@@ -1,0 +1,387 @@
+{%- comment -%} havoc-family.html -> /pages (built by v9/launch/theme/make_theme.py, do not edit here) {%- endcomment -%}
+<script>document.documentElement.setAttribute('data-phase', {{ phase | json }});</script>
+<div data-ll-list="{{ list | escape }}" data-ll-source="Havoc launch page" hidden></div>
+<style>
+/* Havoc launch page (/pages/havoc), rev 2, 2026-11-01. Built on the order of Takomo's driver intro page
+   (/pages/ignis-d2-driver-intro, built Sept 15-17 2026): product hero, a short manifesto, one scroll film,
+   a statement with the buy button, three tech tiles, outside quotes, a chooser table, Q&A, a last buy band.
+   No photo strip, no build cards, no gear: the driver page stays on the driver. Twilight ground end to end,
+   ?ground=day for the light version. ?phase=tease = the sign-up version before Jan 6. */
+/* Rev 7 (Nov 4): headlines sized like Takomo's (128px at 1440), one beat over the film, no signoff band. */
+.hv-hero{min-height:clamp(600px,86vh,860px)}
+.hv-hero .tk-hero-copy .lg-d1{max-width:9ch;font-size:clamp(52px,8.4vw,124px);line-height:.92}
+.hv-hero .tk-hero-copy p.sub{max-width:46ch;font-size:clamp(17px,1.4vw,21px)}
+.hv-beat{max-width:none}
+.hv-beat .lg-d1{margin:0;max-width:12ch;font-size:clamp(48px,8.4vw,124px);line-height:.92}
+.hv-film-sub{margin:22px 0 0;max-width:44ch;font-size:clamp(17px,1.4vw,21px);color:rgba(244,243,240,.86)}
+.tk-cta .lg-d2{max-width:none;font-size:clamp(40px,5.2vw,76px)}
+.tk-cta .tk-trust{justify-content:center}
+.hv-101{max-width:760px;margin:0 auto;padding-left:64px}
+.hv-101>div{position:relative}
+.hv-101>div::before{content:'';position:absolute;left:-64px;top:6px;bottom:6px;width:22px;border-radius:12px;background:linear-gradient(180deg,var(--lg-gold-hi,#EDD27C) 0%,var(--lg-gold,#C29A2B) 55%,#6E5415 100%);box-shadow:0 0 30px rgba(237,210,124,.35),0 0 2px rgba(237,210,124,.6)}
+.hv-101 h2{margin:0 0 22px}
+.hv-101 p{margin:0 0 14px;font-size:var(--lg-fs-lead);color:var(--lg-ink-70)}
+.hv-101 p:last-child{margin-bottom:0}
+@media (max-width:820px){.hv-101{padding-left:40px}.hv-101>div::before{left:-40px;width:14px;border-radius:8px}}
+.hv-101 p b{color:var(--lg-ink);font-weight:650}
+.hv-say{text-align:center;max-width:720px;margin:0 auto}
+.hv-say h2{margin:0}
+.hv-say p{margin:16px auto 26px;max-width:56ch;color:var(--lg-ink-70)}
+.tk-trust{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;font-weight:600;color:rgba(244,243,240,.8)}.tk-trust li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#C29A2B;margin-right:8px;vertical-align:middle}
+.tk-note{position:absolute;right:16px;top:64px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);background:rgba(6,17,11,.55);padding:6px 10px;border-radius:6px}
+.hv-tiles img,.hv-tiles video{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--lg-r-card);display:block;background:#080808}
+@media (max-width:820px){.hv-tiles img,.hv-tiles video{aspect-ratio:16/10}}
+.hv-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lg-gut)}
+.hv-tiles article{display:flex;flex-direction:column;gap:12px}
+.hv-tiles .tk-slot{aspect-ratio:3/4}
+.hv-vid{position:relative}
+.hv-tag{position:absolute;left:var(--x);top:var(--y);width:0;height:0;pointer-events:none;--len:40px}
+.hv-tag i{position:absolute;display:block}
+.hv-tag .d{left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.9);box-sizing:border-box;background:rgba(0,0,0,.3);transform:scale(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.hv-tag .d::after{content:'';position:absolute;inset:2.5px;border-radius:50%;background:#fff}
+.hv-tag .l{background:linear-gradient(var(--dir,0deg),rgba(255,255,255,.75),rgba(255,255,255,.35));transition:transform .4s cubic-bezier(.6,0,.2,1)}
+.hv-tag b{position:absolute;white-space:nowrap;font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#fff;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.85);opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.hv-tag b small{display:block;margin-top:5px;font-size:9px;font-weight:500;letter-spacing:.18em;color:rgba(255,255,255,.6)}
+/* up: line rises from the port, label sits on top */
+.hv-tag.up .l{left:0;bottom:5px;width:1px;height:var(--len);transform:scaleY(0);transform-origin:bottom}
+.hv-tag.up b{left:0;bottom:calc(var(--len) + 12px);transform:translate(-50%,6px)}
+/* right / left: line runs out sideways, label at the end */
+.hv-tag.right .l{left:5px;top:0;height:1px;width:var(--len);transform:scaleX(0);transform-origin:left}
+.hv-tag.right b{left:calc(var(--len) + 12px);top:-5px;transform:translateX(-6px)}
+.hv-tag.left .l{right:5px;top:0;height:1px;width:var(--len);transform:scaleX(0);transform-origin:right}
+.hv-tag.left b{right:calc(var(--len) + 12px);top:-5px;text-align:right;transform:translateX(6px)}
+/* in: dot, then line draws, then the label */
+.hv-tag.on .d{transform:scale(1)}
+.hv-tag.on .l{transform:none;transition-delay:.15s}
+.hv-tag.on b{opacity:1;transform:translate(-50%,0);transition-delay:.45s}
+.hv-tag.right.on b,.hv-tag.left.on b{transform:none}
+/* out: everything back together, quickly */
+.hv-tag:not(.on) .d{transition-delay:.2s}
+@media (prefers-reduced-motion:reduce){.hv-tag *{transition:none!important}.hv-tag .d,.hv-tag .l{transform:none}.hv-tag b{opacity:1}}
+@media (max-width:820px){.hv-tag{display:none}}
+.hv-tiles h3{margin:6px 0 0;font-variation-settings:'wdth' 66;font-weight:800;text-transform:uppercase;font-size:clamp(20px,2vw,24px);line-height:1.02}
+.hv-tiles p{margin:0;color:var(--lg-ink-70)}
+@media (max-width:820px){.hv-tiles{grid-template-columns:minmax(0,1fr)}.hv-tiles .tk-slot{aspect-ratio:16/10}}
+.hv-quotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--lg-gut)}
+.hv-quotes .tk-slot{aspect-ratio:1/1}
+@media (max-width:820px){.hv-quotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hv-go{text-align:center;margin-top:28px}
+.hv-facts{margin-top:18px}
+.hv-under{justify-content:center;color:var(--lg-ink-70)}
+.hv-shafts td{vertical-align:top}
+.hv-shafts .lg-btn{width:100%}
+.hv-flex{display:inline-flex;gap:6px;flex-wrap:wrap}
+.hv-soon{display:block;margin-top:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lg-gold,#C29A2B)}
+.hv-shafts .lg-btn[disabled]{opacity:.45;cursor:default}
+@media (max-width:640px){.hv-shafts .hv-long{display:none}.hv-shafts th[scope=row]{width:30%}}
+.hv-pick{display:grid;grid-template-columns:minmax(0,560px);justify-content:center;gap:var(--lg-gut)}
+.hv-card{position:relative;border:1px solid var(--lg-rule);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.02)}
+.hv-card.is-on{border-color:rgba(194,154,43,.7);box-shadow:inset 0 0 0 1px rgba(194,154,43,.35),0 30px 60px -40px rgba(194,154,43,.5)}
+.hv-card h3{margin:0;font-size:clamp(26px,2.6vw,36px);font-weight:800;text-transform:uppercase;font-variation-settings:'wdth' 66;line-height:1}
+.hv-card p{margin:0;color:var(--lg-ink-70)}.hv-card .hv-for{color:var(--lg-ink);font-weight:600}
+.hv-card ul{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.hv-card li{border-top:1px solid var(--lg-rule);padding-top:8px;display:grid}.hv-card li span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lg-ink-70)}.hv-card li b{font-size:18px}
+.hv-badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:6px;background:var(--lg-ink);color:var(--lg-page)}.hv-badge.soon{background:transparent;border:1px solid var(--lg-rule);color:var(--lg-ink-70)}
+.hv-buy{margin-top:auto;padding-top:16px;border-top:1px solid var(--lg-rule);display:flex;justify-content:space-between;align-items:center;gap:12px}.hv-buy strong{font-size:32px;font-weight:800}
+.hv-miss-btns{justify-content:center;margin-bottom:28px}
+.hv-miss-out{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hv-sole{position:relative;border-radius:18px;overflow:hidden;background:#000;max-width:520px;justify-self:center;width:100%}
+.hv-sole img{display:block;width:100%;height:auto}
+.hv-pt{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
+.hv-pt i{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.35);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.hv-pt b{position:absolute;left:0;top:34px;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 8px rgba(0,0,0,.9);white-space:nowrap}
+.hv-pt[data-p=back] b{left:30px;transform:none}
+.hv-pt.on i{border-color:#EDD27C;border-width:3px;box-shadow:0 0 0 8px rgba(237,210,124,.18),0 0 40px 6px rgba(237,210,124,.55);animation:hvpulse 1.8s ease-in-out infinite}
+.hv-pt.on b{color:#EDD27C}
+@keyframes hvpulse{50%{box-shadow:0 0 0 14px rgba(237,210,124,.08),0 0 50px 10px rgba(237,210,124,.35)}}
+.hv-9{position:absolute;left:16px;bottom:16px;padding:8px 12px;border-radius:8px;background:rgba(7,16,11,.8);color:#EDD27C;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.hv-pt.on i{animation:none}}
+
+.hv-head .t{font-size:11px;font-weight:700;letter-spacing:.16em;fill:rgba(244,243,240,.55)}
+.hv-head .port circle{fill:#2a2418;stroke:rgba(255,255,255,.25);stroke-width:2;transition:all .35s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.hv-head .port text{font-size:15px;font-weight:800;fill:rgba(244,243,240,.6)}
+.hv-head .port.on circle{fill:#07100b;stroke:#EDD27C;stroke-width:3;transform:scale(1.25)}
+.hv-head .port.on text{fill:#EDD27C}
+.hv-miss-txt dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.hv-miss-txt dl div{border-top:1px solid var(--lg-rule);padding-top:10px}
+.hv-miss-txt dt{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lg-ink-70)}
+.hv-miss-txt dd{margin:4px 0 0;font-size:clamp(18px,1.8vw,24px);font-weight:800}
+.hv-miss-txt p{margin:0 0 10px;font-size:var(--lg-fs-lead)}.hv-miss-txt small{color:var(--lg-ink-70)}
+.hv-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--lg-rule);border:1px solid var(--lg-rule);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.hv-stats div{background:var(--lg-page,#07100b);padding:22px 18px;display:grid;gap:6px}
+.hv-stats b{font-size:clamp(30px,3.4vw,48px);line-height:1;font-weight:800;font-variation-settings:'wdth' 75;color:var(--lg-ink)}.hv-stats b small{font-size:.5em;margin-left:2px}
+.hv-stats span{font-size:12px;font-weight:600;color:var(--lg-ink-70)}
+.hv-all summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;text-align:center;color:var(--lg-ink);text-decoration:underline;text-underline-offset:4px}.hv-all summary::after{content:' +'}.hv-all[open] summary::after{content:' –'}
+.lg-course{grid-template-columns:2fr 1fr;grid-template-rows:auto auto}.lg-course figure:first-child{grid-row:span 2;aspect-ratio:auto}
+@media(max-width:820px){.hv-pick,.hv-miss-out{grid-template-columns:minmax(0,1fr)}.hv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-stats div:first-child{grid-column:span 2}}
+@media(max-width:749px){.lg-course figure:first-child{aspect-ratio:3/2}}
+</style><div class="ll-page" data-ground="twilight">
+<script>try{if(new URLSearchParams(location.search).get('ground')!=='night')document.currentScript.parentNode.removeAttribute('data-ground');}catch(e){}</script>
+
+<!-- 1 · HERO: the head, not a golfer -->
+<section class="tk-hero hv-hero" id="top" style="--focus:70% 50%">
+  <picture><source media="(max-width:640px)" srcset="{{ 'll-havoc-hero-m.webp' | asset_url }}"><img src="{{ 'll-havoc-hero.webp' | asset_url }}" alt="The sole of the Havoc driver, gold on black"></picture>
+  <div class="tk-bar"><div class="lg-wrap">
+    <a class="wm" href="#top">Havoc</a>
+    <nav aria-label="On this page"><a href="#tech">Tech</a><a href="#choose">Pick yours</a><a href="#faq">FAQ</a></nav>
+  </div></div>
+  <div class="tk-hero-copy"><div class="lg-wrap">
+    <span class="tk-date only-tease">Launches January 6</span>
+    <span class="tk-eye">{% if early %}Early access · {% endif %}New from Lucky · Havoc driver</span>
+    <h1 class="lg-d1">{% if early %}Let it <span class="lg-foil-word">rip.</span>{% else %}Let it rip with <span class="lg-foil-word">Havoc</span>{% endif %}</h1>
+    <p class="sub"><span class="only-tease">Built for real swings. On sale January 6, and the list buys first.</span><span class="only-live">{% if early %}The Havoc driver is built for players who value speed and consistency, even on off-center strikes. Featuring a titanium face and moveable weights, Lucky's new driver delivers easy launch and more forgiveness, tuned to your swing.{% else %}Built for real swings.{% endif %}</span></p>
+    <div class="lg-btn-row only-live"><a class="lg-btn" href="{% if early %}#choose{% else %}/products/havoc-driver{% endif %}">{% if early %}Get yours, from $449{% else %}See Havoc{% endif %}</a></div>{% if early %}<ul class="tk-trust hv-facts"><li>Titanium face</li><li>Moveable weights</li><li>8 hosel settings</li></ul>{% endif %}
+    <form class="tk-join only-tease" data-join novalidate>
+      <label class="sr" for="join-email">Email</label>
+      <input class="lg-input" id="join-email" type="email" placeholder="you@somewhere.com" autocomplete="email" required>
+      <button class="lg-btn" type="submit">Get on the list</button>
+    </form>
+  </div></div>
+</section>
+
+<style>.lg-ea-run{background:#0a0f0c;border-top:1px solid rgba(194,154,43,.35);border-bottom:1px solid rgba(194,154,43,.35);padding:22px 0}.lg-ea-run .lg-wrap{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}.lg-ea-run .tk-eye{color:#C29A2B;margin:0}.lg-ea-run p{margin:0;color:rgba(244,243,240,.88);font-size:15px;max-width:62ch}.lg-ea-run b{color:#F4F3F0}
+.hv-two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.hv-two figure{margin:0;border-radius:14px;overflow:hidden;background:#f1efea}.hv-two img{width:100%;height:auto;display:block}.hv-box .hv-two{align-items:center}.hv-box figure{background:#0a0a0a}.hv-box ul{margin:14px 0 0;padding-left:18px;line-height:1.8}.hv-set td,.hv-set th{text-align:center}@media(max-width:749px){.hv-two{grid-template-columns:1fr}}</style>
+{%- if early -%}{% render 'll-ea-blocks', block: 'band', what: 'drivers', count: 100, date: 'January 6', club: 'Havoc' %}{%- endif -%}
+<!-- 2 · THE SHORT VERSION (Takomo's "101 of drivers") -->
+<!-- cut Nov 13: repeated the tiles -->
+
+<!-- 3 · THE SCROLL FILM: scrolling drives the frames, the words change in three beats -->
+<section class="hv-film" id="film" data-film data-frames="60" data-src="{%- assign ll_f = 'll-havoc-f000.webp' | asset_url | split: '?' | first | split: '-f000.' -%}{{ ll_f[0] }}-f{n}.{{ ll_f[1] }}">
+  <div class="hv-film-pin">
+    <canvas class="hv-film-cv" aria-hidden="true"></canvas>
+    <div class="hv-film-shade" aria-hidden="true"></div>
+    <div class="lg-wrap hv-film-words">
+      <div class="hv-beat is-on" data-beat="0">
+        {% if early %}<h2 class="lg-d1">Drivers never looked so good.</h2>
+        <p class="hv-film-sub">Max speed. Max forgiveness. Max bag appeal.</p>{% else %}<h2 class="lg-d1">Speed, made simple.</h2>
+        <p class="hv-film-sub">Built for real swings. No technology show. No big-name markup.</p>{% endif %}
+      </div>
+    </div>
+    <span class="hv-film-lbl">Keep scrolling</span>
+    <div class="hv-film-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- 4 · STATEMENT + BUY -->
+{%- unless early -%}<section class="tk-sec"><div class="lg-wrap">
+  <div class="hv-say">
+    {% if early %}<h2 class="lg-d2">Fear no first <span class="lg-foil-word">tee.</span></h2>
+    <p>Drivers have a reputation for being the hardest club in the bag to trust. Havoc is built so the first tee shot feels like one you can repeat: a big face that forgives, and weights you set for your miss.</p>{% else %}<h2 class="lg-d2">Confidence is part of the <span class="lg-foil-word">swing.</span></h2>
+    <p>Havoc keeps mishits playable, so you can make a full swing instead of steering it.</p>{% endif %}
+    <div class="lg-btn-row" style="justify-content:center"><a class="lg-btn only-live" href="{% if early %}#choose{% else %}/products/havoc-driver{% endif %}">Shop Havoc</a><a class="lg-btn only-tease" href="#top">Get on the list</a></div>
+  </div>
+</div></section>{%- endunless -%}
+
+{%- if early -%}<section class="tk-sec" id="value"><div class="lg-wrap"><div class="hv-say">
+  <h2 class="lg-d2">Built for the first <span class="lg-foil-word">tee.</span></h2>
+  <p>Drivers have a reputation for being the hardest club in the bag to trust. Havoc is designed to make every tee shot easier to trust, starting with the one everybody's watching.</p>
+  <div class="lg-btn-row" style="justify-content:center"><a class="lg-btn" href="#choose">Get yours, $449</a></div>
+</div></div></section>{%- endif -%}
+
+<!-- 5 · THREE TECH TILES -->
+<section class="tk-sec" id="tech" style="padding-top:0"><div class="lg-wrap">
+  <div class="hv-tiles">
+    <article>
+      <div class="hv-vid" data-cam="1.08,1.20,12.02,36.06">
+        <video src="{{ 'll-havoc-tile-weights.mp4' | asset_url }}" poster="{{ 'll-havoc-tile-weights.webp' | asset_url }}" autoplay muted loop playsinline preload="metadata" aria-label="The sole of the Havoc: the 3 g heel weight and then the 9 g back weight lift out of their ports"></video>
+        <span class="hv-tag up" style="--x:64.5%;--y:26.9%" data-t="0.7-3.0" aria-hidden="true"><i class="l"></i><i class="d"></i><b>3 g<small>Toe</small></b></span>
+        <span class="hv-tag right" style="--x:52.5%;--y:48.2%;--len:34px" data-t="0.7-3.0" aria-hidden="true"><i class="l"></i><i class="d"></i><b>3 g<small>Heel</small></b></span>
+        <span class="hv-tag up" style="--x:10.8%;--y:26.9%" data-t="3.7-5.7" aria-hidden="true"><i class="l"></i><i class="d"></i><b>9 g<small>Back</small></b></span>
+      </div>
+      {% if early %}<h3>Move the weight, move the flight</h3>
+      <p>One 9 g weight and two 3 g. Fighting a slice, move the heavy one to the heel. Fighting a hook, the toe.</p>{% else %}<h3>Optimized weighting</h3>
+      <p>Three interchangeable weights increase MOI for greater forgiveness. Move the heavy weight toward the heel or toe to tune your ball flight.</p>{% endif %}
+    </article>
+    <article>
+      <video src="{{ 'll-havoc-tile-face.mp4' | asset_url }}" poster="{{ 'll-havoc-tile-face.webp' | asset_url }}" autoplay muted loop playsinline preload="metadata" aria-label="The Havoc face: a map of x marks draws in around a plain center, the thick middle and thinner edges"></video>
+      {% if early %}<h3>A face that forgives</h3>
+      <p>Thicker in the middle, thinner at the edges. The toe strike that used to die short still gets out there.</p>{% else %}<h3>A face designed for forgiveness</h3>
+      <p>A variable-thickness face with bulge and roll keeps off-center strikes consistent and closer to the fairway.</p>{% endif %}
+    </article>
+    <article>
+      <div class="hv-vid" data-inview>
+        <video src="{{ 'll-havoc-tile-adapter.mp4' | asset_url }}" poster="{{ 'll-havoc-tile-adapter-still.webp' | asset_url }}" autoplay muted loop playsinline preload="metadata" aria-label="The Havoc adapter sleeve lifts off the hosel, turns from plus 2 to plus 1, and seats again"></video>
+      </div>
+      {% if early %}<h3>Eight settings, one wrench</h3>
+      <p>Turn the sleeve and loft, lie and face angle change together. Set it once, or tinker all season.</p>{% else %}<h3>Fully customizable for your game</h3>
+      <p>Eight adapter settings change loft, lie and face angle in seconds.</p>{% endif %}
+    </article>
+  </div>
+</div></section>
+
+{%- if early -%}{% render 'll-ea-blocks', block: 'proof', club: 'Havoc' %}{%- endif -%}
+<!-- ON THE COURSE: Chris Weidt's real photos (Nov 2026), no renders -->
+<style>.lg-course{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.lg-course figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:#0b1410}.lg-course img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:749px){.lg-course{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none}.lg-course::-webkit-scrollbar{display:none}.lg-course figure{scroll-snap-align:start}}</style>
+<section class="tk-sec" id="course" style="padding-top:0"><div class="lg-wrap">
+  <div class="tk-hd"><h2 class="lg-d2">Out on the <span class="lg-foil-word">grass</span></h2></div>
+  <div class="lg-course">
+    <figure><img src="{{ 'luckygolf_havoc-driver_gold_course-sole_chris_02.webp' | asset_url }}" alt="The Havoc driver sole on the fairway: Lucky logo, gold weights" loading="lazy" decoding="async" width="2048" height="1365"></figure>
+    <figure><img src="{{ 'luckygolf_havoc-driver_gold_course-face_chris_01.webp' | asset_url }}" alt="The gold Havoc face in low sun on the grass" loading="lazy" decoding="async" width="2048" height="1365"></figure>
+    <figure><img src="{{ 'luckygolf_havoc-driver_gold_course-heel_chris_04.webp' | asset_url }}" alt="Close up of the gold Havoc head and clover on the fairway" loading="lazy" decoding="async" width="2048" height="1365"></figure>
+    <figure><img src="{{ 'luckygolf_havoc-driver_gold_course-crown_chris_03.webp' | asset_url }}" alt="The matte gold Havoc crown at address" loading="lazy" decoding="async" width="2048" height="1365"></figure>
+  </div>
+</div></section>
+
+<!-- 6 · OUTSIDE QUOTES (Takomo: press logos). Nothing yet, so it waits. -->
+<!-- Hidden until Judge.me has real Havoc reviews. An empty tile is worse than no tile. -->
+<section class="tk-sec" id="said" style="padding-top:0" hidden><div class="lg-wrap">
+  <div class="tk-hd"><h2 class="lg-d2">Don't take our word for it</h2><p>Goes live once real golfers have hit it.</p></div>
+  <div class="hv-quotes">
+    <div class="tk-slot"><small>After launch</small>A verbatim Havoc review from Judge.me.</div>
+    <div class="tk-slot"><small>After launch</small>A verbatim Havoc review from Judge.me.</div>
+    <div class="tk-slot"><small>If we seed it</small>A creator's line from their Havoc video.</div>
+    <div class="tk-slot"><small>If we seed it</small>A reviewer's line, with their logo.</div>
+  </div>
+</div></section>
+
+<!-- 7 · PICK YOURS (Takomo: "Find your D2", a chooser table) -->
+<section class="tk-sec" id="choose" style="padding-top:0"><div class="lg-wrap">
+{%- if early -%}
+  <div class="tk-hd"><h2 class="lg-d2">Get your <span class="lg-foil-word">Havoc</span></h2><p>One build for the first run: the Havoc head on a Lucky shaft in Stiff.</p></div>
+  <div class="hv-pick">
+    <article class="hv-card is-on">
+      <span class="hv-badge">Ships now</span>
+      <h3>Lucky shaft</h3><p class="hv-for">Most golfers start here.</p>
+      <ul><li><span>Launch</span><b>Mid</b></li><li><span>Spin</span><b>Mid</b></li><li><span>Flex</span><b>Stiff</b></li><li><span>Weight</span><b>About 65 g</b></li></ul>
+      <p>A predictable, middle-of-the-road flight from a stiff shaft that doesn't ask anything of your swing.</p>
+      <div class="hv-buy"><strong>$449</strong><button type="button" class="lg-btn" data-ea-buy="lucky">Add to cart</button></div>
+    </article>
+  </div>
+  <ul class="tk-trust hv-under"><li>100 in the first run</li><li>Headcover and wrench in the box</li><li>Ships from Denver in 1 to 2 days</li><li>Sixty days to make up your mind</li><li>Free shipping over $145</li></ul>
+  <script>(function(){var bs=[].slice.call(document.querySelectorAll('[data-ea-buy]'));function paint(){if(!window.LGEarlyBuy)return;bs.forEach(function(b){LGEarlyBuy.paint(b,['Lucky','Stiff']);});}
+  bs.forEach(function(b){b.addEventListener('click',function(){if(window.LGEarlyBuy)LGEarlyBuy.add(b,['Lucky','Stiff']);});});
+  paint();})();</script>
+</div></section>
+
+<section class="tk-sec" id="specs" style="padding-top:0"><div class="lg-wrap">
+  <div class="tk-hd"><h2 class="lg-d2">No clutter. Just reliability off the <span class="lg-foil-word">tee.</span></h2></div>
+  <div class="hv-stats"><div><b>460<small>cc</small></b><span>Titanium head</span></div><div><b>10.5<small>°</small></b><span>Loft, adjustable</span></div><div><b>45<small>"</small></b><span>Length</span></div><div><b>D2</b><span>Swing weight</span></div><div><b>15<small>g</small></b><span>Moveable weight</span></div></div>
+  <details class="hv-all"><summary>Every spec</summary>
+  <div class="tk-tblw"><table class="tk-tbl" aria-label="Havoc specifications">
+    <tbody>
+      <tr><th scope="row">Loft</th><td>10.5°, adjustable</td></tr>
+      <tr><th scope="row">Lie</th><td>58°</td></tr>
+      <tr><th scope="row">Face angle</th><td>Square</td></tr>
+      <tr><th scope="row">Head size</th><td>460cc</td></tr>
+      <tr><th scope="row">Head weight</th><td>204 g</td></tr>
+      <tr><th scope="row">Length</th><td>45"</td></tr>
+      <tr><th scope="row">Swing weight</th><td>D2</td></tr>
+      <tr><th scope="row">Hosel</th><td>Adjustable sleeve, 8 settings</td></tr>
+      <tr><th scope="row">Weights</th><td>9 g tungsten in the back, 3 g steel in the heel and toe, all swappable</td></tr>
+      <tr><th scope="row">Face</th><td>SP700 titanium, thicker in the middle</td></tr>
+      <tr><th scope="row">Body</th><td>6-4 titanium body and crown, no carbon, matte gold</td></tr>
+      <tr><th scope="row">Shaft</th><td>Lucky Stiff, 65 g, 3.7° torque</td></tr>
+      <tr><th scope="row">Grip</th><td>Black rubber, standard size</td></tr>
+      <tr><th scope="row">In the box</th><td>Headcover and torque wrench</td></tr>
+    </tbody>
+  </table></div></details>
+</div></section>
+
+<section class="tk-sec" id="adjust" style="padding-top:0"><div class="lg-wrap">
+  <div class="tk-hd"><h2 class="lg-d2">What's your <span class="lg-foil-word">miss?</span></h2><p>Most golfers set it once and leave it. Tap your miss and we'll show you where to start.</p></div>
+  <div class="hv-miss" data-miss>
+    <div class="hv-miss-btns lg-chips" role="group" aria-label="Your usual miss">
+      <button type="button" class="lg-chip" aria-pressed="true" data-m="straight">Pretty straight</button>
+      <button type="button" class="lg-chip" aria-pressed="false" data-m="slice">Slice</button>
+      <button type="button" class="lg-chip" aria-pressed="false" data-m="hook">Hook</button>
+      <button type="button" class="lg-chip" aria-pressed="false" data-m="low">Too low</button>
+      <button type="button" class="lg-chip" aria-pressed="false" data-m="high">Too high</button>
+    </div>
+    <div class="hv-miss-out">
+      <div class="hv-sole">
+        <img src="{{ 'll-havoc-tile-weights.webp' | asset_url }}" alt="The sole of the Havoc driver with its three weight ports" loading="lazy" width="1248" height="1664">
+        <span class="hv-pt" data-p="back" style="--x:10.8%;--y:25.9%"><i></i><b>Back</b></span>
+        <span class="hv-pt" data-p="toe" style="--x:68.7%;--y:26.2%"><i></i><b>Toe</b></span>
+        <span class="hv-pt" data-p="heel" style="--x:55.7%;--y:49.2%"><i></i><b>Heel</b></span>
+        <span class="hv-9" aria-hidden="true">9 g goes here</span>
+      </div>
+      <div class="hv-miss-txt">
+        <dl><div><dt>9 g weight</dt><dd data-o="w">Back</dd></div><div><dt>Loft ring</dt><dd data-o="l">STD</dd></div><div><dt>Face ring</dt><dd data-o="f">N</dd></div></dl>
+        <p data-o="why">Leave it how it ships. Weight in the back is the most forgiving setup there is.</p>
+        <small>Swap the 9 g with whichever 3 g sits where you want it. Every setting moves with the one wrench.</small>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="tk-sec hv-box" id="box" style="padding-top:0"><div class="lg-wrap"><div class="hv-two">
+  <figure><img src="{{ 'luckygolf_havoc-driver_box-top.webp' | asset_url }}" alt="The Havoc head and torque wrench in the Lucky box" loading="lazy" decoding="async" width="1360" height="904"></figure>
+  <div><h2 class="lg-d2">In the <span class="lg-foil-word">box</span></h2>
+    <ul><li>Havoc driver, built with the shaft you pick</li><li>Lucky headcover</li><li>Torque wrench for the sleeve and the weights</li><li>9 g and two 3 g weights, already in the head</li></ul>
+  </div>
+</div></div></section>
+
+{%- else -%}
+  <div class="tk-hd"><h2 class="lg-d2">Find your <span class="lg-foil-word">Havoc</span></h2><p>The Havoc head on a Lucky shaft in Stiff.</p></div>
+  <div class="hv-go"><a class="lg-btn only-live" href="/products/havoc-driver">Choose yours</a><a class="lg-btn-line only-tease" href="#top">Get on the list</a></div>
+</div></section>
+{%- endif -%}
+
+{%- if early -%}{% render 'll-ea-blocks', block: 'backed', returns: "Look it over at home. If it's not for you, send it back unused within sixty days." %}{%- endif -%}
+<!-- 8 · FAQ -->
+<section class="tk-sec" id="faq" style="border-top:1px solid var(--lg-rule)"><div class="lg-wrap">
+  <div class="tk-hd"><span class="tk-eye">FAQ</span><h2 class="lg-d2">Questions and answers</h2></div>
+  <div class="lg-faq tk-faq">
+    <details class="lg-fq"><summary>Is Havoc good for a beginner?</summary><div class="lg-fq-a"><p>Yes. Leave the weight in the back, leave the adapter where it ships, and take the Lucky shaft. That's the most forgiving Havoc there is.</p></div></details>
+    <details class="lg-fq"><summary>Will it work for a better player?</summary><div class="lg-fq-a"><p>Yes. Move the weight and turn the sleeve until the flight is yours.</p></div></details>
+    <details class="lg-fq"><summary>How do the weights and the adapter work?</summary><div class="lg-fq-a"><p>Two rings on the hosel. Mix the two for eight settings, and loft, lie and face angle change together. The weights fine tune it: the 9 g toward the heel helps a draw, toward the toe a fade, and in the back is the most forgiving.</p></div></details>
+    {% if early %}<details class="lg-fq"><summary>How does early access work?</summary><div class="lg-fq-a"><p>The password gets you in before everyone else. The first run is 100 drivers. On January 6 the page opens to everyone, and whatever is left goes on sale.</p></div></details><details class="lg-fq"><summary>What comes in the box?</summary><div class="lg-fq-a"><p>The driver, built with the shaft you pick, a headcover and the torque wrench for the sleeve and the weights.</p></div></details>{% endif %}<details class="lg-fq"><summary>Is there a left-handed Havoc?</summary><div class="lg-fq-a"><p>Not yet. {% if early %}Tell us in a DM. Enough of you ask{% else %}Get on the list and tick the lefty box. Enough of you do{% endif %} and it comes in your hand too.</p></div></details>
+    <details class="lg-fq"><summary>When does it ship, and can I send it back?</summary><div class="lg-fq-a"><p>{% if early %}Now, for early access. Out of Denver{% else %}On sale January 6, out of Denver{% endif %} in 1 to 2 business days, free over $145. Sixty days to send it back, as long as it's unused. Talk to us before you send anything.</p></div></details>
+  </div>
+</div></section>
+
+<!-- 9 · READY TO BUY -->
+<section class="tk-cta" id="go" style="--focus:{% if early %}62% 60%{% else %}50% 30%{% endif %}">
+  <img src="{% if early %}{{ 'luckygolf_havoc-driver_gold_course-crown_chris_03.webp' | asset_url }}{% else %}{{ 'll-swing-black-wedge.webp' | asset_url }}{% endif %}" alt="" loading="lazy">
+  <div class="lg-wrap">
+    <h2 class="lg-d2">{% if early %}Let the big dog <span class="lg-foil-word">eat.</span>{% else %}Ready to rip?{% endif %}</h2>
+    <p><span class="only-tease">Get on the list for January 6.</span><span class="only-live">From {% if early %}$449. 100 in the first run, everyone else January 6{% else %}$349. Sixty days to make up your mind{% endif %}.</span></p>
+    <div class="lg-btn-row"><a class="lg-btn only-live" href="{% if early %}#choose{% else %}/products/havoc-driver{% endif %}">Get your Havoc</a><a class="lg-btn only-tease" href="#top">Get on the list</a></div>
+    <ul class="tk-trust"><li>Sixty days to decide</li><li>Ships from Denver in 1 to 2 days</li></ul>
+  </div>
+</section>
+
+</div><script>(function(){var r=document.querySelector('[data-miss]');if(!r)return;
+var M={straight:['back','Back','STD','N','Leave it how it ships. Heavy weight in the back is as forgiving as Havoc gets.'],
+slice:['heel','Heel','STD','D','Heavy weight to the heel, face ring on D. Both help the face close, so the banana ball comes back.'],
+hook:['toe','Toe','STD','N','Heavy weight to the toe, face ring on N. The face stops turning over so fast.'],
+low:['back','Back','+1 or +2','N','Add loft on the sleeve to get it up and carrying. Keep the heavy weight in the back.'],
+high:['back','Back','-1','N','Take loft off for a flatter flight with more roll.']};
+function set(k){var m=M[k];[].forEach.call(r.querySelectorAll('[data-m]'),function(b){b.setAttribute('aria-pressed',b.dataset.m===k)});
+[].forEach.call(r.querySelectorAll('.hv-pt'),function(g){g.classList.toggle('on',g.dataset.p===m[0])});
+r.querySelector('[data-o=w]').textContent=m[1];r.querySelector('[data-o=l]').textContent=m[2];r.querySelector('[data-o=f]').textContent=m[3];r.querySelector('[data-o=why]').textContent=m[4];}
+r.addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(b)set(b.dataset.m)});set('straight');})();</script>
+{%- if early -%}{% render 'll-ea-blocks', block: 'sticky', club: 'Havoc', price: '$449', count: 100, what: 'drivers', date: 'Jan 6' %}{%- endif -%}
+<script>
+(function(){
+  var f = document.querySelector('[data-join]');
+  if (f) LLJoin(f);
+  var cta = document.querySelector('.tk-cta');
+  if (cta && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    cta.classList.add('is-pre');
+    new IntersectionObserver(function(es, o){ es.forEach(function(e){ if (e.isIntersecting){ cta.classList.remove('is-pre'); o.disconnect(); } }); }, { threshold: 0.3 }).observe(cta); }
+})();
+</script>
+<script>
+/* callouts: on the weight clip each one draws in while its weight is out of the port (synced to the clip time);
+   on the adapter still they draw in once, one after the other, when the tile scrolls into view */
+(function(){
+  [].forEach.call(document.querySelectorAll('.hv-vid'), function(box){
+    var v = box.querySelector('video'), tags = [].slice.call(box.querySelectorAll('.hv-tag'));
+    if (v){
+      tags.forEach(function(t){ var a = t.dataset.t.split('-'); t._a = +a[0]; t._b = +a[1]; });
+      /* the clip has a slow camera push baked in (tile_motion.py): z = z0 + (z1 - z0) sin^2(pi t / T) about anchor (ax, ay) %.
+         Each callout rides the same move so its dot stays on its port. */
+      var cam = box.dataset.cam ? box.dataset.cam.split(',').map(Number) : null;
+      tags.forEach(function(t){ t._x = parseFloat(t.style.getPropertyValue('--x')); t._y = parseFloat(t.style.getPropertyValue('--y')); });
+      (function tick(){ var c = v.currentTime;
+        if (cam && v.duration){ var s = Math.sin(Math.PI * c / v.duration), z = cam[0] + (cam[1] - cam[0]) * s * s;
+          tags.forEach(function(t){ t.style.setProperty('--x', (cam[2] + (t._x - cam[2]) * z).toFixed(2) + '%'); t.style.setProperty('--y', (cam[3] + (t._y - cam[3]) * z).toFixed(2) + '%'); }); }
+        tags.forEach(function(t){ t.classList.toggle('on', c >= t._a && c <= t._b); }); requestAnimationFrame(tick); })();
+    } else if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es, o){ es.forEach(function(e){ if (!e.isIntersecting) return; o.disconnect();
+        tags.forEach(function(t){ setTimeout(function(){ t.classList.add('on'); }, 300 + (+t.dataset.d || 0)); }); }); }, { threshold: .5 }).observe(box);
+    } else tags.forEach(function(t){ t.classList.add('on'); });
+  });
+})();
+</script>

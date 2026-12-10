@@ -1,0 +1,257 @@
+--- prev/sections/lg-club-specs.liquid	2026-11-21 14:38:03.049595000 -0600
++++ fix2/sections/lg-club-specs.liquid	2026-11-21 16:49:03.652519600 -0600
+@@ -1,126 +1,128 @@
+-{%- comment -%} editable: theme-editor settings first, club_page fallback {%- endcomment -%}
+-{%- assign c = product.metafields.custom.club_page.value -%}
+-
+-{%- if c.spec -%}{%- assign sp = c.spec -%}{%- assign s = section.settings -%}
+-<section class="lg-sec lg-contour" id="specs" style="border-top:1px solid var(--lg-rule)"><div class="lg-wrap">
+-  <div class="hd">
+-    <div><p class="lg-eyebrow">{{ s.eyebrow }}</p><h2 class="lg-d2">{{ s.p_head | default: sp.head }}</h2>
+-    <p class="lg-body">{{ s.p_line | default: sp.line }}</p></div>
+-  </div>
+-  {%- unless s.hide_monitor -%}
+-  <div class="lg-monitor">
+-    <div class="lg-monitor-hd"><span class="lg-label">{{ sp.mon_label }}</span><span class="lg-label lg-live{% unless product.available %} is-out{% endunless %}"><i></i><span data-mon-stock>{% if product.available %}In stock{% else %}Sold out{% endif %}</span></span></div>
+-    <div class="lg-monitor-in">
+-      <div class="lg-monitor-ph">{%- assign mi = product.metafields.custom.club_spec_photo.value | default: product.metafields.custom.cutout.value -%}{%- capture fx -%}{% render 'lg-cutfix', h: product.handle, kind: 'spec', alt: sp.mon_alt, sizes: '(max-width: 749px) 90vw, 30vw' %}{%- endcapture -%}{%- if fx != blank -%}{{ fx }}{%- elsif mi != blank %}{{ mi | image_url: width: 900 | image_tag: alt: sp.mon_alt, loading: 'lazy', widths: '450,700,900', sizes: '(max-width: 749px) 90vw, 30vw' }}{% endif -%}</div>
+-      <div class="lg-monitor-tiles">
+-        {%- comment -%} 2026-10-08: club_specs_v2 = specs only (no price, no test drive), real numbers from the product guide {%- endcomment -%}
+-        {%- assign v2 = product.metafields.custom.club_specs_v2.value -%}{%- assign tiles = v2.tiles | default: sp.tiles -%}
+-        {%- for t in tiles -%}
+-        <div class="lg-mt"><span>{{ t.l }}</span>{%- if t.price -%}<b class="lg-num">{{ product.price | money_without_trailing_zeros }}</b>{%- else -%}<b>{{ t.b }}</b>{%- endif -%}
+-          {%- if t.vals -%}<div class="lg-vals">{%- for v in t.vals -%}<i>{{ v }}</i>{%- endfor -%}</div>{%- endif -%}
+-          {%- if t.em != blank %}<em>{{ t.em }}</em>{% endif -%}</div>
+-        {%- endfor -%}
+-      </div>
+-    </div>
+-  </div>
+-  {%- endunless -%}
+-  {%- if sp.tabs -%}
+-  <div class="seg specs-tabs" data-spectabs role="tablist"><button class="lg-chip" type="button" data-tab="clubs" aria-pressed="true">Clubs</button><button class="lg-chip" type="button" data-tab="shafts" aria-pressed="false">Shafts</button><button class="lg-chip" type="button" data-tab="grips" aria-pressed="false">Grips</button></div>
+-  <div data-spectab="clubs">
+-    <div class="tbar">
+-      {%- if sp.seg.size > 1 -%}<div class="seg" data-specseg role="group" aria-label="Grind">{%- for g in sp.seg -%}<button class="lg-chip" type="button" data-g="{{ g[0] }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ g[1] }}</button>{%- endfor -%}</div>
+-      {%- else -%}<span class="lg-label">{{ sp.seg[0][1] }}</span>{%- endif -%}
+-      <span class="lg-meta">{{ sp.hands }}</span></div>
+-    {%- for tb in sp.tables -%}
+-    <div class="tbl" data-spec="{{ tb.id }}"{% unless forloop.first %} hidden{% endunless %}><table class="lg-table">
+-      <thead><tr>{%- for h in tb.head -%}<th>{{ h }}</th>{%- endfor -%}</tr></thead>
+-      <tbody>
+-      {%- for r in tb.rows -%}<tr>{%- for x in r -%}{%- if forloop.first -%}<th scope="row">{{ x }}</th>{%- else -%}<td>{{ x }}</td>{%- endif -%}{%- endfor -%}</tr>{%- endfor -%}
+-      <tr><th scope="row">{{ tb.span[0] }}</th><td colspan="{{ tb.head.size | minus: 1 }}">{{ tb.span[1] }}</td></tr>
+-      </tbody></table></div>
+-    {%- endfor -%}
+-    {%- assign tn = s.p_note | default: sp.table_note -%}{%- if tn != blank %}<p class="note">{{ tn }}</p>{% endif -%}
+-  </div>
+-  {%- for k in (1..2) -%}{%- if k == 1 %}{% assign tb = sp.shafts %}{% assign id = 'shafts' %}{% else %}{% assign tb = sp.grips %}{% assign id = 'grips' %}{% endif -%}
+-  <div data-spectab="{{ id }}" hidden>
+-    <div class="tbl"><table class="lg-table">
+-      <thead><tr>{%- for h in tb.head -%}<th>{{ h }}</th>{%- endfor -%}</tr></thead>
+-      <tbody>{%- for r in tb.rows -%}<tr>{%- for x in r -%}{%- if forloop.first -%}<th scope="row">{{ x }}</th>{%- else -%}<td>{{ x }}</td>{%- endif -%}{%- endfor -%}</tr>{%- endfor -%}</tbody></table></div>
+-    <p class="note">{{ tb.note }}</p>
+-  </div>
+-  {%- endfor -%}
+-  {%- else -%}
+-  {%- comment -%} Nov 13 (Cole): every club page reads Clubs, then Shafts, then Grips, like the wedge. Rows split by their label; the theme-editor fields below can spell the shaft and grip out row by row. {%- endcomment -%}
+-  {%- assign v2 = product.metafields.custom.club_specs_v2.value -%}{%- assign rows = v2.rows | default: sp.rows -%}
+-  {%- capture club_rows -%}{%- if s.p_club_rows != blank -%}{%- assign ls = s.p_club_rows | newline_to_br | split: '<br />' -%}{%- for l in ls -%}{%- assign kv = l | strip | split: ':' -%}{%- if kv.size > 1 -%}<tr><th scope="row">{{ kv[0] | strip }}</th><td>{{ l | strip | remove_first: kv[0] | remove_first: ':' | strip }}</td></tr>{%- endif -%}{%- endfor -%}{%- else -%}{%- for r in rows -%}{%- assign lb = r[0] | downcase -%}{%- unless lb contains 'shaft' or lb contains 'grip' -%}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td></tr>{%- endunless -%}{%- endfor -%}{%- endif -%}{%- endcapture -%}
+-  {%- capture shaft_rows -%}{%- if s.p_shaft_rows != blank -%}{%- assign ls = s.p_shaft_rows | newline_to_br | split: '<br />' -%}{%- for l in ls -%}{%- assign kv = l | strip | split: ':' -%}{%- if kv.size > 1 -%}<tr><th scope="row">{{ kv[0] | strip }}</th><td>{{ l | strip | remove_first: kv[0] | remove_first: ':' | strip }}</td></tr>{%- endif -%}{%- endfor -%}{%- else -%}{%- for r in rows -%}{%- assign lb = r[0] | downcase -%}{%- if lb contains 'shaft' -%}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td></tr>{%- endif -%}{%- endfor -%}{%- endif -%}{%- endcapture -%}
+-  {%- capture grip_rows -%}{%- if s.p_grip_rows != blank -%}{%- assign ls = s.p_grip_rows | newline_to_br | split: '<br />' -%}{%- for l in ls -%}{%- assign kv = l | strip | split: ':' -%}{%- if kv.size > 1 -%}<tr><th scope="row">{{ kv[0] | strip }}</th><td>{{ l | strip | remove_first: kv[0] | remove_first: ':' | strip }}</td></tr>{%- endif -%}{%- endfor -%}{%- else -%}{%- for r in rows -%}{%- assign lb = r[0] | downcase -%}{%- if lb contains 'grip' -%}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td></tr>{%- endif -%}{%- endfor -%}{%- endif -%}{%- endcapture -%}
+-  <div class="seg specs-tabs" data-spectabs role="tablist" style="margin-top:clamp(18px,2.5vw,26px)"><button class="lg-chip" type="button" data-tab="clubs" aria-pressed="true">Clubs</button>{%- if shaft_rows != blank -%}<button class="lg-chip" type="button" data-tab="shafts" aria-pressed="false">Shafts</button>{%- endif -%}{%- if grip_rows != blank -%}<button class="lg-chip" type="button" data-tab="grips" aria-pressed="false">Grips</button>{%- endif -%}</div>
+-  <div data-spectab="clubs"><div class="tbl"><table class="lg-table"><tbody>{{ club_rows }}</tbody></table></div>
+-  {%- assign tn = s.p_note | default: sp.note -%}{%- if tn != blank %}<p class="note">{{ tn }}</p>{% endif -%}</div>
+-  {%- if shaft_rows != blank -%}<div data-spectab="shafts" hidden><div class="tbl"><table class="lg-table"><tbody>{{ shaft_rows }}</tbody></table></div></div>{%- endif -%}
+-  {%- if grip_rows != blank -%}<div data-spectab="grips" hidden><div class="tbl"><table class="lg-table"><tbody>{{ grip_rows }}</tbody></table></div></div>{%- endif -%}
+-  {%- endif -%}
+-</div></section>
+-{%- endif -%}
+-
+-{% schema %}
+-{
+-  "name": "Club: spec sheet",
+-  "settings": [
+-    {
+-      "type": "text",
+-      "id": "eyebrow",
+-      "label": "Eyebrow",
+-      "default": "The spec sheet"
+-    },
+-    {
+-      "type": "header",
+-      "content": "This club's words"
+-    },
+-    {
+-      "type": "paragraph",
+-      "content": "Leave a field empty to use the product's saved copy."
+-    },
+-    {
+-      "type": "text",
+-      "id": "p_head",
+-      "label": "Heading"
+-    },
+-    {
+-      "type": "textarea",
+-      "id": "p_line",
+-      "label": "Line"
+-    },
+-    {
+-      "type": "textarea",
+-      "id": "p_note",
+-      "label": "Note under the table"
+-    },
+-    {
+-      "type": "checkbox",
+-      "id": "hide_monitor",
+-      "label": "Hide the four-number card",
+-      "default": false
+-    },
+-    {
+-      "type": "textarea",
+-      "id": "p_club_rows",
+-      "label": "Clubs tab (optional)",
+-      "info": "One line per row, Label: value. Empty uses the product's rows."
+-    },
+-    {
+-      "type": "textarea",
+-      "id": "p_shaft_rows",
+-      "label": "Shafts tab (optional)",
+-      "info": "One line per row, Label: value. Empty uses the product's Shaft row."
+-    },
+-    {
+-      "type": "textarea",
+-      "id": "p_grip_rows",
+-      "label": "Grips tab (optional)",
+-      "info": "One line per row, Label: value. Empty uses the product's Grip row."
+-    }
+-  ]
+-}
+-{% endschema %}
++{%- comment -%} editable: theme-editor settings first, club_page fallback {%- endcomment -%}
++{%- assign c = product.metafields.custom.club_page.value -%}
++
++{%- if c.spec -%}{%- assign sp = c.spec -%}{%- assign s = section.settings -%}
++<section class="lg-sec lg-contour" id="specs" style="border-top:1px solid var(--lg-rule)"><div class="lg-wrap">
++  <div class="hd">
++    <div><p class="lg-eyebrow">{{ s.eyebrow }}</p><h2 class="lg-d2">{{ s.p_head | default: sp.head }}</h2>
++    <p class="lg-body">{{ s.p_line | default: sp.line }}</p></div>
++  </div>
++  {%- unless s.hide_monitor -%}
++  <div class="lg-monitor">
++    <div class="lg-monitor-hd"><span class="lg-label">{{ sp.mon_label }}</span><span class="lg-label lg-live{% unless product.available %} is-out{% endunless %}"><i></i><span data-mon-stock>{% if product.available %}In stock{% else %}Sold out{% endif %}</span></span></div>
++    <div class="lg-monitor-in">
++      <div class="lg-monitor-ph">{%- assign mi = product.metafields.custom.club_spec_photo.value | default: product.metafields.custom.cutout.value -%}{%- capture fx -%}{% render 'lg-cutfix', h: product.handle, kind: 'spec', alt: sp.mon_alt, sizes: '(max-width: 749px) 90vw, 30vw' %}{%- endcapture -%}{%- if fx != blank -%}{{ fx }}{%- elsif mi != blank %}{{ mi | image_url: width: 900 | image_tag: alt: sp.mon_alt, loading: 'lazy', widths: '450,700,900', sizes: '(max-width: 749px) 90vw, 30vw' }}{% endif -%}</div>
++      <div class="lg-monitor-tiles">
++        {%- comment -%} 2026-10-08: club_specs_v2 = specs only (no price, no test drive), real numbers from the product guide {%- endcomment -%}
++        {%- assign v2 = product.metafields.custom.club_specs_v2.value -%}{%- assign tiles = v2.tiles | default: sp.tiles -%}
++        {%- for t in tiles -%}
++        <div class="lg-mt"><span>{{ t.l }}</span>{%- if t.price -%}<b class="lg-num">{{ product.price | money_without_trailing_zeros }}</b>{%- else -%}<b>{{ t.b }}</b>{%- endif -%}
++          {%- if t.vals -%}<div class="lg-vals">{%- for v in t.vals -%}<i>{{ v }}</i>{%- endfor -%}</div>{%- endif -%}
++          {%- if t.em != blank %}<em>{{ t.em }}</em>{% endif -%}</div>
++        {%- endfor -%}
++      </div>
++    </div>
++  </div>
++  {%- endunless -%}
++  {%- if sp.tabs -%}
++  <div class="seg specs-tabs" data-spectabs role="tablist"><button class="lg-chip" type="button" data-tab="clubs" aria-pressed="true">Clubs</button><button class="lg-chip" type="button" data-tab="shafts" aria-pressed="false">Shafts</button><button class="lg-chip" type="button" data-tab="grips" aria-pressed="false">Grips</button></div>
++  <div data-spectab="clubs">
++    <div class="tbar">
++      {%- if sp.seg.size > 1 -%}<div class="seg" data-specseg role="group" aria-label="Grind">{%- for g in sp.seg -%}<button class="lg-chip" type="button" data-g="{{ g[0] }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ g[1] }}</button>{%- endfor -%}</div>
++      {%- else -%}<span class="lg-label">{{ sp.seg[0][1] }}</span>{%- endif -%}
++      <span class="lg-meta">{{ sp.hands }}</span></div>
++    {%- for tb in sp.tables -%}
++    <div class="tbl" data-spec="{{ tb.id }}"{% unless forloop.first %} hidden{% endunless %}><table class="lg-table">
++      <thead><tr>{%- for h in tb.head -%}<th>{{ h }}</th>{%- endfor -%}</tr></thead>
++      <tbody>
++      {%- for r in tb.rows -%}<tr>{%- for x in r -%}{%- if forloop.first -%}<th scope="row">{{ x }}</th>{%- else -%}<td>{{ x }}</td>{%- endif -%}{%- endfor -%}</tr>{%- endfor -%}
++      <tr><th scope="row">{{ tb.span[0] }}</th><td colspan="{{ tb.head.size | minus: 1 }}">{{ tb.span[1] }}</td></tr>
++      </tbody></table></div>
++    {%- endfor -%}
++    {%- assign tn = s.p_note | default: sp.table_note -%}{%- if tn != blank %}<p class="note">{{ tn }}</p>{% endif -%}
++  </div>
++  {%- for k in (1..2) -%}{%- if k == 1 %}{% assign tb = sp.shafts %}{% assign id = 'shafts' %}{% else %}{% assign tb = sp.grips %}{% assign id = 'grips' %}{% endif -%}
++  <div data-spectab="{{ id }}" hidden>
++    <div class="tbl"><table class="lg-table">
++      <thead><tr>{%- for h in tb.head -%}<th>{{ h }}</th>{%- endfor -%}</tr></thead>
++      <tbody>{%- for r in tb.rows -%}<tr>{%- for x in r -%}{%- if forloop.first -%}<th scope="row">{{ x }}</th>{%- else -%}<td>{{ x }}</td>{%- endif -%}{%- endfor -%}</tr>{%- endfor -%}</tbody></table></div>
++    <p class="note">{{ tb.note }}</p>
++  </div>
++  {%- endfor -%}
++  {%- else -%}
++  {%- comment -%} Nov 13 (Cole): every club page reads Clubs, then Shafts, then Grips, like the wedge. Rows split by their label; the theme-editor fields below can spell the shaft and grip out row by row. {%- endcomment -%}
++  {%- assign v2 = product.metafields.custom.club_specs_v2.value -%}{%- assign rows = v2.rows | default: sp.rows -%}
++  {%- capture club_rows -%}{%- if s.p_club_rows != blank -%}{%- assign ls = s.p_club_rows | newline_to_br | split: '<br />' -%}{%- for l in ls -%}{%- assign kv = l | strip | split: ':' -%}{%- if kv.size > 1 -%}<tr><th scope="row">{{ kv[0] | strip }}</th><td>{{ l | strip | remove_first: kv[0] | remove_first: ':' | strip }}</td></tr>{%- endif -%}{%- endfor -%}{%- else -%}{%- for r in rows -%}{%- assign lb = r[0] | downcase -%}{%- unless lb contains 'shaft' or lb contains 'grip' -%}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td></tr>{%- endunless -%}{%- endfor -%}{%- endif -%}{%- endcapture -%}
++  {%- capture shaft_rows -%}{%- if s.p_shaft_rows != blank -%}{%- assign ls = s.p_shaft_rows | newline_to_br | split: '<br />' -%}{%- for l in ls -%}{%- assign kv = l | strip | split: ':' -%}{%- if kv.size > 1 -%}<tr><th scope="row">{{ kv[0] | strip }}</th><td>{{ l | strip | remove_first: kv[0] | remove_first: ':' | strip }}</td></tr>{%- endif -%}{%- endfor -%}{%- else -%}{%- for r in rows -%}{%- assign lb = r[0] | downcase -%}{%- if lb contains 'shaft' -%}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td></tr>{%- endif -%}{%- endfor -%}{%- endif -%}{%- endcapture -%}
++  {%- capture grip_rows -%}{%- if s.p_grip_rows != blank -%}{%- assign ls = s.p_grip_rows | newline_to_br | split: '<br />' -%}{%- for l in ls -%}{%- assign kv = l | strip | split: ':' -%}{%- if kv.size > 1 -%}<tr><th scope="row">{{ kv[0] | strip }}</th><td>{{ l | strip | remove_first: kv[0] | remove_first: ':' | strip }}</td></tr>{%- endif -%}{%- endfor -%}{%- else -%}{%- for r in rows -%}{%- assign lb = r[0] | downcase -%}{%- if lb contains 'grip' -%}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td></tr>{%- endif -%}{%- endfor -%}{%- endif -%}{%- endcapture -%}
++  <div class="seg specs-tabs" data-spectabs role="tablist" style="margin-top:clamp(18px,2.5vw,26px)"><button class="lg-chip" type="button" data-tab="clubs" aria-pressed="true">Clubs</button>{%- if shaft_rows != blank -%}<button class="lg-chip" type="button" data-tab="shafts" aria-pressed="false">Shafts</button>{%- endif -%}{%- if grip_rows != blank -%}<button class="lg-chip" type="button" data-tab="grips" aria-pressed="false">Grips</button>{%- endif -%}</div>
++  <div data-spectab="clubs"><div class="tbl"><table class="lg-table"><tbody>{{ club_rows }}</tbody></table></div>
++  {%- assign tn = s.p_note | default: sp.note -%}{%- if tn != blank %}<p class="note">{{ tn }}</p>{% endif -%}</div>
++  {%- if shaft_rows != blank -%}<div data-spectab="shafts" hidden><div class="tbl"><table class="lg-table"><tbody>{{ shaft_rows }}</tbody></table></div></div>{%- endif -%}
++  {%- if grip_rows != blank -%}<div data-spectab="grips" hidden><div class="tbl"><table class="lg-table"><tbody>{{ grip_rows }}</tbody></table></div></div>{%- endif -%}
++  {%- endif -%}
++</div></section>
++{%- endif -%}
++
++{%- comment -%} Nov 21: two-column spec tables (label, value) fit the phone; only the wide loft table scrolls sideways. {%- endcomment -%}
++<style>.lg-t-club [data-spectab] .tbl .lg-table{min-width:0;width:100%}.lg-t-club [data-spectab] .tbl .lg-table td{overflow-wrap:anywhere}</style>
++{% schema %}
++{
++  "name": "Club: spec sheet",
++  "settings": [
++    {
++      "type": "text",
++      "id": "eyebrow",
++      "label": "Eyebrow",
++      "default": "The spec sheet"
++    },
++    {
++      "type": "header",
++      "content": "This club's words"
++    },
++    {
++      "type": "paragraph",
++      "content": "Leave a field empty to use the product's saved copy."
++    },
++    {
++      "type": "text",
++      "id": "p_head",
++      "label": "Heading"
++    },
++    {
++      "type": "textarea",
++      "id": "p_line",
++      "label": "Line"
++    },
++    {
++      "type": "textarea",
++      "id": "p_note",
++      "label": "Note under the table"
++    },
++    {
++      "type": "checkbox",
++      "id": "hide_monitor",
++      "label": "Hide the four-number card",
++      "default": false
++    },
++    {
++      "type": "textarea",
++      "id": "p_club_rows",
++      "label": "Clubs tab (optional)",
++      "info": "One line per row, Label: value. Empty uses the product's rows."
++    },
++    {
++      "type": "textarea",
++      "id": "p_shaft_rows",
++      "label": "Shafts tab (optional)",
++      "info": "One line per row, Label: value. Empty uses the product's Shaft row."
++    },
++    {
++      "type": "textarea",
++      "id": "p_grip_rows",
++      "label": "Grips tab (optional)",
++      "info": "One line per row, Label: value. Empty uses the product's Grip row."
++    }
++  ]
++}
++{% endschema %}
